@@ -4,6 +4,15 @@
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const IT = (root.lang || '').toLowerCase().startsWith('it');
+
+  // Video di Times Square: chi preferisce meno movimento lo avvia da sé.
+  if (reduceMotion) {
+    document.querySelectorAll('video[autoplay]').forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.controls = true;
+    });
+  }
   const t = IT ? {
     toLight: 'Passa al tema chiaro',
     toDark: 'Passa al tema scuro',

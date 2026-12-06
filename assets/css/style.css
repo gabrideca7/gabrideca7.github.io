@@ -1040,6 +1040,31 @@ code, .code {
   .principle:nth-child(even) { padding-left: 0; padding-right: 0; border-left: 0; grid-template-columns: 44px 1fr; }
 }
 
+/* ---------- Times Square ---------- */
+.ts-grid { row-gap: 32px; align-items: end; }
+.ts-media { grid-column: 1 / span 5; }
+.ts-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--frame);
+  box-shadow: var(--shadow-md);
+}
+.ts-media figcaption { margin-top: 14px; }
+.ts-body { grid-column: 7 / span 6; padding-bottom: 32px; }
+.ts-body .prose { margin-top: 24px; }
+.ts-links { margin-top: 28px; }
+@media (max-width: 900px) {
+  .ts-media { grid-column: 1 / span 10; }
+  .ts-body { grid-column: 1 / -1; padding-bottom: 0; }
+}
+@media (max-width: 560px) {
+  .ts-media { grid-column: 1 / -1; }
+}
+
 /* ---------- PC builds ---------- */
 .builds-intro { row-gap: 24px; margin-bottom: clamp(32px, 4vw, 56px); }
 .builds-intro .lede { grid-column: 1 / span 7; }
