@@ -60,15 +60,6 @@
   systemDark.addEventListener?.('change', syncToggle);
   syncToggle();
 
-  /* ---------- Local time in Altamura ---------- */
-  const clock = document.querySelector('[data-clock] time');
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' });
-    const tick = () => { clock.textContent = fmt.format(new Date()); };
-    tick();
-    setInterval(tick, 15000);
-  }
-
   /* ---------- Header: hide on scroll down, show on scroll up ---------- */
   const header = document.querySelector('.site-header');
   if (header) {
@@ -127,14 +118,6 @@
         if (label) label.textContent = original;
       }, 1800);
     });
-  });
-
-  /* ---------- Before / after ---------- */
-  document.querySelectorAll('[data-ba]').forEach((ba) => {
-    const input = ba.querySelector('input[type="range"]');
-    const set = () => ba.style.setProperty('--pos', `${input.value}%`);
-    input.addEventListener('input', set);
-    set();
   });
 
   /* ---------- Footer year ---------- */
