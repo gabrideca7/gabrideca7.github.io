@@ -17,31 +17,35 @@
   <meta property="og:url" content="https://gabrideca7.github.io/work/sentinel.html">
   <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11110f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261215">
-  <script src="/assets/js/main.js?v=20261215" defer></script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261215b">
+  <script src="/assets/js/main.js?v=20261215b" defer></script>
 </head>
-<body>
+<body class="tone has-band" style="--pc: #dfe5f2; --pt: #13213d; --pcd: #182038; --ptd: #dfe5f2">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="page">
-    <header class="top">
-      <a class="name" href="/">Gabriele Decandia</a>
-      <nav aria-label="Main"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/it/work/sentinel.html" hreflang="it" lang="it">Italiano</a></nav>
+  <div class="topbar">
+    <header class="top wrap">
+      <a class="name" href="/">Gabriele Decandia<i>.</i></a>
+      <nav aria-label="Main"><a href="/#work">Work</a><a href="/#about" class="hide-s">About</a><a href="#contact">Contact</a><a href="/it/work/sentinel.html" hreflang="it" lang="it">Italiano</a></nav>
     </header>
-    <main id="main">
-      <a class="back" href="/#work">← All work</a>
-      <div class="cs-head">
+  </div>
+  <main id="main">
+    <section class="cs-hero" style="padding-bottom: clamp(56px, 7vw, 96px)">
+      <div class="wrap">
+        <a class="back" href="/#work">← All work</a>
         <h1>Outsyd Sentinel</h1>
-        <p>My bachelor’s thesis: a small model that sends each traveller review to the right team, and why its perfect score isn’t good news.</p>
+        <p class="sub">My bachelor’s thesis: a small model that sends each traveller review to the right team, and why its perfect score isn’t good news.</p>
+        <dl class="cs-facts"><div><dt>When</dt><dd>2026</dd></div><div><dt>What</dt><dd>Bachelor’s thesis, B.Sc. Computer Science (L-31)</dd></div><div><dt>What I did</dt><dd>Data, models, dashboard, write-up</dd></div><div><dt>Built with</dt><dd>Python, scikit-learn, pandas, Streamlit</dd></div></dl>
       </div>
-      <dl class="cs-facts"><div><dt>When</dt><dd>2026</dd></div><div><dt>What</dt><dd>Bachelor’s thesis, B.Sc. Computer Science (L-31)</dd></div><div><dt>What I did</dt><dd>Data, models, dashboard, write-up</dd></div><div><dt>Built with</dt><dd>Python, scikit-learn, pandas, Streamlit</dd></div></dl>
+    </section>
 
-      <article class="article">
+    <article class="article">
         <h2>The idea</h2>
         <p>Hotels and travel apps get a steady stream of free-text feedback, and most of it lands in one inbox. Every complaint has someone who could fix it; the hard part is getting it to them. Sentinel reads each review and makes two calls: which department should handle it (front desk, food and dining, services and Wi‑Fi, or location) and whether the guest is happy. The person who can fix a cold shower sees the complaint about the cold shower.</p>
 
@@ -86,13 +90,20 @@
         <h2>Where it fits in Outsyd</h2>
         <p>I designed Sentinel around data that <a href="outsyd.html">Outsyd</a> already has. The app stores its comments with the same fields the generator produces, so the classifier could sit in a Cloud Function between the user and the database and add a department and a sentiment to every comment before it’s written.</p>
         <p>The thesis covers the whole process (requirements, an iterative build, the evaluation and its limits) and connects each step to the courses behind it: probability and statistics, algorithms, databases, organisation and marketing.</p>
-      </article>
-      <a class="next" href="/work/outsyd.html">Next<span>Outsyd →</span></a>
-    </main>
-    <footer class="bottom">
-      <span>© 2026 Gabriele Decandia</span>
-      <span>This site doesn’t use cookies.</span>
-    </footer>
-  </div>
+    </article>
+    <a class="next-band tone" style="--pc: #dbe7f6; --pt: #0b2a4c; --pcd: #10233d; --ptd: #dbe7f6" href="/work/outsyd.html"><div class="wrap"><span>Next project</span><strong>Outsyd <i aria-hidden="true">→</i></strong></div></a>
+  </main>
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <p class="lead">Have an app, a game or a website in mind? Write to me. Email is the quickest way.</p>
+      <a class="mail" href="mailto:g.deca7@gmail.com">g.deca7@gmail.com <span aria-hidden="true">→</span></a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/gabriele-decandia-0a885b392">LinkedIn</a></li>
+        <li><a href="https://github.com/gabrideca7">GitHub</a></li>
+        <li><a href="https://www.instagram.com/gabrieledecandiaa/">Instagram</a></li>
+      </ul>
+      <div class="base"><span>© 2026 Gabriele Decandia · Altamura, Italy</span><span>This site doesn’t use cookies.</span></div>
+    </div>
+  </footer>
 </body>
 </html>
