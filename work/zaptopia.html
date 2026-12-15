@@ -1,219 +1,83 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zaptopia, a roguelike card game · Gabriele Decandia</title>
-  <meta name="description" content="Case study: Zaptopia, a roguelike card battler for iOS and Android built with TypeScript, Phaser and Three.js. Live on the App Store and Google Play.">
+  <title>Zaptopia · Gabriele Decandia</title>
+  <meta name="description" content="Case study: Zaptopia, a roguelike card game for iOS and Android built with TypeScript, Phaser and Three.js, and its website with a playable demo.">
+  <meta name="author" content="Gabriele Decandia">
   <link rel="canonical" href="https://gabrideca7.github.io/work/zaptopia.html">
   <link rel="alternate" hreflang="en" href="https://gabrideca7.github.io/work/zaptopia.html">
   <link rel="alternate" hreflang="it" href="https://gabrideca7.github.io/it/work/zaptopia.html">
+  <link rel="alternate" hreflang="x-default" href="https://gabrideca7.github.io/work/zaptopia.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Zaptopia, a roguelike card game">
-  <meta property="og:description" content="Goofy creatures, a 3D table and combos that multiply. A case study by Gabriele Decandia.">
+  <meta property="og:site_name" content="Gabriele Decandia">
+  <meta property="og:title" content="Zaptopia · Gabriele Decandia">
+  <meta property="og:description" content="Case study: Zaptopia, a roguelike card game for iOS and Android built with TypeScript, Phaser and Three.js, and its website with a playable demo.">
   <meta property="og:url" content="https://gabrideca7.github.io/work/zaptopia.html">
   <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f7f7f5">
-  <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css?v=2026120901">
-  <script>
-    (function () {
-      var d = document.documentElement;
-      d.className = d.className.replace('no-js', 'js');
-      try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') d.dataset.theme = t; } catch (e) {}
-    })();
-  </script>
-  <script src="../assets/js/main.js?v=2026120901" defer></script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261215">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../" aria-label="Gabriele Decandia, home">Gabriele Decandia<span class="brand-dot">.</span></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="../#work" aria-current="page">Work</a>
-        <a href="../#about">About</a>
-        <a href="../#contact">Contact</a>
-      </nav>
-      <div class="header-meta">
-        <nav class="lang-switch mono" aria-label="Language"><span aria-current="true">EN</span><a href="../it/work/zaptopia.html" hreflang="it" lang="it" title="Versione italiana">IT</a></nav>
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path class="half" d="M8 1.6a6.4 6.4 0 0 1 0 12.8z" fill="currentColor"/></svg>
-        </button>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="top">
+      <a class="name" href="/">Gabriele Decandia</a>
+      <nav aria-label="Main"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/it/work/zaptopia.html" hreflang="it" lang="it">Italiano</a></nav>
+    </header>
+    <main id="main">
+      <a class="back" href="/#work">← All work</a>
+      <div class="cs-head">
+        <h1>Zaptopia</h1>
+        <p>A roguelike card game for iOS and Android that I made on my own in autumn 2026. Now with a website where you can play the first world.</p>
       </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="wrap cs-hero">
-      <a class="cs-back" href="../#work"><span class="arrow" aria-hidden="true">←</span> All work</a>
-      <div class="cs-kicker"><span class="label">Mobile game, 2026</span><span class="tag tag--live">Live on iOS &amp; Android</span></div>
-      <h1 class="cs-title">Zaptopia</h1>
-      <p class="lede cs-sub">A roguelike card game for phones, with goofy creatures, a 3D table and combos that stack up.</p>
-
-      <dl class="grid cs-meta">
-        <div><dt class="label">Role</dt><dd>Everything, on my own: game design, code, art direction, release</dd></div>
-        <div><dt class="label">Timeline</dt><dd>Since September 2026<br>Version 1.44</dd></div>
-        <div><dt class="label">Stack</dt><dd>TypeScript · Phaser 3 · Three.js · Vite · Capacitor · Supabase</dd></div>
-        <div><dt class="label">Status</dt><dd><a href="https://apps.apple.com/app/id6819222989" target="_blank" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.zaptopia.game" target="_blank" rel="noopener">Google Play</a><br>On Google Play since November 7, 2026</dd></div>
-      </dl>
-    </section>
-
-    <section class="wrap cs-cover reveal" aria-label="Screens">
-      <div class="media media--zaptopia">
-        <img class="env" src="../assets/img/zaptopia/env-1400.webp" width="1024" height="572" alt="" decoding="async">
-        <img class="zap-logo" src="../assets/img/zaptopia/logo-480.webp" srcset="../assets/img/zaptopia/logo-480.webp 480w, ../assets/img/zaptopia/logo-900.webp 900w" sizes="(max-width: 700px) 50vw, 26vw" width="480" height="342" alt="Zaptopia logo" decoding="async">
-        <span class="zap-sub">Roguelike deck-builder · iOS &amp; Android</span>
-        <div class="phone phone--plain"><div class="phone-screen"><img src="../assets/img/zaptopia/menu-420.webp" srcset="../assets/img/zaptopia/menu-420.webp 420w, ../assets/img/zaptopia/menu-760.webp 760w" sizes="(max-width: 700px) 40vw, 18vw" width="420" height="747" alt="Main menu with creatures standing on the 3D table" decoding="async"></div></div>
-        <div class="phone phone--plain"><div class="phone-screen"><img src="../assets/img/zaptopia/battle-420.webp" srcset="../assets/img/zaptopia/battle-420.webp 420w, ../assets/img/zaptopia/battle-760.webp 760w" sizes="(max-width: 700px) 46vw, 22vw" width="420" height="747" alt="A battle against the Grumpy Gnome on a four-lane table" decoding="async"></div></div>
-        <div class="phone phone--plain"><div class="phone-screen"><img src="../assets/img/zaptopia/shop-420.webp" srcset="../assets/img/zaptopia/shop-420.webp 420w, ../assets/img/zaptopia/shop-760.webp 760w" sizes="(max-width: 700px) 40vw, 18vw" width="420" height="747" alt="The shop between fights: cards, Jokers and services" decoding="async"></div></div>
-      </div>
-    </section>
-
-    <div class="wrap">
-      <!-- 01 -->
-      <section class="cs-section grid cs-row" aria-labelledby="s1">
-        <div class="cs-label"><h2 class="label" id="s1">The pitch</h2></div>
-        <div class="cs-body">
-          <p class="lede reveal">Lane battles from the board-game tradition, with the “just one more run” pull of modern roguelikes.</p>
-          <div class="prose reveal">
-            <p>Four lanes, four terrains: Swamp, Volcano, Clouds and Crypt. A creature can only be played on the lane of its own terrain, so every hand is a small placement puzzle. Attack, and each creature hits the lane in front of it. Hits add to <strong>Damage</strong>; doubles, triples and all-out attacks add to <strong>Combo</strong>. The boss takes the product.</p>
-            <p>Between fights you walk a branching path (shop, campfire, mystery event, treasure) and pick up Jokers that bend the rules, a bit like Balatro. Runs are short, playable with one hand, and work offline.</p>
-          </div>
-        </div>
-        <div class="cs-full mt-l reveal">
-          <div class="formula" role="img" aria-label="Damage times Combo equals the hit the boss takes">
-            <span class="chip chip--dmg"><small>DAMAGE</small>12</span>
-            <span class="op">×</span>
-            <span class="chip chip--combo"><small>COMBO</small>4</span>
-            <span class="op">=</span>
-            <span class="chip chip--total"><small>BOSS TAKES</small>48</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 02 -->
-      <section class="cs-section grid cs-row" aria-labelledby="s2">
-        <div class="cs-label"><h2 class="label" id="s2">What’s in it</h2></div>
-        <div class="cs-body">
-          <div class="kpis reveal">
-            <div class="kpi"><div class="kpi-value">95</div><div class="kpi-label">illustrated cards: 60 creatures and 35 spells</div></div>
-            <div class="kpi"><div class="kpi-value">46</div><div class="kpi-label">Jokers, four rarities, special editions</div></div>
-            <div class="kpi"><div class="kpi-value">4</div><div class="kpi-label">worlds, each with a boss and its own rule</div></div>
-            <div class="kpi"><div class="kpi-value">1</div><div class="kpi-label">daily challenge, the same deck for everyone</div></div>
-          </div>
-          <div class="prose reveal">
-            <p>Around the core loop: starter decks and a deck editor, card upgrades and evolutions, an album to complete, daily missions, player levels, a login streak and cosmetics like painted card backs, animated environments and shiny creatures.</p>
-          </div>
-        </div>
-        <div class="cs-full mt-l reveal" aria-label="A selection of Zaptopia’s card illustrations">
-          <div class="marquee" style="--dur: 110s"><div class="marquee-track"><img src="../assets/img/zaptopia/cards/aquila.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/balena.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/bardo.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/bombarolo.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/cavaliere.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/colibri.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/cyborg.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/drago.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/driade.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/fantasmino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/fenice.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/fungotto.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/gattonero.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/gigante.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/golemlava.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/grifone.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/gufo.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/lich.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/lumachino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/medusa.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/mummia.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/pegaso.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/porcino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/ranocchio.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/aquila.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/balena.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/bardo.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/bombarolo.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/cavaliere.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/colibri.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/cyborg.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/drago.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/driade.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/fantasmino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/fenice.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/fungotto.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/gattonero.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/gigante.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/golemlava.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/grifone.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/gufo.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/lich.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/lumachino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/medusa.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/mummia.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/pegaso.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/porcino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/ranocchio.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"></div></div>
-          <div class="marquee marquee--reverse" style="--dur: 120s"><div class="marquee-track"><img src="../assets/img/zaptopia/cards/regina.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/salamandrino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/scheletrino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/skambiaz.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/tartaruga.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/vampiretto.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/vulcanotto.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/zombino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/zucca.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/pipistrello.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/ragno.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/mongolfiera.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/bigbang.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/calamita.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/cometa.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/fulmine.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/tornado.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/terremoto.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/vortice.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/pozione.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/jackpot.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/festa.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/banchetto.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/syd.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/regina.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/salamandrino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/scheletrino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/skambiaz.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/tartaruga.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/vampiretto.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/vulcanotto.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/zombino.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/zucca.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/pipistrello.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/ragno.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/mongolfiera.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/bigbang.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/calamita.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/cometa.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/fulmine.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/tornado.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/terremoto.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/vortice.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/pozione.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/jackpot.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/festa.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/banchetto.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"><img src="../assets/img/zaptopia/cards/syd.webp" width="400" height="280" alt="" loading="eager" fetchpriority="low" decoding="async"></div></div>
-        </div>
-      </section>
-
-      <!-- 03 -->
-      <section class="cs-section grid cs-row" id="engineering" aria-labelledby="s3">
-        <div class="cs-label"><h2 class="label" id="s3">Engineering</h2></div>
-        <div class="cs-body">
-          <p class="lede reveal">One TypeScript codebase, two renderers, both app stores.</p>
-        </div>
-        <div class="cs-full mt-m decisions">
-          <article class="decision reveal">
-            <span class="label">Rendering</span>
-            <h3>Two renderers on one screen</h3>
-            <p>Three.js draws the table, the 3D creatures and the boss environments; a transparent Phaser canvas on top handles cards, UI and input. The camera sits low across the table, like sitting opposite the boss.</p>
-            <div class="split">
-              <div><span class="label">Why</span><span>Phaser is great at 2D UI and game flow, Three.js at real 3D. Layering them kept each one doing what it’s good at.</span></div>
-              <div><span class="label">Care</span><span>A battery saver turns itself on for low-end phones on first launch.</span></div>
-            </div>
-          </article>
-          <article class="decision reveal" style="--delay: .08s">
-            <span class="label">Balance</span>
-            <h3>A bot plays it first</h3>
-            <p>A headless bot plays complete runs through the real game code, so balance changes are measured, not guessed. Before one tuning pass it won 0 of 10 runs and cleared 6.7 fights on average; after it, 1 win and 8.4 fights.</p>
-            <div class="split">
-              <div><span class="label">Rule</span><span>Card costs follow a budget: one energy is worth about 4–5 stat points plus a small effect. Outliers get fixed.</span></div>
-            </div>
-          </article>
-          <article class="decision reveal">
-            <span class="label">Online</span>
-            <h3>No accounts, no email</h3>
-            <p>World leaderboards and cloud saves run on Supabase without asking players to sign up. Each phone gets a random id and a 16-character secret; the code restores progress on a new device.</p>
-            <div class="split">
-              <div><span class="label">Security</span><span>Tables aren’t readable from the app, wrong codes are rejected, anonymous stats can be switched off. Offline, the game simply keeps working.</span></div>
-            </div>
-          </article>
-          <article class="decision reveal" style="--delay: .08s">
-            <span class="label">Fairness</span>
-            <h3>Free, and everything can be earned</h3>
-            <p>The whole game is free and every card can be earned by playing. Real money buys cosmetics (shiny creatures, card backs, animated environments) or Stars, the same currency runs pay out. Stars unlock a chosen card from the Album or open packs. Rewarded videos are optional.</p>
-            <div class="split">
-              <div><span class="label">Detail</span><span>No emoji in the interface: a custom colour icon font keeps every symbol identical on every phone.</span></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 04 -->
-      <section class="cs-section grid cs-row" aria-labelledby="s4">
-        <div class="cs-label"><h2 class="label" id="s4">Screens</h2></div>
-        <div class="cs-body">
-          <p class="lede reveal">Portrait-only, thumb-friendly, readable at a glance.</p>
-        </div>
-        <figure class="cs-full mt-m reveal">
-          <div class="phones-row" style="--n: 4; --bg: #12164a">
-            <figure>
-              <div class="phone phone--flow phone--plain"><div class="phone-screen"><img src="../assets/img/zaptopia/battle-420.webp" srcset="../assets/img/zaptopia/battle-420.webp 420w, ../assets/img/zaptopia/battle-760.webp 760w" sizes="(max-width: 700px) 60vw, 18vw" width="420" height="747" alt="Battle: lanes, damage and combo counters, the hand of cards" loading="lazy" decoding="async"></div></div>
-              <figcaption class="label" style="color:#aab0e8">Battle</figcaption>
-            </figure>
-            <figure>
-              <div class="phone phone--flow phone--plain"><div class="phone-screen"><img src="../assets/img/zaptopia/map-420.webp" srcset="../assets/img/zaptopia/map-420.webp 420w, ../assets/img/zaptopia/map-760.webp 760w" sizes="(max-width: 700px) 60vw, 18vw" width="420" height="747" alt="World map with the next battle and a choice of path" loading="lazy" decoding="async"></div></div>
-              <figcaption class="label" style="color:#aab0e8">Choose your path</figcaption>
-            </figure>
-            <figure>
-              <div class="phone phone--flow phone--plain"><div class="phone-screen"><img src="../assets/img/zaptopia/album-420.webp" srcset="../assets/img/zaptopia/album-420.webp 420w, ../assets/img/zaptopia/album-760.webp 760w" sizes="(max-width: 700px) 60vw, 18vw" width="420" height="747" alt="Album with all 95 cards" loading="lazy" decoding="async"></div></div>
-              <figcaption class="label" style="color:#aab0e8">Album</figcaption>
-            </figure>
-            <figure>
-              <div class="phone phone--flow phone--plain"><div class="phone-screen"><img src="../assets/img/zaptopia/shop-420.webp" srcset="../assets/img/zaptopia/shop-420.webp 420w, ../assets/img/zaptopia/shop-760.webp 760w" sizes="(max-width: 700px) 60vw, 18vw" width="420" height="747" alt="Shop selling cards, a card pack, Jokers and services" loading="lazy" decoding="async"></div></div>
-              <figcaption class="label" style="color:#aab0e8">Shop</figcaption>
-            </figure>
-          </div>
+      <dl class="cs-facts"><div><dt>When</dt><dd>Since September 2026</dd></div><div><dt>What I did</dt><dd>Everything: game design, code, art direction, release</dd></div><div><dt>Built with</dt><dd>TypeScript, Phaser, Three.js, Capacitor, Supabase</dd></div><div><dt>Play it</dt><dd><a href="https://gabrideca7.github.io/zaptopia/en/">Demo in the browser</a><br><a href="https://apps.apple.com/app/id6819222989">App Store</a>, <a href="https://play.google.com/store/apps/details?id=com.zaptopia.game">Google Play</a></dd></div></dl>
+      <figure class="cover"><img src="/assets/img/covers/zaptopia-1600.webp" srcset="/assets/img/covers/zaptopia-800.webp 800w, /assets/img/covers/zaptopia-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px" width="1600" height="1000" alt="Three Zaptopia screens: the main menu, a battle against the Turbo Snail and the card album" decoding="async"></figure>
+      <article class="article">
+        <h2>How it plays</h2>
+        <p>There are four lanes and four terrains: Swamp, Volcano, Clouds and Crypt. Each turn you have 3 energy and 5 cards, and a creature can only go in the lane of its own terrain, so every hand is a small placement puzzle. When you attack, each creature facing an empty lane hits directly and its attack goes into DAMAGE. More direct hits in the same turn raise the COMBO, and the boss takes DAMAGE × COMBO.</p>
+        <figure class="fig">
+          <div class="row cards" style="--n: 4"><figure><img src="/assets/img/zaptopia/cards/ranocchio.webp" width="400" height="280" alt="Muscular frog" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/zaptopia/cards/drago.webp" width="400" height="280" alt="Fire dragon" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/zaptopia/cards/balena.webp" width="400" height="280" alt="Cloud whale" loading="lazy" decoding="async"></figure><figure><img src="/assets/img/zaptopia/cards/cavaliere.webp" width="400" height="280" alt="Knight in a graveyard" loading="lazy" decoding="async"></figure></div>
+          <figcaption>Some of the card art. On the table each creature is also a 3D model.</figcaption>
         </figure>
-      </section>
+        <p>Between fights you walk a branching map with shops, campfires and events, and pick up Jokers that change the rules of the run. There are 60 creatures, 35 spells, 51 Jokers and eight bosses, two for each world, each with a rule that makes the fight unfair in its own way.</p>
+        <figure class="fig">
+          <div class="row phones" style="--n: 2; max-width: 560px"><figure><img src="/assets/img/zaptopia/map-420.webp" srcset="/assets/img/zaptopia/map-420.webp 420w, /assets/img/zaptopia/map-760.webp 760w" sizes="(max-width: 760px) 30vw, 270px" width="420" height="747" alt="World map with the next battle and a choice of path" loading="lazy" decoding="async"><figcaption>Choose your path.</figcaption></figure><figure><img src="/assets/img/zaptopia/shop-420.webp" srcset="/assets/img/zaptopia/shop-420.webp 420w, /assets/img/zaptopia/shop-760.webp 760w" sizes="(max-width: 760px) 30vw, 270px" width="420" height="747" alt="The shop between fights: cards, Jokers and services" loading="lazy" decoding="async"><figcaption>The shop between fights.</figcaption></figure></div>
+        </figure>
+        <h2>The December update</h2>
+        <p>The big addition is SUPER ZAP. Some creatures have a ZAP power, and three ZAPs charge a bar that doubles the COMBO of your next hit. In the middle screenshot at the top of this page only the hedgehog hits, for 3, but SUPER ZAP turns that into 3 × 2 and the Turbo Snail loses 6.</p>
+        <p>The update also added a daily Puzzle, where you have a single attack to reach a target and the order of your cards matters, new rules for the Daily Challenge, and tougher fights.</p>
+        <h2 id="engineering">How it’s built</h2>
+        <p>It’s one TypeScript codebase for both stores, wrapped with Capacitor. Three.js draws the table, the 3D creatures and the boss environments; a transparent Phaser canvas on top handles the cards, the interface and the input. Each library does what it’s good at. On low-end phones a battery saver switches itself on at first launch.</p>
+        <p>Balance is tested by a bot that plays complete runs through the real game code. Before one round of tuning it won 0 runs out of 10 and cleared 6.7 fights on average; after it, 1 win and 8.4 fights. Card costs follow a simple budget, roughly 4 to 5 stat points per energy plus a small effect, and anything outside it gets fixed.</p>
+        <p>Leaderboards and cloud saves run on Supabase without accounts: each phone gets a random id and a 16-character code that restores progress on a new device. The game is free and every card can be earned by playing. Money only buys cosmetics or Stars, the same currency you win in runs, and ads only play when you choose to watch one for a reward.</p>
 
-      <!-- 05 -->
-      <section class="cs-section grid cs-row" aria-labelledby="s5">
-        <div class="cs-label"><h2 class="label" id="s5">Shipping</h2></div>
-        <div class="cs-body">
-          <p class="lede reveal">36 release builds in the first three weeks.</p>
-          <div class="prose reveal">
-            <p>Every build is signed, smoke-tested on an emulator for crashes and uploaded to Google Play’s closed track and TestFlight. Testers get an in-app prompt when a new version is out, and a small news feed lets me talk to them without shipping an update.</p>
-            <p>Google Play asks for a two-week closed test with at least twelve testers before a new app can reach production. Zaptopia passed it and went live on Google Play on November 7, 2026, after the App Store.</p>
-            <p>The pipeline around the game is code too: Python scripts generate the icon font, logo variants and card backs, and a headless-Chrome script captures the store screenshots straight from the running game.</p>
-          </div>
-        </div>
-      </section>
-    </div>
+        <h2>Shipping</h2>
+        <p>In the first three weeks I released 36 builds. Each one is signed, checked on an emulator for crashes and uploaded to TestFlight and to Google Play’s closed track. Testers see a message in the game when a new version is out, and a small news feed lets me talk to them without shipping an update.</p>
+        <p>Google Play wants a two-week closed test with at least twelve testers before a new app can go public. Zaptopia passed it and went live there on November 7, 2026, after the App Store.</p>
+        <p>The pipeline around the game is code too: Python scripts generate the icon font, the logo variants and the card backs, and a headless Chrome script takes the store screenshots from the running game.</p>
 
-    <a class="next wrap" href="nicoletti.html">
-      <span class="label">Next case study</span>
-      <span class="next-title">Lumia Italian Living <span class="arrow" aria-hidden="true">→</span></span>
-    </a>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>© <span data-year>2026</span> Gabriele Decandia</span>
-      <span>Altamura, Italy. No cookies, no tracking.</span>
-      <a href="../#contact">Get in touch →</a>
-    </div>
-  </footer>
+        <h2 id="website">The website and the demo</h2>
+        <p>In December I replaced the placeholder page with a real website. It explains the rules with screenshots from the game, shows the 60 creatures by terrain and the eight bosses with their rules, and links to both stores. It’s in Italian and English.</p>
+        <p>The button at the top starts the game itself in the browser. It’s the same build as the app, limited to the first world, so people can try it before installing anything.</p>
+        <figure class="fig">
+          <img src="/assets/img/covers/zaptopia-site-1600.webp" srcset="/assets/img/covers/zaptopia-site-800.webp 800w, /assets/img/covers/zaptopia-site-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px" width="1600" height="1000" alt="The Zaptopia website: logo, a short description, a “Play the demo” button and a phone showing the game" loading="lazy" decoding="async">
+          <figcaption><a href="https://gabrideca7.github.io/zaptopia/en/">gabrideca7.github.io/zaptopia</a></figcaption>
+        </figure>
+      </article>
+      <a class="next" href="/work/nicoletti.html">Next<span>Lumia Italian Living →</span></a>
+    </main>
+    <footer class="bottom">
+      <span>© 2026 Gabriele Decandia</span>
+      <span>This site doesn’t use cookies.</span>
+    </footer>
+  </div>
 </body>
 </html>

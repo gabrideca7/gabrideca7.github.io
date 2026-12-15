@@ -1,129 +1,30 @@
-/* Gabriele Decandia — Portfolio. Small, dependency-free enhancements.
-   Everything here is progressive: the site reads fine without it. */
+// Two small things: the Times Square video respects reduced motion,
+// and the Sentinel page runs the thesis model in the browser.
 (() => {
-  const root = document.documentElement;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const IT = (root.lang || '').toLowerCase().startsWith('it');
+  const IT = (document.documentElement.lang || '').startsWith('it');
 
-  // Video di Times Square: chi preferisce meno movimento lo avvia da sé.
-  if (reduceMotion) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('video[autoplay]').forEach((v) => {
       v.removeAttribute('autoplay');
       v.pause();
       v.controls = true;
     });
   }
+
   const t = IT ? {
-    toLight: 'Passa al tema chiaro',
-    toDark: 'Passa al tema scuro',
-    copied: 'Copiato',
     noModel: 'Non riesco a caricare il modello: prova a ricaricare la pagina.',
     empty: 'Scrivi una frase per vedere cosa ne pensa il modello.',
     unknown: 'Nessuna di queste parole è nel vocabolario di 86 parole: il modello sta tirando a indovinare.',
-    coinFlip: 'La sicurezza sul sentiment è vicina al testa o croce: la frase è fuori da ciò che i dati di addestramento coprivano.',
+    coinFlip: 'Sul sentiment il modello è quasi a testa o croce: la frase è fuori da quello che ha visto in addestramento.',
     modelLabel: 'Etichetta del modello',
   } : {
-    toLight: 'Switch to light theme',
-    toDark: 'Switch to dark theme',
-    copied: 'Copied',
-    noModel: 'The model could not be loaded — try reloading the page.',
+    noModel: 'The model could not be loaded. Try reloading the page.',
     empty: 'Type a sentence to see what the model thinks.',
-    unknown: 'None of these words are in the 86-word vocabulary — the model is guessing from its priors.',
-    coinFlip: 'Sentiment confidence is close to a coin flip: this sentence is outside what the training data covered.',
+    unknown: 'None of these words are in the 86-word vocabulary, so the model is guessing.',
+    coinFlip: 'On sentiment the model is close to a coin flip: this sentence is outside what it saw in training.',
     modelLabel: 'Model label',
   };
 
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
-  };
-
-  /* ---------- Theme ---------- */
-  const toggle = document.querySelector('[data-theme-toggle]');
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-  const currentTheme = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
-  const syncToggle = () => {
-    if (!toggle) return;
-    const dark = currentTheme() === 'dark';
-    toggle.setAttribute('aria-pressed', String(dark));
-    toggle.setAttribute('aria-label', dark ? t.toLight : t.toDark);
-    const meta = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (meta) meta.content = getComputedStyle(document.body).backgroundColor;
-  };
-  toggle?.addEventListener('click', () => {
-    // Applied synchronously, with no transition: the switch never depends on animation frames.
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    store.set('theme', next);
-    syncToggle();
-  });
-  systemDark.addEventListener?.('change', syncToggle);
-  syncToggle();
-
-  /* ---------- Header: hide on scroll down, show on scroll up ---------- */
-  const header = document.querySelector('.site-header');
-  if (header) {
-    let lastY = window.scrollY;
-    let ticking = false;
-    const onScroll = () => {
-      const y = window.scrollY;
-      header.classList.toggle('is-scrolled', y > 8);
-      const goingDown = y > lastY && y > 240;
-      header.classList.toggle('is-hidden', goingDown && !header.contains(document.activeElement));
-      lastY = y;
-      ticking = false;
-    };
-    window.addEventListener('scroll', () => {
-      if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
-    }, { passive: true });
-    onScroll();
-  }
-
-  /* ---------- Reveal on scroll ---------- */
-  const revealables = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    revealables.forEach((el) => io.observe(el));
-  } else {
-    revealables.forEach((el) => el.classList.add('is-in'));
-  }
-
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded')));
-
-  /* ---------- Copy e-mail ---------- */
-  document.querySelectorAll('[data-copy]').forEach((btn) => {
-    const label = btn.querySelector('span');
-    const original = label?.textContent;
-    btn.addEventListener('click', async () => {
-      const value = btn.getAttribute('data-copy');
-      try {
-        await navigator.clipboard.writeText(value);
-      } catch {
-        const ta = Object.assign(document.createElement('textarea'), { value });
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.append(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch { /* nothing else to try */ }
-        ta.remove();
-      }
-      btn.dataset.copied = 'true';
-      if (label) label.textContent = t.copied;
-      setTimeout(() => {
-        btn.dataset.copied = 'false';
-        if (label) label.textContent = original;
-      }, 1800);
-    });
-  });
-
-  /* ---------- Footer year ---------- */
-  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
-
-  /* ---------- Sentinel: the thesis model, running in the browser ---------- */
   const demo = document.querySelector('[data-sentinel]');
   if (demo) initSentinel(demo);
 
