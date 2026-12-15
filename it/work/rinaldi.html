@@ -18,30 +18,36 @@
   <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og-it.jpg">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11110f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261215">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261215b">
 </head>
-<body>
+<body class="tone has-band" style="--pc: #2d5a27; --pt: #fbf8f0; --pcd: #2d5a27; --ptd: #fbf8f0">
   <a class="skip" href="#main">Vai al contenuto</a>
-  <div class="page">
-    <header class="top">
-      <a class="name" href="/it/">Gabriele Decandia</a>
-      <nav aria-label="Principale"><a href="/it/#work">Lavori</a><a href="/it/#about">Chi sono</a><a href="/it/#contact">Contatti</a><a href="/work/rinaldi.html" hreflang="en" lang="en">English</a></nav>
+  <div class="topbar">
+    <header class="top wrap">
+      <a class="name" href="/it/">Gabriele Decandia<i>.</i></a>
+      <nav aria-label="Principale"><a href="/it/#work">Lavori</a><a href="/it/#about" class="hide-s">Chi sono</a><a href="#contact">Contatti</a><a href="/work/rinaldi.html" hreflang="en" lang="en">English</a></nav>
     </header>
-    <main id="main">
-      <a class="back" href="/it/#work">← Tutti i lavori</a>
-      <div class="cs-head">
+  </div>
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="/it/#work">← Tutti i lavori</a>
         <h1>Caseificio Rinaldi</h1>
-        <p>Un negozio online, un piccolo brand e la scheda Google di un nuovo caseificio vicino ad Altamura, impostati perché chi sta al bancone possa gestirli da solo.</p>
+        <p class="sub">Un negozio online, un piccolo brand e la scheda Google di un nuovo caseificio vicino ad Altamura, impostati perché chi sta al bancone possa gestirli da solo.</p>
+        <dl class="cs-facts"><div><dt>Quando</dt><dd>2026</dd></div><div><dt>Cliente</dt><dd>Caseificio Artigianale Rinaldi Km Zero, caseificio di famiglia ad Altamura</dd></div><div><dt>Cosa ho fatto</dt><dd>Negozio online, linee guida del brand, testi, scheda Google, piano social</dd></div><div><dt>Online</dt><dd><a href="https://caseificiorinaldikmzero.it">caseificiorinaldikmzero.it</a></dd></div></dl>
       </div>
-      <dl class="cs-facts"><div><dt>Quando</dt><dd>2026</dd></div><div><dt>Cliente</dt><dd>Caseificio Artigianale Rinaldi Km Zero, caseificio di famiglia ad Altamura</dd></div><div><dt>Cosa ho fatto</dt><dd>Negozio online, linee guida del brand, testi, scheda Google, piano social</dd></div><div><dt>Online</dt><dd><a href="https://caseificiorinaldikmzero.it">caseificiorinaldikmzero.it</a></dd></div></dl>
-      <figure class="cover"><img src="/assets/img/covers/rinaldi-1600.webp" srcset="/assets/img/covers/rinaldi-800.webp 800w, /assets/img/covers/rinaldi-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px" width="1600" height="1000" alt="Il negozio del Caseificio Rinaldi su un portatile e su un telefono" decoding="async"></figure>
-      <article class="article">
+    </section>
+      <div class="wrap cs-cover">
+      <figure><img src="/assets/img/covers/rinaldi-1600.webp" srcset="/assets/img/covers/rinaldi-800.webp 800w, /assets/img/covers/rinaldi-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 1184px" width="1600" height="1000" alt="Il negozio del Caseificio Rinaldi su un portatile e su un telefono" decoding="async"></figure>
+      </div>
+    <article class="article">
         <h2>Il caseificio</h2>
         <p>Il Caseificio Rinaldi è un caseificio di famiglia sulla provinciale tra Altamura e Laterza. Il latte della Murgia arriva la mattina e a pranzo fior di latte, scamorze, ricotta e stagionati sono già sul bancone. Ha aperto il 26 aprile 2026 e doveva esistere online dal primo giorno: su Google Maps, sui social e con un negozio per ordini e ritiro.</p>
 
@@ -68,13 +74,20 @@
           <div class="scroll" tabindex="0" role="region" aria-label="La home del Caseificio Rinaldi, dall’alto in basso"><img src="/assets/img/rinaldi/full-1100.webp" width="1100" height="2803" alt="La home del Caseificio Rinaldi, dall’alto in basso" loading="lazy" decoding="async"></div>
           <figcaption>La home intera. Scorri dentro il riquadro, oppure vai su <a href="https://caseificiorinaldikmzero.it">caseificiorinaldikmzero.it</a>.</figcaption>
         </figure>
-      </article>
-      <a class="next" href="/it/work/sentinel.html">Prossimo<span>Outsyd Sentinel →</span></a>
-    </main>
-    <footer class="bottom">
-      <span>© 2026 Gabriele Decandia</span>
-      <span>Questo sito non usa cookie.</span>
-    </footer>
-  </div>
+    </article>
+    <a class="next-band tone" style="--pc: #dfe5f2; --pt: #13213d; --pcd: #182038; --ptd: #dfe5f2" href="/it/work/sentinel.html"><div class="wrap"><span>Prossimo progetto</span><strong>Outsyd Sentinel <i aria-hidden="true">→</i></strong></div></a>
+  </main>
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <p class="lead">Hai in mente un’app, un gioco o un sito? Scrivimi. L’email è il modo più veloce.</p>
+      <a class="mail" href="mailto:g.deca7@gmail.com">g.deca7@gmail.com <span aria-hidden="true">→</span></a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/gabriele-decandia-0a885b392">LinkedIn</a></li>
+        <li><a href="https://github.com/gabrideca7">GitHub</a></li>
+        <li><a href="https://www.instagram.com/gabrieledecandiaa/">Instagram</a></li>
+      </ul>
+      <div class="base"><span>© 2026 Gabriele Decandia · Altamura</span><span>Questo sito non usa cookie.</span></div>
+    </div>
+  </footer>
 </body>
 </html>
