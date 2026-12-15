@@ -1,231 +1,99 @@
 <!doctype html>
-<html lang="it" class="no-js">
+<html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Outsyd Sentinel, una tesi di machine learning · Gabriele Decandia</title>
-  <meta name="description" content="Caso studio: Outsyd Sentinel, un prototipo di machine learning che smista le recensioni dei viaggiatori al reparto giusto e ne classifica il sentiment. Prova il modello addestrato dal vivo nel browser.">
+  <title>Outsyd Sentinel · Gabriele Decandia</title>
+  <meta name="description" content="Outsyd Sentinel, la mia tesi triennale: regressione logistica che smista le recensioni dei viaggiatori per reparto e sentiment. Prova il modello nel browser.">
+  <meta name="author" content="Gabriele Decandia">
   <link rel="canonical" href="https://gabrideca7.github.io/it/work/sentinel.html">
   <link rel="alternate" hreflang="en" href="https://gabrideca7.github.io/work/sentinel.html">
   <link rel="alternate" hreflang="it" href="https://gabrideca7.github.io/it/work/sentinel.html">
+  <link rel="alternate" hreflang="x-default" href="https://gabrideca7.github.io/work/sentinel.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Outsyd Sentinel, una tesi di machine learning">
-  <meta property="og:description" content="Smistare le recensioni dei viaggiatori con il machine learning, e perché un punteggio perfetto non è una buona notizia.">
+  <meta property="og:site_name" content="Gabriele Decandia">
+  <meta property="og:title" content="Outsyd Sentinel · Gabriele Decandia">
+  <meta property="og:description" content="Outsyd Sentinel, la mia tesi triennale: regressione logistica che smista le recensioni dei viaggiatori per reparto e sentiment. Prova il modello nel browser.">
   <meta property="og:url" content="https://gabrideca7.github.io/it/work/sentinel.html">
-  <meta property="og:locale" content="it_IT">
   <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og-it.jpg">
+  <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f7f7f5">
-  <link rel="icon" href="../../favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="../../favicon.png" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-  <link rel="preload" href="../../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/data/sentinel-model.json" as="fetch" type="application/json" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=2026120901">
-  <script>
-    (function () {
-      var d = document.documentElement;
-      d.className = d.className.replace('no-js', 'js');
-      try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') d.dataset.theme = t; } catch (e) {}
-    })();
-  </script>
-  <script src="../../assets/js/main.js?v=2026120901" defer></script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261215">
+  <script src="/assets/js/main.js?v=20261215" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Vai al contenuto</a>
-
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../" aria-label="Gabriele Decandia, home">Gabriele Decandia<span class="brand-dot">.</span></a>
-      <nav class="nav" aria-label="Principale">
-        <a href="../#work" aria-current="page">Lavori</a>
-        <a href="../#about">Chi sono</a>
-        <a href="../#contact">Contatti</a>
-      </nav>
-      <div class="header-meta">
-        <nav class="lang-switch mono" aria-label="Lingua"><a href="../../work/sentinel.html" hreflang="en" lang="en" title="English version">EN</a><span aria-current="true">IT</span></nav>
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambia tema">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.2"/><path class="half" d="M8 1.6a6.4 6.4 0 0 1 0 12.8z" fill="currentColor"/></svg>
-        </button>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <div class="page">
+    <header class="top">
+      <a class="name" href="/it/">Gabriele Decandia</a>
+      <nav aria-label="Principale"><a href="/it/#work">Lavori</a><a href="/it/#about">Chi sono</a><a href="/it/#contact">Contatti</a><a href="/work/sentinel.html" hreflang="en" lang="en">English</a></nav>
+    </header>
+    <main id="main">
+      <a class="back" href="/it/#work">← Tutti i lavori</a>
+      <div class="cs-head">
+        <h1>Outsyd Sentinel</h1>
+        <p>La mia tesi triennale: un piccolo modello che manda ogni recensione al team giusto, e perché il suo punteggio perfetto non è una buona notizia.</p>
       </div>
-    </div>
-  </header>
+      <dl class="cs-facts"><div><dt>Quando</dt><dd>2026</dd></div><div><dt>Cos’è</dt><dd>Tesi di laurea triennale in Informatica (L-31)</dd></div><div><dt>Cosa ho fatto</dt><dd>Dati, modelli, dashboard, elaborato</dd></div><div><dt>Fatto con</dt><dd>Python, scikit-learn, pandas, Streamlit</dd></div></dl>
 
-  <main id="main">
-    <section class="wrap cs-hero">
-      <a class="cs-back" href="../#work"><span class="arrow" aria-hidden="true">←</span> Tutti i lavori</a>
-      <div class="cs-kicker"><span class="label">Tesi triennale, 2026</span><span class="tag tag--status">Progetto di tesi</span></div>
-      <h1 class="cs-title cs-title--long">Outsyd Sentinel</h1>
-      <p class="lede cs-sub">Un modello che manda ogni recensione al team giusto, e perché il suo punteggio perfetto non è una buona notizia.</p>
+      <article class="article">
+        <h2>L’idea</h2>
+        <p>Hotel e app di viaggio ricevono un flusso continuo di commenti scritti liberamente, e quasi tutti finiscono in un’unica casella. Ogni lamentela ha qualcuno che potrebbe risolverla; il difficile è fargliela arrivare. Sentinel legge ogni recensione e decide due cose: quale reparto deve occuparsene (accoglienza, cibo e ristorazione, servizi e Wi‑Fi, oppure posizione) e se l’ospite è contento. Chi può sistemare una doccia fredda vede la lamentela sulla doccia fredda.</p>
 
-      <dl class="grid cs-meta">
-        <div><dt class="label">Contesto</dt><dd>Laurea triennale in Informatica (L-31), project work sul machine learning per i processi aziendali</dd></div>
-        <div><dt class="label">Ruolo</dt><dd>Tutto: dati, modelli, dashboard, elaborato</dd></div>
-        <div><dt class="label">Tecnologie</dt><dd>Python · scikit-learn · pandas · Streamlit · seaborn</dd></div>
-        <div><dt class="label">Anno</dt><dd>2026</dd></div>
-      </dl>
-    </section>
+        <h2>Come funziona</h2>
+        <p>I dati sono 800 recensioni sintetiche e bilanciate, con gli stessi campi dei commenti di Outsyd: id, utente, testo, data. Nessun dato personale. Ogni recensione viene portata in minuscolo, ripulita dalla punteggiatura e trasformata in un bag of words con il <code>CountVectorizer</code> di scikit-learn. Due regressioni logistiche, una per il reparto e una per il sentiment, sono addestrate sull’80% delle recensioni e testate sul restante 20%. Una dashboard in Streamlit analizza una recensione alla volta, elabora un CSV in blocco e mostra le metriche.</p>
+        <p>Perché non una rete neurale? Per 800 frasi brevi non serve. La regressione logistica si addestra in millisecondi, i suoi pesi si leggono e si spiegano, e un piccolo team la riaddestra su un portatile. Per un processo aziendale vale più di qualche punto di accuratezza.</p>
 
-    <section class="wrap cs-cover reveal" aria-label="Risultati in sintesi">
-      <div class="media media--wide media--sentinel">
-        <div>
-          <p class="sentinel-score">100<small>%</small></p>
-          <p class="sentinel-note">di accuratezza sul test set, ed è proprio per questo che non mi fido.</p>
-        </div>
-        <div class="sentinel-mats" aria-hidden="true">
-          <div class="cm">
-            <div class="cm-grid" style="--n: 4">
-              <span class="cm-cell hot" style="--v: 1">36</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span>
-              <span class="cm-cell" style="--v: 0">0</span><span class="cm-cell hot" style="--v: 1">44</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span>
-              <span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell hot" style="--v: 1">36</span><span class="cm-cell" style="--v: 0">0</span>
-              <span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell hot" style="--v: 1">44</span>
+        <h2 id="demo">Provalo</h2>
+        <p>Questo è il modello addestrato, che gira nel tuo browser. Ho esportato vocabolario e pesi dalla pipeline di scikit-learn in un file JSON da 6 KB; la pagina divide il testo in parole come fa <code>CountVectorizer</code> e fa i calcoli in JavaScript. I risultati coincidono con quelli di Python fino alla quarta cifra decimale. Scrivi una recensione o parti da un esempio.</p>
+        <div class="demo" data-sentinel data-model="/assets/data/sentinel-model.json">
+          <div>
+            <label for="review">Un viaggiatore scrive</label>
+            <textarea id="review" rows="4" spellcheck="false" autocomplete="off">Il wifi era lento</textarea>
+            <div class="examples" aria-label="Esempi"><button type="button" data-example="Il wifi era lento">Il wifi era lento</button><button type="button" data-example="Lo staff della reception era gentile e sorridente">Lo staff della reception era gentile e sorridente</button><button type="button" data-example="Quartiere rumoroso e strada trafficata">Quartiere rumoroso e strada trafficata</button><button type="button" data-example="La vista sul mare era stupenda">La vista sul mare era stupenda <span>(parola mai vista)</span></button><button type="button" data-example="Il letto era scomodo ma il caffè era ottimo">Il letto era scomodo ma il caffè era ottimo <span>(giudizi opposti)</span></button><button type="button" data-example="Absolutely loved the breakfast">Absolutely loved the breakfast <span>(in inglese)</span></button></div>
+            <p class="demo-note">Gli ultimi tre servono a metterlo in difficoltà.</p>
+          </div>
+          <div aria-live="polite">
+            <div class="result">
+              <h3>Smista a</h3>
+              <p class="result-value" data-out="cat">—</p>
+              <div class="bars" data-bars="cat"></div>
             </div>
-            <p class="cm-cap">Reparto · 4 classi</p>
-          </div>
-          <div class="cm cm--sent">
-            <div class="cm-grid" style="--n: 2">
-              <span class="cm-cell hot" style="--v: 1">71</span><span class="cm-cell" style="--v: 0">0</span>
-              <span class="cm-cell" style="--v: 0">0</span><span class="cm-cell hot" style="--v: 1">89</span>
+            <div class="result">
+              <h3>Sentiment</h3>
+              <p class="result-value" data-out="sent">—</p>
+              <div class="bars" data-bars="sent"></div>
             </div>
-            <p class="cm-cap">Sentiment</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap">
-      <!-- 01 -->
-      <section class="cs-section grid cs-row" aria-labelledby="s1">
-        <div class="cs-label"><h2 class="label" id="s1">L’idea</h2></div>
-        <div class="cs-body">
-          <p class="lede reveal">Ogni lamentela ha qualcuno che può risolverla. Il difficile è fargliela arrivare.</p>
-          <div class="prose reveal">
-            <p>Hotel e app di viaggio ricevono un flusso continuo di commenti scritti liberamente, e quasi tutti finiscono in un’unica casella. Sentinel legge ogni recensione e prende due decisioni: quale reparto deve occuparsene (accoglienza, cibo e ristorazione, servizi e Wi‑Fi, o posizione) e se l’ospite è soddisfatto. Chi può sistemare una doccia fredda vede la lamentela che la riguarda, invece che tutti o nessuno.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 02 -->
-      <section class="cs-section grid cs-row" aria-labelledby="s2">
-        <div class="cs-label"><h2 class="label" id="s2">Come funziona</h2></div>
-        <div class="cs-body">
-          <ol class="pipeline reveal">
-            <li><strong>Dati</strong>800 recensioni sintetiche e bilanciate, con la stessa struttura dei commenti di Outsyd: id, utente, testo, data. Nessun dato personale.</li>
-            <li><strong>Pre-elaborazione</strong>Tutto in minuscolo, punteggiatura rimossa, un bag of words costruito con <code>CountVectorizer</code>.</li>
-            <li><strong>Due modelli</strong>Regressione logistica per il reparto (4 classi) e per il sentiment (2), addestrati sull’80% dei dati e testati sul restante 20%.</li>
-            <li><strong>Dashboard</strong>Streamlit: analizza una recensione con il grado di sicurezza, elabora un CSV in blocco, mostra le metriche.</li>
-          </ol>
-          <div class="prose reveal">
-            <p><strong>Perché non una rete neurale?</strong> 800 frasi brevi non ne hanno bisogno. La regressione logistica si addestra in millisecondi, i suoi pesi si possono leggere e spiegare e un piccolo team può riaddestrarla su un portatile. Per un processo aziendale questo conta più di qualche punto di accuratezza.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03 -->
-      <section class="cs-section grid cs-row" id="try" aria-labelledby="s3">
-        <div class="cs-label"><h2 class="label" id="s3">Provalo</h2></div>
-        <div class="cs-body">
-          <p class="lede reveal">Questo è il modello addestrato, che gira nel tuo browser.</p>
-          <div class="prose reveal">
-            <p>Ho esportato il vocabolario e i pesi della regressione dalla pipeline di scikit-learn in un file JSON da 6&nbsp;KB. La pagina divide il testo in parole esattamente come fa <code>CountVectorizer</code> e fa i calcoli in JavaScript. I risultati coincidono con quelli di Python fino alla quarta cifra decimale. Scrivi una recensione o parti da un esempio.</p>
-          </div>
-        </div>
-        <div class="cs-full mt-m reveal">
-          <div class="demo" data-sentinel data-model="../../assets/data/sentinel-model.json">
-            <div class="demo-in">
-              <label class="label" for="review">Un viaggiatore scrive…</label>
-              <textarea id="review" spellcheck="false" autocomplete="off">Il wifi era lento</textarea>
-              <div class="demo-chips" aria-label="Esempi">
-                <button class="chip-btn" type="button" data-example="Il wifi era lento">Il wifi era lento</button>
-                <button class="chip-btn" type="button" data-example="Lo staff della reception era gentile e sorridente">Lo staff della reception era gentile e sorridente</button>
-                <button class="chip-btn" type="button" data-example="Quartiere rumoroso e strada trafficata">Quartiere rumoroso e strada trafficata</button>
-                <button class="chip-btn" type="button" data-example="La vista sul mare era stupenda">La vista sul mare era stupenda <em>(parola mai vista)</em></button>
-                <button class="chip-btn" type="button" data-example="Il letto era scomodo ma il caffè era ottimo">Il letto era scomodo ma il caffè era ottimo <em>(giudizi opposti)</em></button>
-                <button class="chip-btn" type="button" data-example="Absolutely loved the breakfast">Absolutely loved the breakfast <em>(in inglese)</em></button>
-              </div>
-              <p class="demo-hint">Gli ultimi tre servono a metterlo in crisi.</p>
+            <div class="result">
+              <h3>Parole che il modello conosce</h3>
+              <p class="tokens" data-out="tokens"></p>
             </div>
-            <div class="demo-out" aria-live="polite">
-              <div>
-                <span class="label">Smista a</span>
-                <p class="result-value" data-out="cat">—</p>
-                <div class="bars" data-bars="cat"></div>
-              </div>
-              <div>
-                <span class="label">Sentiment</span>
-                <p class="result-value" data-out="sent">—</p>
-                <div class="bars" data-bars="sent"></div>
-              </div>
-              <div>
-                <span class="label">Parole che il modello conosce</span>
-                <p class="tokens mt-s" data-out="tokens"></p>
-              </div>
-              <p class="confidence-warn" data-out="warn"></p>
-            </div>
+            <p class="warn" data-out="warn"></p>
           </div>
         </div>
-      </section>
 
-      <!-- 04 -->
-      <section class="cs-section grid cs-row" aria-labelledby="s4">
-        <div class="cs-label"><h2 class="label" id="s4">Il problema del 100%</h2></div>
-        <div class="cs-body">
-          <p class="lede reveal">Entrambi i modelli hanno fatto 100% sul test set. Questo dovrebbe insospettirti.</p>
-          <div class="prose reveal">
-            <p>Il test set veniva dallo stesso generatore del training set: lo stesso vocabolario di 86 parole, le stesse strutture di frase. Separarli alla perfezione dimostra che la pipeline funziona dall’inizio alla fine, non che capisca le recensioni. Dagli una frase che il generatore non ha mai scritto e la sicurezza sul sentiment scivola verso il testa o croce: «la vista sul mare era stupenda» risulta leggermente negativa, perché la parola «stupenda» non l’ha mai vista.</p>
-            <p>Cosa servirebbe per usarlo davvero: recensioni etichettate di ospiti reali; TF-IDF con coppie di parole, così «non funzionava» viene letto come un’unica idea negativa; un transformer multilingue, se il budget lo permette; e una Cloud Function che etichetta ogni commento prima che venga scritto nel database.</p>
-          </div>
-        </div>
-        <div class="cs-full mt-l reveal">
-          <div class="figure-panel">
-            <div class="cm-pair">
-              <div class="cm" style="--fg: var(--ink)">
-                <div class="cm-grid" style="--n: 4">
-                  <span class="cm-cell hot" style="--v: 1">36</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span>
-                  <span class="cm-cell" style="--v: 0">0</span><span class="cm-cell hot" style="--v: 1">44</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span>
-                  <span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell hot" style="--v: 1">36</span><span class="cm-cell" style="--v: 0">0</span>
-                  <span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell" style="--v: 0">0</span><span class="cm-cell hot" style="--v: 1">44</span>
-                </div>
-                <div class="cm-axis"><span>Accoglienza</span><span>Cibo</span><span>Posizione</span><span>Servizi</span></div>
-                <p class="cm-cap">Reparto, previsto e reale, 160 recensioni di test</p>
-              </div>
-              <div class="cm cm--sent" style="--fg: var(--ink)">
-                <div class="cm-grid" style="--n: 2">
-                  <span class="cm-cell hot" style="--v: 1">71</span><span class="cm-cell" style="--v: 0">0</span>
-                  <span class="cm-cell" style="--v: 0">0</span><span class="cm-cell hot" style="--v: 1">89</span>
-                </div>
-                <div class="cm-axis"><span>Negativo</span><span>Positivo</span></div>
-                <p class="cm-cap">Sentiment, previsto e reale</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        <h2>Perché il 100% è una cattiva notizia</h2>
+        <p>Entrambi i modelli hanno fatto 100% sul test set. Questo dovrebbe insospettire chiunque.</p>
+        <div class="tables"><table class="matrix"><caption>Reparto: nelle righe l’etichetta reale, nelle colonne la previsione. 160 recensioni di test.</caption><thead><tr><th scope="col">Reale ↓ previsto →</th><th scope="col">Accoglienza</th><th scope="col">Cibo</th><th scope="col">Posizione</th><th scope="col">Servizi</th></tr></thead><tbody><tr><th scope="row">Accoglienza</th><td class="hit">36</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Cibo</th><td>0</td><td class="hit">44</td><td>0</td><td>0</td></tr><tr><th scope="row">Posizione</th><td>0</td><td>0</td><td class="hit">36</td><td>0</td></tr><tr><th scope="row">Servizi</th><td>0</td><td>0</td><td>0</td><td class="hit">44</td></tr></tbody></table><table class="matrix"><caption>Sentiment, stesso test set.</caption><thead><tr><th scope="col">Reale ↓ previsto →</th><th scope="col">Negativo</th><th scope="col">Positivo</th></tr></thead><tbody><tr><th scope="row">Negativo</th><td class="hit">71</td><td>0</td></tr><tr><th scope="row">Positivo</th><td>0</td><td class="hit">89</td></tr></tbody></table></div>
+        <p>Le recensioni di test venivano dallo stesso generatore di quelle di addestramento: le stesse 86 parole, le stesse strutture di frase. Separarle alla perfezione dimostra che la pipeline funziona dall’inizio alla fine, non che capisce le recensioni. Dagli una frase che il generatore non ha mai scritto e il sentiment scivola verso il testa o croce: «la vista sul mare era stupenda» risulta leggermente negativa, perché la parola <em>stupenda</em> non l’ha mai vista.</p>
+        <p>Per usarlo davvero servirebbero recensioni di ospiti veri, etichettate da persone; TF-IDF con coppie di parole, così «non funzionava» viene letto come un’unica idea negativa; un transformer multilingue, se il budget lo permette; e una Cloud Function che etichetti ogni commento prima del salvataggio.</p>
 
-      <!-- 05 -->
-      <section class="cs-section grid cs-row" aria-labelledby="s5">
-        <div class="cs-label"><h2 class="label" id="s5">Il legame con Outsyd</h2></div>
-        <div class="cs-body">
-          <div class="prose reveal">
-            <p>Sentinel è stato progettato intorno ai dati che <a href="outsyd.html">Outsyd</a> ha già. I commenti dell’app sono salvati con gli stessi campi prodotti dal generatore, quindi il classificatore può stare in una Cloud Function tra l’utente e il database e aggiungere a ogni commento reparto e sentiment prima del salvataggio.</p>
-            <p>La tesi racconta tutto il percorso (requisiti, sviluppo iterativo, valutazione e suoi limiti) e collega ogni passaggio agli esami che ci stanno dietro: probabilità e statistica, algoritmi, basi di dati, organizzazione e marketing.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <a class="next wrap" href="outsyd.html">
-      <span class="label">Si ricomincia</span>
-      <span class="next-title">Outsyd <span class="arrow" aria-hidden="true">→</span></span>
-    </a>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>© <span data-year>2026</span> Gabriele Decandia</span>
-      <span>Altamura. Niente cookie, niente tracciamento.</span>
-      <a href="../#contact">Scrivimi →</a>
-    </div>
-  </footer>
+        <h2>Dove si inserisce in Outsyd</h2>
+        <p>Ho progettato Sentinel intorno ai dati che <a href="outsyd.html">Outsyd</a> ha già. L’app salva i commenti con gli stessi campi prodotti dal generatore, quindi il classificatore potrebbe stare in una Cloud Function tra l’utente e il database e aggiungere reparto e sentiment a ogni commento prima che venga scritto.</p>
+        <p>La tesi racconta tutto il percorso (requisiti, sviluppo iterativo, valutazione e limiti) e collega ogni passaggio agli esami che ci stanno dietro: probabilità e statistica, algoritmi, basi di dati, organizzazione e marketing.</p>
+      </article>
+      <a class="next" href="/it/work/outsyd.html">Prossimo<span>Outsyd →</span></a>
+    </main>
+    <footer class="bottom">
+      <span>© 2026 Gabriele Decandia</span>
+      <span>Questo sito non usa cookie.</span>
+    </footer>
+  </div>
 </body>
 </html>
