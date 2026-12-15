@@ -18,30 +18,36 @@
   <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og-it.jpg">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11110f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261215">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261215b">
 </head>
-<body>
+<body class="tone has-band" style="--pc: #e6dfd3; --pt: #2b241c; --pcd: #2a251f; --ptd: #ece6db">
   <a class="skip" href="#main">Vai al contenuto</a>
-  <div class="page">
-    <header class="top">
-      <a class="name" href="/it/">Gabriele Decandia</a>
-      <nav aria-label="Principale"><a href="/it/#work">Lavori</a><a href="/it/#about">Chi sono</a><a href="/it/#contact">Contatti</a><a href="/work/nicoletti.html" hreflang="en" lang="en">English</a></nav>
+  <div class="topbar">
+    <header class="top wrap">
+      <a class="name" href="/it/">Gabriele Decandia<i>.</i></a>
+      <nav aria-label="Principale"><a href="/it/#work">Lavori</a><a href="/it/#about" class="hide-s">Chi sono</a><a href="#contact">Contatti</a><a href="/work/nicoletti.html" hreflang="en" lang="en">English</a></nav>
     </header>
-    <main id="main">
-      <a class="back" href="/it/#work">← Tutti i lavori</a>
-      <div class="cs-head">
+  </div>
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="/it/#work">← Tutti i lavori</a>
         <h1>Lumia Italian Living</h1>
-        <p>Il sito del laboratorio di imbottiti di mio zio, ad Altamura, in italiano e in inglese.</p>
+        <p class="sub">Il sito del laboratorio di imbottiti di mio zio, ad Altamura, in italiano e in inglese.</p>
+        <dl class="cs-facts"><div><dt>Quando</dt><dd>2025, rifatto nel 2026</dd></div><div><dt>Cliente</dt><dd>Il laboratorio di imbottiti di mio zio, ad Altamura</dd></div><div><dt>Cosa ho fatto</dt><dd>Design, codice, testi, ritocco delle foto</dd></div><div><dt>Online</dt><dd><a href="https://www.lumiaitalianliving.com">lumiaitalianliving.com</a></dd></div></dl>
       </div>
-      <dl class="cs-facts"><div><dt>Quando</dt><dd>2025, rifatto nel 2026</dd></div><div><dt>Cliente</dt><dd>Il laboratorio di imbottiti di mio zio, ad Altamura</dd></div><div><dt>Cosa ho fatto</dt><dd>Design, codice, testi, ritocco delle foto</dd></div><div><dt>Online</dt><dd><a href="https://www.lumiaitalianliving.com">lumiaitalianliving.com</a></dd></div></dl>
-      <figure class="cover"><img src="/assets/img/covers/lumia-1600.webp" srcset="/assets/img/covers/lumia-800.webp 800w, /assets/img/covers/lumia-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px" width="1600" height="1000" alt="Il sito di Lumia Italian Living su un portatile e su un telefono" decoding="async"></figure>
-      <article class="article">
+    </section>
+      <div class="wrap cs-cover">
+      <figure><img src="/assets/img/covers/lumia-1600.webp" srcset="/assets/img/covers/lumia-800.webp 800w, /assets/img/covers/lumia-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 1184px" width="1600" height="1000" alt="Il sito di Lumia Italian Living su un portatile e su un telefono" decoding="async"></figure>
+      </div>
+    <article class="article">
         <h2>La richiesta</h2>
         <p>Mio zio fa divani, Chesterfield e letti imbottiti da anni, e fino all’anno scorso non aveva un sito. I clienti arrivavano col passaparola. Gli serviva un posto dove mostrare tutto quello che fa, un link da mandare ai clienti stranieri e niente da pagare o da aggiornare ogni mese.</p>
         <p>Per questo è HTML, CSS e JavaScript su un hosting statico che costa poco. Nessun framework, nessuna build, nessun pannello di cui dimenticare la password.</p>
@@ -71,13 +77,20 @@
           <div class="scroll" tabindex="0" role="region" aria-label="La home di Lumia Italian Living, dall’alto in basso"><img src="/assets/img/nicoletti/full-1100.webp" width="1100" height="7243" alt="La home di Lumia Italian Living, dall’alto in basso" loading="lazy" decoding="async"></div>
           <figcaption>La home intera. Scorri dentro il riquadro, oppure vai su <a href="https://www.lumiaitalianliving.com">lumiaitalianliving.com</a>.</figcaption>
         </figure>
-      </article>
-      <a class="next" href="/it/work/rinaldi.html">Prossimo<span>Caseificio Rinaldi →</span></a>
-    </main>
-    <footer class="bottom">
-      <span>© 2026 Gabriele Decandia</span>
-      <span>Questo sito non usa cookie.</span>
-    </footer>
-  </div>
+    </article>
+    <a class="next-band tone" style="--pc: #2d5a27; --pt: #fbf8f0; --pcd: #2d5a27; --ptd: #fbf8f0" href="/it/work/rinaldi.html"><div class="wrap"><span>Prossimo progetto</span><strong>Caseificio Rinaldi <i aria-hidden="true">→</i></strong></div></a>
+  </main>
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <p class="lead">Hai in mente un’app, un gioco o un sito? Scrivimi. L’email è il modo più veloce.</p>
+      <a class="mail" href="mailto:g.deca7@gmail.com">g.deca7@gmail.com <span aria-hidden="true">→</span></a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/gabriele-decandia-0a885b392">LinkedIn</a></li>
+        <li><a href="https://github.com/gabrideca7">GitHub</a></li>
+        <li><a href="https://www.instagram.com/gabrieledecandiaa/">Instagram</a></li>
+      </ul>
+      <div class="base"><span>© 2026 Gabriele Decandia · Altamura</span><span>Questo sito non usa cookie.</span></div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -18,31 +18,35 @@
   <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og-it.jpg">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11110f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261215">
-  <script src="/assets/js/main.js?v=20261215" defer></script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261215b">
+  <script src="/assets/js/main.js?v=20261215b" defer></script>
 </head>
-<body>
+<body class="tone has-band" style="--pc: #dfe5f2; --pt: #13213d; --pcd: #182038; --ptd: #dfe5f2">
   <a class="skip" href="#main">Vai al contenuto</a>
-  <div class="page">
-    <header class="top">
-      <a class="name" href="/it/">Gabriele Decandia</a>
-      <nav aria-label="Principale"><a href="/it/#work">Lavori</a><a href="/it/#about">Chi sono</a><a href="/it/#contact">Contatti</a><a href="/work/sentinel.html" hreflang="en" lang="en">English</a></nav>
+  <div class="topbar">
+    <header class="top wrap">
+      <a class="name" href="/it/">Gabriele Decandia<i>.</i></a>
+      <nav aria-label="Principale"><a href="/it/#work">Lavori</a><a href="/it/#about" class="hide-s">Chi sono</a><a href="#contact">Contatti</a><a href="/work/sentinel.html" hreflang="en" lang="en">English</a></nav>
     </header>
-    <main id="main">
-      <a class="back" href="/it/#work">← Tutti i lavori</a>
-      <div class="cs-head">
+  </div>
+  <main id="main">
+    <section class="cs-hero" style="padding-bottom: clamp(56px, 7vw, 96px)">
+      <div class="wrap">
+        <a class="back" href="/it/#work">← Tutti i lavori</a>
         <h1>Outsyd Sentinel</h1>
-        <p>La mia tesi triennale: un piccolo modello che manda ogni recensione al team giusto, e perché il suo punteggio perfetto non è una buona notizia.</p>
+        <p class="sub">La mia tesi triennale: un piccolo modello che manda ogni recensione al team giusto, e perché il suo punteggio perfetto non è una buona notizia.</p>
+        <dl class="cs-facts"><div><dt>Quando</dt><dd>2026</dd></div><div><dt>Cos’è</dt><dd>Tesi di laurea triennale in Informatica (L-31)</dd></div><div><dt>Cosa ho fatto</dt><dd>Dati, modelli, dashboard, elaborato</dd></div><div><dt>Fatto con</dt><dd>Python, scikit-learn, pandas, Streamlit</dd></div></dl>
       </div>
-      <dl class="cs-facts"><div><dt>Quando</dt><dd>2026</dd></div><div><dt>Cos’è</dt><dd>Tesi di laurea triennale in Informatica (L-31)</dd></div><div><dt>Cosa ho fatto</dt><dd>Dati, modelli, dashboard, elaborato</dd></div><div><dt>Fatto con</dt><dd>Python, scikit-learn, pandas, Streamlit</dd></div></dl>
+    </section>
 
-      <article class="article">
+    <article class="article">
         <h2>L’idea</h2>
         <p>Hotel e app di viaggio ricevono un flusso continuo di commenti scritti liberamente, e quasi tutti finiscono in un’unica casella. Ogni lamentela ha qualcuno che potrebbe risolverla; il difficile è fargliela arrivare. Sentinel legge ogni recensione e decide due cose: quale reparto deve occuparsene (accoglienza, cibo e ristorazione, servizi e Wi‑Fi, oppure posizione) e se l’ospite è contento. Chi può sistemare una doccia fredda vede la lamentela sulla doccia fredda.</p>
 
@@ -87,13 +91,20 @@
         <h2>Dove si inserisce in Outsyd</h2>
         <p>Ho progettato Sentinel intorno ai dati che <a href="outsyd.html">Outsyd</a> ha già. L’app salva i commenti con gli stessi campi prodotti dal generatore, quindi il classificatore potrebbe stare in una Cloud Function tra l’utente e il database e aggiungere reparto e sentiment a ogni commento prima che venga scritto.</p>
         <p>La tesi racconta tutto il percorso (requisiti, sviluppo iterativo, valutazione e limiti) e collega ogni passaggio agli esami che ci stanno dietro: probabilità e statistica, algoritmi, basi di dati, organizzazione e marketing.</p>
-      </article>
-      <a class="next" href="/it/work/outsyd.html">Prossimo<span>Outsyd →</span></a>
-    </main>
-    <footer class="bottom">
-      <span>© 2026 Gabriele Decandia</span>
-      <span>Questo sito non usa cookie.</span>
-    </footer>
-  </div>
+    </article>
+    <a class="next-band tone" style="--pc: #dbe7f6; --pt: #0b2a4c; --pcd: #10233d; --ptd: #dbe7f6" href="/it/work/outsyd.html"><div class="wrap"><span>Prossimo progetto</span><strong>Outsyd <i aria-hidden="true">→</i></strong></div></a>
+  </main>
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <p class="lead">Hai in mente un’app, un gioco o un sito? Scrivimi. L’email è il modo più veloce.</p>
+      <a class="mail" href="mailto:g.deca7@gmail.com">g.deca7@gmail.com <span aria-hidden="true">→</span></a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/gabriele-decandia-0a885b392">LinkedIn</a></li>
+        <li><a href="https://github.com/gabrideca7">GitHub</a></li>
+        <li><a href="https://www.instagram.com/gabrieledecandiaa/">Instagram</a></li>
+      </ul>
+      <div class="base"><span>© 2026 Gabriele Decandia · Altamura</span><span>Questo sito non usa cookie.</span></div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -18,14 +18,15 @@
   <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og-it.jpg">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11110f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261215">
-  <script src="/assets/js/main.js?v=20261215" defer></script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261215b">
+  <script src="/assets/js/main.js?v=20261215b" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,114 +43,135 @@
 </head>
 <body>
   <a class="skip" href="#main">Vai al contenuto</a>
-  <div class="page">
-    <header class="top">
-      <a class="name" href="/it/">Gabriele Decandia</a>
-      <nav aria-label="Principale"><a href="#work">Lavori</a><a href="#about">Chi sono</a><a href="#contact">Contatti</a><a href="/" hreflang="en" lang="en">English</a></nav>
+  <div class="topbar">
+    <header class="top wrap">
+      <a class="name" href="/it/">Gabriele Decandia<i>.</i></a>
+      <nav aria-label="Principale"><a href="#work">Lavori</a><a href="#about" class="hide-s">Chi sono</a><a href="#contact">Contatti</a><a href="/" hreflang="en" lang="en">English</a></nav>
     </header>
-    <main id="main">
-      <section class="intro">
-        <img src="/assets/img/about/portrait-480.webp" width="480" height="600" alt="Gabriele Decandia in abito grigio davanti a una fontana illuminata, di sera" decoding="async">
-        <div>
-          <h1>Ciao, sono Gabriele. Sviluppo app, giochi e siti ad Altamura, in Puglia, quasi sempre da solo e fino alla pubblicazione sugli store.</h1>
-          <p>In questo momento le mie app sono due: <a href="#outsyd">Outsyd</a>, per organizzare i viaggi, e <a href="#zaptopia">Zaptopia</a>, un gioco di carte. Sono entrambe su App Store e Google Play, ed entrambe si sono aggiornate a dicembre.</p>
-          <p>Mi sono laureato in Informatica nel 2026 e sto per iniziare la magistrale in Cybersecurity all’Università di Pisa. Accetto anche lavori su commissione: <a href="mailto:g.deca7@gmail.com">g.deca7@gmail.com</a>.</p>
-        </div>
-      </section>
-
-      <section class="block" id="work" aria-labelledby="work-h">
-        <h2 id="work-h">Lavori</h2>
-        <div class="work">
-        <article class="work-item big" id="outsyd">
-          <a class="shot" href="/it/work/outsyd.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/outsyd-it-1600.webp" srcset="/assets/img/covers/outsyd-it-800.webp 800w, /assets/img/covers/outsyd-it-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px" width="1600" height="1000" alt="Tre schermate di Outsyd: una giornata a Napoli sulla mappa, la home e un percorso a piedi per Roma" decoding="async"></a>
-          <div class="head"><h3><a href="/it/work/outsyd.html">Outsyd</a></h3><span class="year">2025–</span></div>
-          <p>Un’app per organizzare i viaggi. Scrivi una città e ti prepara la giornata sulla mappa, con i tempi a piedi veri tra una tappa e l’altra. A dicembre è uscita la versione 3.6.0.</p>
-          <div class="links"><a href="/it/work/outsyd.html">Caso studio</a><a href="https://apps.apple.com/app/id6756832439">App Store</a><a href="https://play.google.com/store/apps/details?id=dev.outsyd.app">Google Play</a></div>
-        </article>
-        <article class="work-item big" id="zaptopia">
-          <a class="shot" href="/it/work/zaptopia.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/zaptopia-it-1600.webp" srcset="/assets/img/covers/zaptopia-it-800.webp 800w, /assets/img/covers/zaptopia-it-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px" width="1600" height="1000" alt="Tre schermate di Zaptopia: il menu principale, una battaglia contro la Lumaca Turbo e l’album delle carte" loading="lazy" decoding="async"></a>
-          <div class="head"><h3><a href="/it/work/zaptopia.html">Zaptopia</a></h3><span class="year">2026</span></div>
-          <p>Un gioco di carte roguelike. Metti le creature in quattro corsie e moltiplichi i danni con le combo. L’aggiornamento di dicembre ha aggiunto il SUPER ZAP e i puzzle del giorno.</p>
-          <div class="links"><a href="/it/work/zaptopia.html">Caso studio</a><a href="https://gabrideca7.github.io/zaptopia/">Gioca la demo</a><a href="https://apps.apple.com/app/id6819222989">App Store</a><a href="https://play.google.com/store/apps/details?id=com.zaptopia.game">Google Play</a></div>
-        </article>
-        <article class="work-item" id="zaptopia-site">
-          <a class="shot" href="https://gabrideca7.github.io/zaptopia/" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/zaptopia-site-it-1600.webp" srcset="/assets/img/covers/zaptopia-site-it-800.webp 800w, /assets/img/covers/zaptopia-site-it-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 545px" width="1600" height="1000" alt="Il sito di Zaptopia: logo, una breve descrizione, il pulsante «Gioca la demo» e un telefono con il gioco" loading="lazy" decoding="async"></a>
-          <div class="head"><h3><a href="https://gabrideca7.github.io/zaptopia/">Il sito di Zaptopia</a></h3><span class="year">2026</span></div>
-          <p>Il sito del gioco, in italiano e in inglese. Il pulsante in alto avvia il gioco vero nel browser: il primo mondo si gioca senza installare niente.</p>
-          <div class="links"><a href="https://gabrideca7.github.io/zaptopia/">Apri il sito</a><a href="/it/work/zaptopia.html#website">Come l’ho fatto</a></div>
-        </article>
-        <article class="work-item" id="lumia">
-          <a class="shot" href="/it/work/nicoletti.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/lumia-1600.webp" srcset="/assets/img/covers/lumia-800.webp 800w, /assets/img/covers/lumia-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 545px" width="1600" height="1000" alt="La home di Lumia Italian Living su un portatile e su un telefono" loading="lazy" decoding="async"></a>
-          <div class="head"><h3><a href="/it/work/nicoletti.html">Lumia Italian Living</a></h3><span class="year">2026</span></div>
-          <p>Il sito del laboratorio di divani e letti di mio zio, in italiano e in inglese. Trenta prodotti in quattro collezioni, tutti da un solo file di dati.</p>
-          <div class="links"><a href="/it/work/nicoletti.html">Caso studio</a><a href="https://lumiaitalianliving.com/">lumiaitalianliving.com</a></div>
-        </article>
-        <article class="work-item" id="rinaldi">
-          <a class="shot" href="/it/work/rinaldi.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/rinaldi-1600.webp" srcset="/assets/img/covers/rinaldi-800.webp 800w, /assets/img/covers/rinaldi-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 545px" width="1600" height="1000" alt="La home del Caseificio Rinaldi su un portatile e su un telefono, con un caciocavallo appeso" loading="lazy" decoding="async"></a>
-          <div class="head"><h3><a href="/it/work/rinaldi.html">Caseificio Rinaldi</a></h3><span class="year">2026</span></div>
-          <p>Negozio online, linee guida del brand e scheda Google per un nuovo caseificio di famiglia ad Altamura.</p>
-          <div class="links"><a href="/it/work/rinaldi.html">Caso studio</a><a href="https://caseificiorinaldikmzero.it">caseificiorinaldikmzero.it</a></div>
-        </article>
-        <article class="work-item" id="sentinel">
-          <a class="shot" href="/it/work/sentinel.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/sentinel-it-1600.webp" srcset="/assets/img/covers/sentinel-it-800.webp 800w, /assets/img/covers/sentinel-it-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 545px" width="1600" height="1000" alt="La demo di Sentinel: una recensione in italiano, il reparto a cui va e il sentiment, con le barre di confidenza" loading="lazy" decoding="async"></a>
-          <div class="head"><h3><a href="/it/work/sentinel.html">Outsyd Sentinel</a></h3><span class="year">2026</span></div>
-          <p>La mia tesi triennale: un piccolo modello che manda le recensioni degli hotel al reparto giusto e capisce se l’ospite era contento. Si può provare nel browser.</p>
-          <div class="links"><a href="/it/work/sentinel.html">Caso studio</a></div>
-        </article>
-        </div>
-      </section>
-
-      <section class="block" aria-labelledby="ts-h">
-        <h2 id="ts-h">Times Square</h2>
-        <div class="side">
-          <figure>
-            <video src="/assets/video/times-square.mp4" poster="/assets/img/times-square/poster-720.webp" width="720" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Lo spot di Outsyd e Zaptopia su un maxischermo sopra Duffy Square, a Times Square"></video>
-            <figcaption>Lo spot da 15 secondi, ripreso dalla strada.</figcaption>
-          </figure>
-          <div class="text">
-            <p>A dicembre 2026 le mie due app sono andate su un maxischermo a Times Square: uno spot da 15 secondi su uno schermo Clear Channel sopra Duffy Square, con Outsyd, Zaptopia e il mio nome.</p>
-            <p>Sono andato a vederlo e l’ho ripreso dalla strada. Da quelle riprese è nato un video breve per TikTok e Instagram.</p>
-            <p><a href="https://www.tiktok.com/@outsydapp/video/7716244770661616935">Guardalo su TikTok</a></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="block" aria-labelledby="builds-h">
-        <h2 id="builds-h">PC assemblati</h2>
-        <div class="builds"><img src="/assets/img/builds/red-344.webp" srcset="/assets/img/builds/red-344.webp 344w, /assets/img/builds/red-645.webp 645w" sizes="(max-width: 760px) 220px, 300px" width="344" height="480" alt="Build nera a doppia camera con ventole rosse, dissipatore ad aria a torre e scheda video GeForce RTX" loading="lazy" decoding="async"><img src="/assets/img/builds/white-mesh-480.webp" srcset="/assets/img/builds/white-mesh-480.webp 480w, /assets/img/builds/white-mesh-900.webp 900w" sizes="(max-width: 760px) 220px, 300px" width="480" height="480" alt="Build total white in un case mesh: dissipatore a torre bianco, GeForce RTX bianca e cavi sleeved bianchi" loading="lazy" decoding="async"><img src="/assets/img/builds/cube-480.webp" srcset="/assets/img/builds/cube-480.webp 480w, /assets/img/builds/cube-900.webp 900w" sizes="(max-width: 760px) 220px, 300px" width="480" height="480" alt="Case cubico nero con pannelli in vetro e ventole RGB blu e viola" loading="lazy" decoding="async"><img src="/assets/img/builds/white-panoramic-272.webp" srcset="/assets/img/builds/white-panoramic-272.webp 272w, /assets/img/builds/white-panoramic-510.webp 510w" sizes="(max-width: 760px) 220px, 300px" width="272" height="480" alt="Build compatta bianca in un case panoramico, con dissipatore ad aria RGB e cavo sleeved bianco per la scheda video" loading="lazy" decoding="async"><img src="/assets/img/builds/blue-480.webp" srcset="/assets/img/builds/blue-480.webp 480w, /assets/img/builds/blue-900.webp 900w" sizes="(max-width: 760px) 220px, 300px" width="480" height="480" alt="Build nera con ventole ad anello blu, dissipatore a torre e scheda GeForce RTX" loading="lazy" decoding="async"></div>
-        <p class="builds-text">Ho montato parecchi PC su misura: componenti scelti in base al budget, montaggio, cavi e flusso d’aria, BIOS e primo stress test. Questi sono alcuni.</p>
-      </section>
-
-      <section class="block" id="about" aria-labelledby="about-h">
-        <h2 id="about-h">Chi sono</h2>
-        <div class="about">
-          <div class="text">
-            <p>Sono di Altamura, una città della Puglia conosciuta soprattutto per il pane, ed è da qui che lavoro.</p><p>Outsyd è nata da un piccolo fastidio: arrivare in una città di porto con poche ore e nessun piano. L’ho sviluppata durante la triennale, l’ho pubblicata su entrambi gli store e ho continuato. Quasi tutto quello che so sul pubblicare un software l’ho imparato lì: revisioni degli store, note di rilascio, privacy policy, affiliazioni, e convincere le persone ad aprire l’app.</p><p>Strada facendo ho iniziato a fare cose per le persone intorno a me: il sito del laboratorio di mio zio, un negozio online per un caseificio di famiglia e, nell’autunno 2026, un gioco tutto mio.</p><p>Adesso inizio la magistrale in Cybersecurity all’Università di Pisa, e intanto continuo a lavorare su Outsyd e Zaptopia.</p>
-            <dl class="facts"><div><dt>Studi</dt><dd>Laurea triennale in Informatica (L-31), 2026, con una tesi su <a href="/it/work/sentinel.html">Outsyd Sentinel</a>.<br>Prossimo passo: magistrale in Cybersecurity, Università di Pisa.</dd></div><div><dt>Cosa uso</dt><dd>Flutter e Dart, TypeScript, JavaScript, Python, Node.js, Firebase, Supabase, Phaser, Three.js, Capacitor, scikit-learn, WordPress e WooCommerce.</dd></div><div><dt>Inoltre</dt><dd>App Store Connect e Google Play Console, reti di affiliazione (Travelpayouts, Impact, CJ), video brevi per TikTok e Instagram.</dd></div><div><dt>Lingue</dt><dd>Italiano, inglese</dd></div></dl>
-          </div>
-          <figure class="photos">
-            <img src="/assets/img/about/portrait-480.webp" srcset="/assets/img/about/portrait-480.webp 480w, /assets/img/about/portrait-760.webp 760w" sizes="(max-width: 760px) 50vw, 230px" width="480" height="600" alt="Gabriele Decandia in abito grigio davanti a una fontana illuminata, di sera" loading="lazy" decoding="async">
-            <img src="/assets/img/about/graduation-480.webp" srcset="/assets/img/about/graduation-480.webp 480w, /assets/img/about/graduation-660.webp 660w" sizes="(max-width: 760px) 50vw, 230px" width="480" height="600" alt="Gabriele il giorno della laurea, con la tradizionale corona d’alloro" loading="lazy" decoding="async">
-            <figcaption>Il giorno della laurea, 2026, con l’immancabile corona d’alloro.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="block contact" id="contact" aria-labelledby="contact-h">
-        <h2 id="contact-h">Contatti</h2>
-        <p class="mail"><a href="mailto:g.deca7@gmail.com">g.deca7@gmail.com</a></p>
-        <p>Se hai in mente un’app, un gioco o un sito, per la tua attività o per un’idea tua, scrivimi. L’email è il modo più veloce.</p>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/gabriele-decandia-0a885b392">LinkedIn</a></li>
-          <li><a href="https://github.com/gabrideca7">GitHub</a></li>
-          <li><a href="https://www.instagram.com/gabrieledecandiaa/">Instagram</a></li>
-        </ul>
-      </section>
-    </main>
-    <footer class="bottom">
-      <span>© 2026 Gabriele Decandia</span>
-      <span>Questo sito non usa cookie.</span>
-    </footer>
   </div>
+  <main id="main">
+    <section class="hero wrap">
+      <h1>Costruisco app <span class="pill"><img src="/assets/img/pills/apps.webp" width="300" height="180" alt="Una giornata a Napoli sulla mappa di Outsyd" decoding="async"></span>, giochi <span class="pill"><img src="/assets/img/pills/games.webp" width="300" height="180" alt="Un drago di Zaptopia" decoding="async"></span> e siti web <span class="pill"><img src="/assets/img/pills/web.webp" width="300" height="180" alt="Un divano dal sito di Lumia" decoding="async"></span>, e li pubblico io.</h1>
+      <div class="hero-row">
+        <img src="/assets/img/about/portrait-480.webp" width="480" height="600" alt="Gabriele Decandia in abito grigio davanti a una fontana illuminata, di sera" decoding="async" class="portrait">
+        <div class="intro"><p>Sono Gabriele Decandia, sviluppatore di Altamura, in Puglia. In questo momento lavoro a due app mie, <a href="#outsyd">Outsyd</a> e <a href="#zaptopia">Zaptopia</a>. Sono entrambe su App Store e Google Play, ed entrambe si sono aggiornate a dicembre.</p><p>Mi sono laureato in Informatica nel 2026 e adesso inizio la magistrale in Cybersecurity a Pisa.</p></div>
+        <dl class="facts-list"><div><dt>Base</dt><dd>Altamura, Puglia</dd></div><div><dt>Studio</dt><dd>Magistrale in Cybersecurity, Università di Pisa</dd></div><div><dt>Disponibile</dt><dd><span class="dot"></span><a href="#contact">App e siti su commissione</a></dd></div></dl>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="work" aria-labelledby="work-h">
+      <div class="sec-head"><h2 id="work-h">Lavori scelti</h2><span>2025–2026</span></div>
+      <div class="work">
+        <article class="proj big" id="outsyd">
+          <a class="proj-img" href="/it/work/outsyd.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/outsyd-it-1600.webp" srcset="/assets/img/covers/outsyd-it-800.webp 800w, /assets/img/covers/outsyd-it-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 1184px" width="1600" height="1000" alt="Tre schermate di Outsyd: una giornata a Napoli sulla mappa, la home e un percorso a piedi per Roma" decoding="async"></a>
+          <div class="proj-meta">
+            <span class="num">01</span>
+            <h3><a href="/it/work/outsyd.html">Outsyd</a></h3>
+            <p class="desc">Un’app per organizzare i viaggi. Scrivi una città e ti prepara la giornata sulla mappa, con i tempi a piedi veri tra una tappa e l’altra. A dicembre è uscita la versione 3.6.0.</p>
+            <div class="links"><a href="/it/work/outsyd.html">Caso studio</a><a href="https://apps.apple.com/app/id6756832439">App Store</a><a href="https://play.google.com/store/apps/details?id=dev.outsyd.app">Google Play</a></div>
+            <span class="year">2025–</span>
+          </div>
+        </article>
+        <article class="proj big" id="zaptopia">
+          <a class="proj-img" href="/it/work/zaptopia.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/zaptopia-it-1600.webp" srcset="/assets/img/covers/zaptopia-it-800.webp 800w, /assets/img/covers/zaptopia-it-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 1184px" width="1600" height="1000" alt="Tre schermate di Zaptopia: il menu principale, una battaglia contro la Lumaca Turbo e l’album delle carte" loading="lazy" decoding="async"></a>
+          <div class="proj-meta">
+            <span class="num">02</span>
+            <h3><a href="/it/work/zaptopia.html">Zaptopia</a></h3>
+            <p class="desc">Un gioco di carte roguelike. Metti le creature in quattro corsie e moltiplichi i danni con le combo. L’aggiornamento di dicembre ha aggiunto il SUPER ZAP e i puzzle del giorno.</p>
+            <div class="links"><a href="/it/work/zaptopia.html">Caso studio</a><a href="https://gabrideca7.github.io/zaptopia/">Gioca la demo</a><a href="https://apps.apple.com/app/id6819222989">App Store</a><a href="https://play.google.com/store/apps/details?id=com.zaptopia.game">Google Play</a></div>
+            <span class="year">2026</span>
+          </div>
+        </article>
+        <article class="proj" id="zaptopia-site">
+          <a class="proj-img" href="https://gabrideca7.github.io/zaptopia/" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/zaptopia-site-it-1600.webp" srcset="/assets/img/covers/zaptopia-site-it-800.webp 800w, /assets/img/covers/zaptopia-site-it-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 580px" width="1600" height="1000" alt="Il sito di Zaptopia: logo, una breve descrizione, il pulsante «Gioca la demo» e un telefono con il gioco" loading="lazy" decoding="async"></a>
+          <div class="proj-meta">
+            <span class="num">03</span>
+            <h3><a href="https://gabrideca7.github.io/zaptopia/">Il sito di Zaptopia</a></h3>
+            <p class="desc">Il sito del gioco, in italiano e in inglese. Il pulsante in alto avvia il gioco vero nel browser: il primo mondo si gioca senza installare niente.</p>
+            <div class="links"><a href="https://gabrideca7.github.io/zaptopia/">Apri il sito</a><a href="/it/work/zaptopia.html#website">Come l’ho fatto</a></div>
+            <span class="year">2026</span>
+          </div>
+        </article>
+        <article class="proj" id="lumia">
+          <a class="proj-img" href="/it/work/nicoletti.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/lumia-1600.webp" srcset="/assets/img/covers/lumia-800.webp 800w, /assets/img/covers/lumia-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 580px" width="1600" height="1000" alt="La home di Lumia Italian Living su un portatile e su un telefono" loading="lazy" decoding="async"></a>
+          <div class="proj-meta">
+            <span class="num">04</span>
+            <h3><a href="/it/work/nicoletti.html">Lumia Italian Living</a></h3>
+            <p class="desc">Il sito del laboratorio di divani e letti di mio zio, in italiano e in inglese. Trenta prodotti in quattro collezioni, tutti da un solo file di dati.</p>
+            <div class="links"><a href="/it/work/nicoletti.html">Caso studio</a><a href="https://lumiaitalianliving.com/">lumiaitalianliving.com</a></div>
+            <span class="year">2026</span>
+          </div>
+        </article>
+        <article class="proj" id="rinaldi">
+          <a class="proj-img" href="/it/work/rinaldi.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/rinaldi-1600.webp" srcset="/assets/img/covers/rinaldi-800.webp 800w, /assets/img/covers/rinaldi-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 580px" width="1600" height="1000" alt="La home del Caseificio Rinaldi su un portatile e su un telefono, con un caciocavallo appeso" loading="lazy" decoding="async"></a>
+          <div class="proj-meta">
+            <span class="num">05</span>
+            <h3><a href="/it/work/rinaldi.html">Caseificio Rinaldi</a></h3>
+            <p class="desc">Negozio online, linee guida del brand e scheda Google per un nuovo caseificio di famiglia ad Altamura.</p>
+            <div class="links"><a href="/it/work/rinaldi.html">Caso studio</a><a href="https://caseificiorinaldikmzero.it">caseificiorinaldikmzero.it</a></div>
+            <span class="year">2026</span>
+          </div>
+        </article>
+        <article class="proj" id="sentinel">
+          <a class="proj-img" href="/it/work/sentinel.html" tabindex="-1" aria-hidden="true"><img src="/assets/img/covers/sentinel-it-1600.webp" srcset="/assets/img/covers/sentinel-it-800.webp 800w, /assets/img/covers/sentinel-it-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 580px" width="1600" height="1000" alt="La demo di Sentinel: una recensione in italiano, il reparto a cui va e il sentiment, con le barre di confidenza" loading="lazy" decoding="async"></a>
+          <div class="proj-meta">
+            <span class="num">06</span>
+            <h3><a href="/it/work/sentinel.html">Outsyd Sentinel</a></h3>
+            <p class="desc">La mia tesi triennale: un piccolo modello che manda le recensioni degli hotel al reparto giusto e capisce se l’ospite era contento. Si può provare nel browser.</p>
+            <div class="links"><a href="/it/work/sentinel.html">Caso studio</a></div>
+            <span class="year">2026</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" id="times-square" aria-labelledby="ts-h">
+      <div class="wrap ts">
+        <figure>
+          <video src="/assets/video/times-square.mp4" poster="/assets/img/times-square/poster-720.webp" width="720" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Lo spot di Outsyd e Zaptopia su un maxischermo sopra Duffy Square, a Times Square"></video>
+          <figcaption>Lo spot da 15 secondi, ripreso dalla strada.</figcaption>
+        </figure>
+        <div>
+          <p class="when">Dicembre 2026 · New York</p>
+          <h2 id="ts-h">Le mie app su un maxischermo a <em>Times Square</em>.</h2>
+          <p>A dicembre 2026 le mie due app sono andate su un maxischermo a Times Square: uno spot da 15 secondi su uno schermo Clear Channel sopra Duffy Square, con Outsyd, Zaptopia e il mio nome.</p>
+          <p>Sono andato a vederlo e l’ho ripreso dalla strada. Da quelle riprese è nato un video breve per TikTok e Instagram.</p>
+          <a class="button" href="https://www.tiktok.com/@outsydapp/video/7716244770661616935">Guardalo su TikTok <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="builds-h">
+      <div class="sec-head"><h2 id="builds-h">PC assemblati</h2></div>
+      <div class="builds"><img src="/assets/img/builds/red-344.webp" srcset="/assets/img/builds/red-344.webp 344w, /assets/img/builds/red-645.webp 645w" sizes="(max-width: 640px) 240px, 340px" width="344" height="480" alt="Build nera a doppia camera con ventole rosse, dissipatore ad aria a torre e scheda video GeForce RTX" loading="lazy" decoding="async"><img src="/assets/img/builds/white-mesh-480.webp" srcset="/assets/img/builds/white-mesh-480.webp 480w, /assets/img/builds/white-mesh-900.webp 900w" sizes="(max-width: 640px) 240px, 340px" width="480" height="480" alt="Build total white in un case mesh: dissipatore a torre bianco, GeForce RTX bianca e cavi sleeved bianchi" loading="lazy" decoding="async"><img src="/assets/img/builds/cube-480.webp" srcset="/assets/img/builds/cube-480.webp 480w, /assets/img/builds/cube-900.webp 900w" sizes="(max-width: 640px) 240px, 340px" width="480" height="480" alt="Case cubico nero con pannelli in vetro e ventole RGB blu e viola" loading="lazy" decoding="async"><img src="/assets/img/builds/white-panoramic-272.webp" srcset="/assets/img/builds/white-panoramic-272.webp 272w, /assets/img/builds/white-panoramic-510.webp 510w" sizes="(max-width: 640px) 240px, 340px" width="272" height="480" alt="Build compatta bianca in un case panoramico, con dissipatore ad aria RGB e cavo sleeved bianco per la scheda video" loading="lazy" decoding="async"><img src="/assets/img/builds/blue-480.webp" srcset="/assets/img/builds/blue-480.webp 480w, /assets/img/builds/blue-900.webp 900w" sizes="(max-width: 640px) 240px, 340px" width="480" height="480" alt="Build nera con ventole ad anello blu, dissipatore a torre e scheda GeForce RTX" loading="lazy" decoding="async"></div>
+      <p class="builds-text">Ho montato parecchi PC su misura: componenti scelti in base al budget, montaggio, cavi e flusso d’aria, BIOS e primo stress test. Questi sono alcuni.</p>
+    </section>
+
+    <section class="sec wrap" id="about" aria-labelledby="about-h">
+      <div class="sec-head"><h2 id="about-h">Chi sono</h2></div>
+      <div class="about">
+        <figure class="photo">
+          <img src="/assets/img/about/graduation-660.webp" srcset="/assets/img/about/graduation-480.webp 480w, /assets/img/about/graduation-660.webp 660w" sizes="(max-width: 860px) 420px, 520px" width="660" height="825" alt="Gabriele il giorno della laurea, con la tradizionale corona d’alloro" loading="lazy" decoding="async">
+          <figcaption>Il giorno della laurea, 2026, con l’immancabile corona d’alloro.</figcaption>
+        </figure>
+        <div class="text">
+          <p class="lead">Sono di Altamura, una città della Puglia conosciuta soprattutto per il pane, ed è da qui che lavoro.</p><p>Outsyd è nata da un piccolo fastidio: arrivare in una città di porto con poche ore e nessun piano. L’ho sviluppata durante la triennale, l’ho pubblicata su entrambi gli store e ho continuato. Quasi tutto quello che so sul pubblicare un software l’ho imparato lì: revisioni degli store, note di rilascio, privacy policy, affiliazioni, e convincere le persone ad aprire l’app.</p><p>Strada facendo ho iniziato a fare cose per le persone intorno a me: il sito del laboratorio di mio zio, un negozio online per un caseificio di famiglia e, nell’autunno 2026, un gioco tutto mio.</p><p>Adesso inizio la magistrale in Cybersecurity all’Università di Pisa, e intanto continuo a lavorare su Outsyd e Zaptopia.</p>
+          <dl class="facts-list"><div><dt>Studi</dt><dd>Laurea triennale in Informatica (L-31), 2026, con una tesi su <a href="/it/work/sentinel.html">Outsyd Sentinel</a>.<br>Prossimo passo: magistrale in Cybersecurity, Università di Pisa.</dd></div><div><dt>Cosa uso</dt><dd>Flutter e Dart, TypeScript, JavaScript, Python, Node.js, Firebase, Supabase, Phaser, Three.js, Capacitor, scikit-learn, WordPress e WooCommerce.</dd></div><div><dt>Inoltre</dt><dd>App Store Connect e Google Play Console, reti di affiliazione (Travelpayouts, Impact, CJ), video brevi per TikTok e Instagram.</dd></div><div><dt>Lingue</dt><dd>Italiano, inglese</dd></div></dl>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <p class="lead">Hai in mente un’app, un gioco o un sito? Scrivimi. L’email è il modo più veloce.</p>
+      <a class="mail" href="mailto:g.deca7@gmail.com">g.deca7@gmail.com <span aria-hidden="true">→</span></a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/gabriele-decandia-0a885b392">LinkedIn</a></li>
+        <li><a href="https://github.com/gabrideca7">GitHub</a></li>
+        <li><a href="https://www.instagram.com/gabrieledecandiaa/">Instagram</a></li>
+      </ul>
+      <div class="base"><span>© 2026 Gabriele Decandia · Altamura</span><span>Questo sito non usa cookie.</span></div>
+    </div>
+  </footer>
 </body>
 </html>

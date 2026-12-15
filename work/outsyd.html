@@ -17,30 +17,36 @@
   <meta property="og:url" content="https://gabrideca7.github.io/work/outsyd.html">
   <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11110f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261215">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261215b">
 </head>
-<body>
+<body class="tone has-band" style="--pc: #dbe7f6; --pt: #0b2a4c; --pcd: #10233d; --ptd: #dbe7f6">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="page">
-    <header class="top">
-      <a class="name" href="/">Gabriele Decandia</a>
-      <nav aria-label="Main"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/it/work/outsyd.html" hreflang="it" lang="it">Italiano</a></nav>
+  <div class="topbar">
+    <header class="top wrap">
+      <a class="name" href="/">Gabriele Decandia<i>.</i></a>
+      <nav aria-label="Main"><a href="/#work">Work</a><a href="/#about" class="hide-s">About</a><a href="#contact">Contact</a><a href="/it/work/outsyd.html" hreflang="it" lang="it">Italiano</a></nav>
     </header>
-    <main id="main">
-      <a class="back" href="/#work">← All work</a>
-      <div class="cs-head">
+  </div>
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="/#work">← All work</a>
         <h1>Outsyd</h1>
-        <p>A travel planner for iOS and Android. You type a city, say how long you have, and it plans the day on a map.</p>
+        <p class="sub">A travel planner for iOS and Android. You type a city, say how long you have, and it plans the day on a map.</p>
+        <dl class="cs-facts"><div><dt>When</dt><dd>2025 to now<br>Version 3.6.0</dd></div><div><dt>What I did</dt><dd>Everything: product, design, code, releases, marketing</dd></div><div><dt>Built with</dt><dd>Flutter, Firebase, Cloud Functions, Gemini</dd></div><div><dt>Get it</dt><dd><a href="https://apps.apple.com/app/id6756832439">App Store</a><br><a href="https://play.google.com/store/apps/details?id=dev.outsyd.app">Google Play</a></dd></div></dl>
       </div>
-      <dl class="cs-facts"><div><dt>When</dt><dd>2025 to now<br>Version 3.6.0</dd></div><div><dt>What I did</dt><dd>Everything: product, design, code, releases, marketing</dd></div><div><dt>Built with</dt><dd>Flutter, Firebase, Cloud Functions, Gemini</dd></div><div><dt>Get it</dt><dd><a href="https://apps.apple.com/app/id6756832439">App Store</a><br><a href="https://play.google.com/store/apps/details?id=dev.outsyd.app">Google Play</a></dd></div></dl>
-      <figure class="cover"><img src="/assets/img/covers/outsyd-1600.webp" srcset="/assets/img/covers/outsyd-800.webp 800w, /assets/img/covers/outsyd-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px" width="1600" height="1000" alt="Three Outsyd screens: a day in Naples on the map, the home screen and a walking route through Rome" decoding="async"></figure>
-      <article class="article">
+    </section>
+      <div class="wrap cs-cover">
+      <figure><img src="/assets/img/covers/outsyd-1600.webp" srcset="/assets/img/covers/outsyd-800.webp 800w, /assets/img/covers/outsyd-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 1184px" width="1600" height="1000" alt="Three Outsyd screens: a day in Naples on the map, the home screen and a walking route through Rome" decoding="async"></figure>
+      </div>
+    <article class="article">
         <h2>Why I made it</h2>
         <p>The idea came from cruises. The ship docks for eight hours in a city you’ve never read about, and you have to work out what to see, in what order and where to eat, then be back on board on time. Doing that properly takes hours of blogs, forums and map tabs.</p>
         <p>Outsyd does the planning. You name a city, say how long you have and whether you’re walking or driving, and it builds the day on a map: real places in a sensible order, timed from when you start to when you need to be back, with meals and evening plans in the gaps.</p>
@@ -77,13 +83,20 @@
           <figcaption>The landing page, in Italian and English. <a href="https://outsyd-6135d.web.app">outsyd-6135d.web.app</a></figcaption>
         </figure>
         <p>Outsyd also became the starting point for my bachelor’s thesis, <a href="sentinel.html">Outsyd Sentinel</a>: a model that sorts user feedback by department and sentiment.</p>
-      </article>
-      <a class="next" href="/work/zaptopia.html">Next<span>Zaptopia →</span></a>
-    </main>
-    <footer class="bottom">
-      <span>© 2026 Gabriele Decandia</span>
-      <span>This site doesn’t use cookies.</span>
-    </footer>
-  </div>
+    </article>
+    <a class="next-band tone" style="--pc: #1d1648; --pt: #ffffff; --pcd: #1d1648; --ptd: #ffffff" href="/work/zaptopia.html"><div class="wrap"><span>Next project</span><strong>Zaptopia <i aria-hidden="true">→</i></strong></div></a>
+  </main>
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <p class="lead">Have an app, a game or a website in mind? Write to me. Email is the quickest way.</p>
+      <a class="mail" href="mailto:g.deca7@gmail.com">g.deca7@gmail.com <span aria-hidden="true">→</span></a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/gabriele-decandia-0a885b392">LinkedIn</a></li>
+        <li><a href="https://github.com/gabrideca7">GitHub</a></li>
+        <li><a href="https://www.instagram.com/gabrieledecandiaa/">Instagram</a></li>
+      </ul>
+      <div class="base"><span>© 2026 Gabriele Decandia · Altamura, Italy</span><span>This site doesn’t use cookies.</span></div>
+    </div>
+  </footer>
 </body>
 </html>
