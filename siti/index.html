@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siti per attività locali · Gabriele Decandia</title>
+  <meta name="description" content="Realizzo siti web per ristoranti, bar, parrucchieri e attività locali: pagina unica, veloce sul telefono, con menu o servizi, orari, posizione e prenotazione. Demo, prezzi e tempi chiari.">
+  <meta name="author" content="Gabriele Decandia">
+  <link rel="canonical" href="https://gabrideca7.github.io/siti/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gabriele Decandia">
+  <meta property="og:title" content="Siti per attività locali · Gabriele Decandia">
+  <meta property="og:description" content="Siti web per ristoranti, bar, parrucchieri e attività locali: pagina unica, veloce, con servizi, orari, posizione e prenotazione. Demo e prezzi.">
+  <meta property="og:url" content="https://gabrideca7.github.io/siti/">
+  <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og-it.jpg">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11110f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261215b">
+  <style>
+    .r-hero { padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(8px, 2vw, 24px); }
+    .r-kicker { font-size: 15px; color: var(--muted); letter-spacing: .02em; }
+    .r-hero h1 { margin-top: 16px; font-size: clamp(40px, 6.6vw, 96px); line-height: 1; letter-spacing: -.035em; max-width: 12.5em; }
+    .r-hero .sub { margin-top: 24px; font-size: clamp(18px, 1.8vw, 23px); line-height: 1.45; color: var(--muted); max-width: 32em; }
+    .r-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
+    .btn-solid { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 500; transition: transform .2s var(--ease), filter .2s; }
+    .btn-solid:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn-line { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 500; transition: border-color .2s, transform .2s var(--ease); }
+    .btn-line:hover { border-color: var(--text); transform: translateY(-2px); }
+
+    .group-head { display: flex; align-items: baseline; gap: 12px; margin: clamp(32px, 4vw, 52px) 0 20px; }
+    .group-head h3 { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.02em; }
+    .group-head span { color: var(--muted); font-size: 14px; }
+    .group-head:first-of-type { margin-top: 0; }
+
+    .demos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); }
+    .demos.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .demo-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); text-decoration: none; color: inherit; transition: transform .25s var(--ease), box-shadow .25s; }
+    .demo-card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px -34px rgba(0,0,0,.4); }
+    .frame { position: relative; width: 100%; height: 220px; overflow: hidden; background: var(--soft); border-bottom: 1px solid var(--line); }
+    .frame iframe { position: absolute; top: 0; left: 0; width: 1200px; height: 750px; border: 0; transform: scale(.3); transform-origin: top left; pointer-events: none; }
+    .frame::after { content: ""; position: absolute; inset: 0; }
+    .demo-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .demo-body .kind { font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+    .demo-body h4 { font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: -.02em; }
+    .demo-body p { color: var(--muted); font-size: 15px; }
+    .demo-body .open { margin-top: auto; padding-top: 12px; font-size: 15px; color: var(--accent); font-weight: 500; }
+    .demo-card:hover .open .arw { display: inline-block; transform: translateX(4px); }
+    .arw { transition: transform .3s var(--ease); }
+    .demos-note { margin-top: 26px; font-size: 15px; color: var(--muted); max-width: 46em; }
+
+    .incl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; }
+    .incl div { border-top: 1px solid var(--line); padding-top: 16px; }
+    .incl h3 { font-size: 20px; letter-spacing: -.01em; }
+    .incl p { margin-top: 6px; color: var(--muted); font-size: 16px; }
+
+    .prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); align-items: stretch; }
+    .price { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; padding: clamp(22px, 2.4vw, 32px); background: var(--surface); }
+    .price.flag { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .price .tier { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -.01em; }
+    .price .flagtag { display: inline-block; margin-left: 8px; font-family: "Plex Sans", sans-serif; font-size: 12px; font-weight: 500; color: var(--accent); vertical-align: 2px; }
+    .price .amt { margin-top: 12px; font-family: var(--display); font-weight: 600; font-size: 40px; letter-spacing: -.03em; line-height: 1; }
+    .price .amt small { font-family: "Plex Sans", sans-serif; font-size: 15px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+    .price .for { margin-top: 10px; color: var(--muted); font-size: 15px; min-height: 2.8em; }
+    .price ul { list-style: none; padding: 0; margin: 20px 0 0; font-size: 15px; }
+    .price li { position: relative; padding-left: 26px; margin-top: 10px; }
+    .price li::before { content: ""; position: absolute; left: 2px; top: .36em; width: 11px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+    .price .go { margin-top: auto; padding-top: 22px; }
+    .prices-note { margin-top: 22px; font-size: 15px; color: var(--muted); max-width: 46em; }
+
+    .steps { counter-reset: s; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 44px; }
+    .steps div { counter-increment: s; }
+    .steps div::before { content: counter(s, decimal-leading-zero); font-family: var(--display); font-size: 15px; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .steps h3 { margin-top: 6px; font-size: 20px; letter-spacing: -.01em; }
+    .steps p { margin-top: 6px; color: var(--muted); font-size: 16px; }
+
+    .real { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .real a { display: block; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; text-decoration: none; color: inherit; background: var(--surface); transition: border-color .2s, transform .2s var(--ease); }
+    .real a:hover { border-color: var(--text); transform: translateY(-3px); }
+    .real .t { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: -.01em; }
+    .real .d { margin-top: 6px; color: var(--muted); font-size: 15px; }
+    .real .u { margin-top: 10px; color: var(--accent); font-size: 14px; }
+
+    @media (max-width: 860px) {
+      .demos, .demos.two, .incl, .prices, .steps { grid-template-columns: 1fr; }
+      .real { grid-template-columns: 1fr; }
+      .price .for { min-height: 0; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "serviceType": "Realizzazione siti web per attività locali",
+    "provider": { "@type": "Person", "name": "Gabriele Decandia", "url": "https://gabrideca7.github.io/" },
+    "areaServed": "Pisa, Toscana",
+    "url": "https://gabrideca7.github.io/siti/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <div class="topbar">
+    <header class="top wrap">
+      <a class="name" href="/it/">Gabriele Decandia<i>.</i></a>
+      <nav aria-label="Principale"><a href="#demo">Demo</a><a href="#prezzi">Prezzi</a><a href="#come">Come funziona</a><a href="/it/">Portfolio</a></nav>
+    </header>
+  </div>
+  <main id="main">
+    <section class="r-hero wrap">
+      <p class="r-kicker">Siti per ristoranti, bar, parrucchieri e attività locali</p>
+      <h1>La tua attività, online e aggiornata.</h1>
+      <p class="sub">Una pagina sola, veloce sul telefono, con i tuoi servizi o il tuo menu, gli orari, la posizione e la prenotazione. La costruisco io dall'inizio alla pubblicazione, e resta facile da gestire.</p>
+      <div class="r-actions">
+        <a class="btn-solid" href="#demo">Guarda le demo <span class="arw" aria-hidden="true">↓</span></a>
+        <a class="btn-line" href="#prezzi">Prezzi e tempi</a>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="demo" aria-labelledby="demo-h">
+      <div class="sec-head"><h2 id="demo-h">Le demo</h2><span>Esempi, non clienti reali</span></div>
+
+      <div class="group-head"><h3>Ristoranti</h3><span>trattoria, alta cucina, pizzeria</span></div>
+      <div class="demos">
+        <a class="demo-card" href="/siti/osteria/">
+          <div class="frame"><iframe src="/siti/osteria/" title="Anteprima della demo Osteria delle Vette" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <div class="demo-body"><span class="kind">Trattoria · osteria</span><h4>Osteria delle Vette</h4><p>Look caldo e tradizionale, con storia, menu alla carta e prenotazione.</p><span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="demo-card" href="/siti/marea/">
+          <div class="frame"><iframe src="/siti/marea/" title="Anteprima della demo Marèa" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <div class="demo-body"><span class="kind">Alta cucina · pesce</span><h4>Marèa</h4><p>Impronta elegante e minimale, con menu degustazione a portate.</p><span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="demo-card" href="/siti/fornace/">
+          <div class="frame"><iframe src="/siti/fornace/" title="Anteprima della demo Fornace Pizzeria" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <div class="demo-body"><span class="kind">Pizzeria</span><h4>Fornace Pizzeria</h4><p>Tono vivace e diretto, con menu delle pizze, asporto e prenotazione.</p><span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span></div>
+        </a>
+      </div>
+
+      <div class="group-head"><h3>Parrucchieri</h3><span>salone unisex, barbiere</span></div>
+      <div class="demos two">
+        <a class="demo-card" href="/siti/salone/">
+          <div class="frame"><iframe src="/siti/salone/" title="Anteprima della demo Studio Lume" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <div class="demo-body"><span class="kind">Salone · unisex</span><h4>Studio Lume</h4><p>Elegante e curato, con servizi e listino, team e prenotazione.</p><span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="demo-card" href="/siti/barbiere/">
+          <div class="frame"><iframe src="/siti/barbiere/" title="Anteprima della demo Barberia Corvo" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <div class="demo-body"><span class="kind">Barbiere</span><h4>Barberia Corvo</h4><p>Tono scuro e deciso, con listino taglio e barba, barbieri e prenotazione.</p><span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span></div>
+        </a>
+      </div>
+
+      <p class="demos-note">Sono esempi che ho costruito per mostrare stili diversi. Il tuo sito parte dal tuo nome, dai tuoi servizi e dalle tue foto, non da un modello riempito.</p>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="incl-h">
+      <div class="sec-head"><h2 id="incl-h">Cosa c'è dentro</h2></div>
+      <div class="incl">
+        <div><h3>Menu o servizi</h3><p>Piatti o listino ordinati e leggibili, facili da aggiornare quando qualcosa cambia. Niente PDF da scaricare.</p></div>
+        <div><h3>Prenotazione</h3><p>Un modulo semplice, oppure il collegamento diretto a telefono e WhatsApp. Come preferisci ricevere le richieste.</p></div>
+        <div><h3>Orari e posizione</h3><p>Orari sempre visibili e mappa con le indicazioni. Pronto per la scheda Google dell'attività.</p></div>
+        <div><h3>Veloce sul telefono</h3><p>Quasi tutti arrivano dal cellulare. Il sito è pensato prima per lo schermo piccolo, e si apre in fretta.</p></div>
+        <div><h3>Trovabile su Google</h3><p>Titoli, testi e dati dell'attività impostati bene, così chi cerca il tuo nome o la tua zona ti trova.</p></div>
+        <div><h3>Tuo dominio</h3><p>Un indirizzo come nomeattivita.it, con l'email collegata se serve. Il dominio resta intestato a te.</p></div>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="prezzi" aria-labelledby="prezzi-h">
+      <div class="sec-head"><h2 id="prezzi-h">Prezzi</h2><span>IVA esclusa</span></div>
+      <div class="prices">
+        <div class="price">
+          <div class="tier">Essenziale</div>
+          <div class="amt">da 390<small> €</small></div>
+          <p class="for">Per chi vuole esserci con le informazioni giuste, senza fronzoli.</p>
+          <ul>
+            <li>Pagina unica</li>
+            <li>Servizi o menu, orari, posizione</li>
+            <li>Telefono e WhatsApp in evidenza</li>
+            <li>Veloce sul telefono</li>
+            <li>Online in circa una settimana</li>
+          </ul>
+          <div class="go"><a class="btn-line" href="#contatti">Richiedi un preventivo</a></div>
+        </div>
+        <div class="price flag">
+          <div class="tier">Completo <span class="flagtag">il più scelto</span></div>
+          <div class="amt">da 790<small> €</small></div>
+          <p class="for">Per l'attività che vuole una presenza curata e la prenotazione online.</p>
+          <ul>
+            <li>Tutto di Essenziale</li>
+            <li>Modulo di prenotazione</li>
+            <li>Galleria foto</li>
+            <li>Testi scritti insieme</li>
+            <li>Dominio e email per il primo anno</li>
+            <li>Impostazione della scheda Google</li>
+          </ul>
+          <div class="go"><a class="btn-solid" href="#contatti">Richiedi un preventivo</a></div>
+        </div>
+        <div class="price">
+          <div class="tier">Avanzato</div>
+          <div class="amt">da 1.500<small> €</small></div>
+          <p class="for">Per chi ha bisogno di più pagine, lingue o di vendere qualcosa online.</p>
+          <ul>
+            <li>Tutto di Completo</li>
+            <li>Più pagine o più lingue</li>
+            <li>Ordini o acquisti online</li>
+            <li>Contenuti gestibili da te</li>
+            <li>Gestione su misura</li>
+          </ul>
+          <div class="go"><a class="btn-line" href="#contatti">Richiedi un preventivo</a></div>
+        </div>
+      </div>
+      <p class="prices-note">Manutenzione facoltativa a 25 € al mese: aggiornamenti, piccole modifiche, dominio e backup. Il prezzo esatto dipende da quante foto, voci e pagine servono: te lo dico prima di iniziare, senza sorprese.</p>
+    </section>
+
+    <section class="sec wrap" id="come" aria-labelledby="come-h">
+      <div class="sec-head"><h2 id="come-h">Come funziona</h2></div>
+      <div class="steps">
+        <div><h3>Ci parliamo</h3><p>Mi racconti l'attività e cosa ti serve. Guardiamo insieme una delle demo come punto di partenza.</p></div>
+        <div><h3>Preventivo e acconto</h3><p>Ti mando un preventivo chiaro. Si parte con un acconto del 50 per cento, il resto alla consegna.</p></div>
+        <div><h3>Costruisco il sito</h3><p>Preparo la prima versione con i tuoi testi, le foto e i servizi. Di solito in pochi giorni.</p></div>
+        <div><h3>Due giri di modifiche</h3><p>Lo guardi, mi dici cosa cambiare. Due giri di correzioni sono compresi, poi pubblichiamo.</p></div>
+      </div>
+    </section>
+
+    <section class="sec wrap" aria-labelledby="real-h">
+      <div class="sec-head"><h2 id="real-h">Lavori veri</h2><span>online adesso</span></div>
+      <p class="demos-note" style="margin-top:0;margin-bottom:24px">Le demo qui sopra sono esempi. Questi invece sono due siti che ho fatto per attività vere, con il negozio online e i contenuti gestiti dal cliente.</p>
+      <div class="real">
+        <a href="/it/work/nicoletti.html">
+          <div class="t">Lumia Italian Living</div>
+          <div class="d">Sito in italiano e inglese per un laboratorio di divani e letti. Trenta prodotti da un solo file di dati.</div>
+          <div class="u">Caso studio →</div>
+        </a>
+        <a href="/it/work/rinaldi.html">
+          <div class="t">Caseificio Rinaldi</div>
+          <div class="d">Negozio online, brand e scheda Google per un caseificio di famiglia, gestibile dal bancone.</div>
+          <div class="u">Caso studio →</div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="foot" id="contatti">
+    <div class="wrap">
+      <p class="lead">Hai un'attività e vuoi un sito fatto bene? Scrivimi due righe su cosa fai. L'email è il modo più veloce.</p>
+      <a class="mail" href="mailto:g.deca7@gmail.com?subject=Sito%20per%20la%20mia%20attivita">g.deca7@gmail.com <span aria-hidden="true">→</span></a>
+      <ul>
+        <li><a href="https://www.instagram.com/gabrieledecandiaa/">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/in/gabriele-decandia-0a885b392">LinkedIn</a></li>
+        <li><a href="/it/">Portfolio</a></li>
+      </ul>
+      <div class="base"><span>© 2026 Gabriele Decandia</span><span>Le demo in questa pagina sono esempi dimostrativi.</span></div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var LOGICAL = 1200;
+      function fit() {
+        document.querySelectorAll('.frame').forEach(function (f) {
+          var s = f.clientWidth / LOGICAL;
+          var fr = f.querySelector('iframe');
+          if (fr) fr.style.transform = 'scale(' + s + ')';
+          f.style.height = Math.round(750 * s) + 'px';
+        });
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('load', fit);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Osteria delle Vette · demo</title>
+<meta name="description" content="Demo di sito per una trattoria/osteria italiana tradizionale: pagina unica con menu, storia, orari e modulo di prenotazione. Look da cantina, verde bottiglia scuro con ottone e oro, tipografia serif. Esempio di lavoro per ristoratori, realizzato come demo.">
+<meta name="robots" content="noindex, follow">
+<meta name="author" content="Gabriele Decandia">
+<link rel="canonical" href="https://gabrideca7.github.io/siti/osteria/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Osteria delle Vette · demo">
+<meta property="og:description" content="Demo di sito per una trattoria/osteria italiana tradizionale: pagina unica con menu, storia, orari e modulo di prenotazione. Look da cantina, verde bottiglia scuro con ottone e oro, tipografia serif. Esempio di lavoro per ristoratori, realizzato come demo.">
+<meta property="og:url" content="https://gabrideca7.github.io/siti/osteria/">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: una pagina scura "da cantina"; bande a tutta larghezza, contenuto
+   in una colonna centrata; menu come cuore della pagina. Tema unico (brand). */
+:root{
+  --verde:#14241c;        /* verde bottiglia profondo */
+  --verde-2:#1b3027;      /* banda alternata */
+  --panna:#f0e9da;        /* testo caldo */
+  --panna-soft:#bcb3a0;   /* testo secondario */
+  --ottone:#c7a252;       /* oro/ottone, accento */
+  --mattone:#b1472f;      /* oxblood, secondo accento */
+  --linea:#33473c;        /* bordi tenui */
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--verde);color:var(--panna);font-family:var(--sans);line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;line-height:1.1;margin:0}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1040px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ottone);font-weight:600}
+
+/* NAV */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(20,36,28,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--verde)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.15rem;letter-spacing:.02em}
+.brand svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;gap:26px;font-size:.9rem}
+.nav-links a{text-decoration:none;color:var(--panna-soft);transition:color .2s}
+.nav-links a:hover{color:var(--panna)}
+.nav-cta{font-size:.85rem;text-decoration:none;border:1px solid var(--ottone);color:var(--ottone);padding:8px 16px;border-radius:2px;white-space:nowrap;transition:all .2s}
+.nav-cta:hover{background:var(--ottone);color:var(--verde)}
+@media(max-width:720px){.nav-links{display:none}}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 90px);padding-bottom:96px;
+  background:
+   radial-gradient(1200px 500px at 80% -10%,rgba(199,162,82,.14),transparent 60%),
+   linear-gradient(180deg,#14241c, #101d16);}
+.hero-in{display:grid;grid-template-columns:1.25fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,7vw,5rem);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--ottone)}
+.lead{margin-top:22px;font-size:1.12rem;color:var(--panna-soft);max-width:34ch}
+.hero-actions{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:.95rem;font-weight:600;text-decoration:none;padding:13px 24px;border-radius:2px;cursor:pointer;border:1px solid transparent;transition:all .2s}
+.btn-primary{background:var(--ottone);color:var(--verde)}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border-color:var(--linea);color:var(--panna)}
+.btn-ghost:hover{border-color:var(--panna-soft)}
+.hero-note{margin-top:26px;font-size:.84rem;color:var(--panna-soft);display:flex;gap:18px;flex-wrap:wrap}
+.hero-note b{color:var(--panna);font-weight:600}
+/* emblema */
+.crest{aspect-ratio:1;display:grid;place-items:center}
+.crest svg{width:100%;height:auto;max-width:300px}
+@media(max-width:800px){.hero-in{grid-template-columns:1fr}.crest{order:-1;max-width:200px}}
+
+/* STRISCIA valori */
+.strip{background:var(--verde-2);border-block:1px solid var(--linea)}
+.strip-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:20px;font-size:.9rem;color:var(--panna-soft)}
+.strip b{color:var(--ottone)}
+
+/* STORIA */
+.section{padding-block:84px}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:40px;max-width:60ch}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.story-grid p+p{margin-top:16px}
+.story-grid .body{color:var(--panna-soft);font-size:1.05rem}
+.story-grid .body strong{color:var(--panna);font-weight:600}
+.panel{border:1px solid var(--linea);border-radius:3px;background:linear-gradient(160deg,#1b3027,#15251d);padding:34px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between}
+.panel .q{font-family:var(--serif);font-style:italic;font-size:1.5rem;line-height:1.3}
+.panel .sign{font-family:var(--serif);color:var(--ottone)}
+@media(max-width:800px){.story-grid{grid-template-columns:1fr;gap:28px}}
+
+/* MENU */
+.menu-band{background:var(--verde-2);border-block:1px solid var(--linea)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px}
+.menu-col h3{font-size:1.15rem;color:var(--ottone);letter-spacing:.04em;padding-bottom:10px;border-bottom:1px solid var(--linea);margin-bottom:8px}
+.dish{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding-block:12px;border-bottom:1px dotted var(--linea)}
+.dish:last-child{border-bottom:none}
+.dish .n{font-family:var(--serif);font-size:1.12rem}
+.dish .pr{font-family:var(--serif);color:var(--ottone);font-variant-numeric:tabular-nums}
+.dish .d{grid-column:1/2;font-size:.88rem;color:var(--panna-soft)}
+.menu-foot{margin-top:28px;font-size:.86rem;color:var(--panna-soft)}
+@media(max-width:800px){.menu-grid{grid-template-columns:1fr;gap:0}.menu-col+.menu-col{margin-top:36px}}
+
+/* ORARI + DOVE */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.hours div{display:flex;justify-content:space-between;padding-block:11px;border-bottom:1px solid var(--linea);font-size:.98rem}
+.hours .cl{color:var(--mattone)}
+.where p{color:var(--panna-soft);margin-top:4px}
+.where .big{font-family:var(--serif);font-size:1.3rem;color:var(--panna);margin-top:0}
+.contact-line{margin-top:18px;font-size:1.05rem}
+.contact-line span{user-select:all;color:var(--ottone)}
+@media(max-width:800px){.info-grid{grid-template-columns:1fr;gap:34px}}
+
+/* PRENOTA */
+.book-band{background:linear-gradient(180deg,#101d16,#14241c)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--panna-soft)}
+.field input,.field select{font-family:var(--sans);font-size:1rem;background:#0f1b15;border:1px solid var(--linea);color:var(--panna);padding:12px 14px;border-radius:2px}
+.field input:focus,.field select:focus{outline:2px solid var(--ottone);outline-offset:1px;border-color:transparent}
+.form .btn{grid-column:1/-1;justify-self:start}
+.ok{display:none;grid-column:1/-1;border:1px solid var(--ottone);background:rgba(199,162,82,.1);padding:16px;border-radius:3px;color:var(--panna);font-size:.98rem}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{border-top:1px solid var(--linea);background:#0f1b15}
+.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:30px;font-size:.85rem;color:var(--panna-soft)}
+.foot-in a{color:var(--ottone)}
+.demo-tag{display:block;background:var(--mattone);color:#fff;text-align:center;font-size:.8rem;letter-spacing:.04em;padding:9px 16px}
+.demo-tag a{color:#fff;text-decoration:underline}
+:focus-visible{outline:2px solid var(--ottone);outline-offset:2px}
+
+/* --- sezioni extra --- */
+.reviews{background:var(--verde-2);border-block:1px solid var(--linea)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.rev{border:1px solid var(--linea);border-radius:3px;padding:26px;background:linear-gradient(160deg,#1b3027,#142019);display:flex;flex-direction:column;gap:14px}
+.stars{display:flex;gap:3px}.stars svg{width:16px;height:16px}
+.rev q{font-family:var(--serif);font-style:italic;font-size:1.14rem;line-height:1.45;color:var(--panna);quotes:"\00AB" "\00BB"}
+.rev .who{margin-top:auto;font-size:.86rem;color:var(--panna-soft)}.rev .who b{color:var(--ottone);font-weight:600}
+@media(max-width:800px){.rev-grid{grid-template-columns:1fr}}
+.atmo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.tile{border:1px solid var(--linea);border-radius:3px;overflow:hidden;background:#101d16}
+.tile .art{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(130% 120% at 50% 0,#1a2e24,#0e1a14)}
+.tile .art svg{width:78px;height:78px}
+.tile .cap{padding:16px 18px}.tile .cap b{display:block;font-family:var(--serif);color:var(--panna);font-size:1.12rem;margin-bottom:3px}.tile .cap span{font-size:.88rem;color:var(--panna-soft)}
+@media(max-width:800px){.atmo{grid-template-columns:1fr}}
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--linea);padding:18px 0}.faq details:first-of-type{border-top:1px solid var(--linea)}
+.faq summary{cursor:pointer;font-family:var(--serif);font-size:1.2rem;color:var(--panna);list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ottone);font-size:1.6rem;line-height:1}.faq details[open] summary::after{content:"\2013"}
+.faq p{margin-top:12px;color:var(--panna-soft);max-width:70ch}
+</style>
+</head>
+<body>
+<span class="demo-tag">Sito dimostrativo · design e sviluppo di Gabriele Decandia · <a href="/siti/">altre demo e prezzi</a></span>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.5" stroke="#c7a252"/>
+        <path d="M24 9c-4 6-9 9-9 15a9 9 0 0 0 18 0c0-6-5-9-9-15Z" fill="#c7a252" opacity=".9"/>
+        <path d="M24 28v11M19 39h10" stroke="#14241c" stroke-width="1.6"/>
+      </svg>
+      Osteria delle Vette
+    </div>
+    <div class="nav-links">
+      <a href="#storia">La casa</a>
+      <a href="#menu">Il menu</a>
+      <a href="#orari">Dove e quando</a>
+    </div>
+    <a class="nav-cta" href="#prenota">Prenota un tavolo</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Cucina di montagna · dal 1961</p>
+      <h1>La cucina della nostra valle,<br>cotta sulla brace</h1>
+      <p class="lead">Paste tirate a mano, selvaggina, formaggi d'alpeggio e una cantina con le bottiglie della zona. Una cucina semplice, fatta come una volta.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#prenota">Prenota un tavolo</a>
+        <a class="btn btn-ghost" href="#menu">Sfoglia il menu</a>
+      </div>
+      <div class="hero-note">
+        <span><b>Mar–Dom</b> · pranzo e cena</span>
+        <span><b>Altopiano</b>, 12 coperti in veranda</span>
+      </div>
+    </div>
+    <div class="crest">
+      <svg viewBox="0 0 220 240" fill="none" aria-hidden="true">
+        <path d="M110 6l96 40v70c0 66-54 104-96 118-42-14-96-52-96-118V46l96-40Z" stroke="#33473c" stroke-width="2" fill="#162a21"/>
+        <path d="M110 20l82 34v62c0 56-46 89-82 101-36-12-82-45-82-101V54l82-34Z" stroke="#c7a252" stroke-width="1.3" opacity=".8"/>
+        <!-- montagne -->
+        <path d="M46 150l30-46 20 28 26-42 34 60H46Z" fill="#c7a252" opacity=".92"/>
+        <path d="M120 150l24-34 30 34h-54Z" fill="#b1472f" opacity=".85"/>
+        <circle cx="150" cy="78" r="12" fill="#c7a252" opacity=".5"/>
+        <!-- forchetta e coltello -->
+        <path d="M86 176v34M98 176v34M92 176v34M86 176c0 8 12 8 12 0M92 210v0" stroke="#f0e9da" stroke-width="2" stroke-linecap="round"/>
+        <path d="M132 176c-8 2-10 14-4 20l4 2v12" stroke="#f0e9da" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <text x="110" y="228" text-anchor="middle" fill="#bcb3a0" font-family="Fraunces,serif" font-size="12" letter-spacing="3">EST. 1961</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span>Brace a legna di faggio</span>
+    <span>Pasta tirata ogni mattina</span>
+    <span>Formaggi di piccoli alpeggi</span>
+    <span>120 etichette in cantina</span>
+  </div>
+</div>
+
+<section class="section" id="storia">
+  <div class="wrap">
+    <div class="story-grid">
+      <div>
+        <p class="eyebrow">La casa</p>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.8rem);margin-top:12px">Tre generazioni in cucina</h2>
+        <div class="body" style="margin-top:20px">
+          <p>Nel 1961 nonna Rina apre una stanza con sei tavoli e una stufa a legna. Oggi la <strong>brace è ancora quella</strong>, e in cucina c'è la terza generazione.</p>
+          <p>Compriamo da chi conosciamo: il macellaio della valle, i pastori dell'alpeggio, l'orto dietro casa. Quello che non è di stagione non lo mettiamo in carta.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="q">«Qui si mangia con calma, come una volta.»</p>
+        <p class="sign">Marco, in cucina dal 1998</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-band" id="menu">
+  <div class="wrap section">
+    <div class="sec-head">
+      <p class="eyebrow">Il menu</p>
+      <h2>Qualche piatto della carta</h2>
+      <p style="color:var(--panna-soft)">La carta cambia con le stagioni. Questi piatti ci sono sempre.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-col">
+        <h3>Per cominciare</h3>
+        <div class="dish"><span class="n">Tagliere della valle</span><span class="pr">14</span><span class="d">Salumi e formaggi d'alpeggio, mostarde, pane di segale</span></div>
+        <div class="dish"><span class="n">Polenta concia</span><span class="pr">9</span><span class="d">Fontina, burro di malga, un filo di brace</span></div>
+        <div class="dish"><span class="n">Carne cruda battuta al coltello</span><span class="pr">12</span><span class="d">Fassona piemontese, nocciole, limone</span></div>
+        <h3 style="margin-top:34px">Primi</h3>
+        <div class="dish"><span class="n">Pappardelle al cinghiale</span><span class="pr">15</span><span class="d">Ragù brasato sei ore nel vino rosso</span></div>
+        <div class="dish"><span class="n">Gnocchi di patate di montagna</span><span class="pr">13</span><span class="d">Burro, salvia, ricotta affumicata</span></div>
+        <div class="dish"><span class="n">Zuppa d'orzo e porcini</span><span class="pr">11</span><span class="d">La ricetta di nonna Rina, invariata</span></div>
+      </div>
+      <div class="menu-col">
+        <h3>Dalla brace</h3>
+        <div class="dish"><span class="n">Costata di manzo frollato</span><span class="pr">24</span><span class="d">500g, osso, sale di Cervia · per due</span></div>
+        <div class="dish"><span class="n">Capriolo in salmì</span><span class="pr">19</span><span class="d">Polenta, mirtilli di bosco</span></div>
+        <div class="dish"><span class="n">Trota di torrente</span><span class="pr">17</span><span class="d">Alle erbe, burro nocciola, mandorle</span></div>
+        <h3 style="margin-top:34px">Dolci</h3>
+        <div class="dish"><span class="n">Torta di grano saraceno</span><span class="pr">7</span><span class="d">Confettura di lamponi, panna montata a mano</span></div>
+        <div class="dish"><span class="n">Zabaione al Moscato</span><span class="pr">8</span><span class="d">Caldo, con lingue di gatto</span></div>
+      </div>
+    </div>
+    <p class="menu-foot">Coperto € 2,50 · Menu degustazione “La Valle” a € 42 (5 portate, min. 2 persone) · Opzioni vegetariane disponibili, chiedete in sala.</p>
+  </div>
+</section>
+
+<section class="section" id="orari">
+  <div class="wrap">
+    <div class="info-grid">
+      <div class="hours">
+        <p class="eyebrow">Orari</p>
+        <h2 style="font-size:1.6rem;margin:12px 0 18px">Quando siamo aperti</h2>
+        <div><span>Lunedì</span><span class="cl">Chiuso</span></div>
+        <div><span>Martedì – Venerdì</span><span>12:00–14:30 · 19:00–22:30</span></div>
+        <div><span>Sabato</span><span>12:00–15:00 · 19:00–23:00</span></div>
+        <div><span>Domenica</span><span>12:00–15:30</span></div>
+      </div>
+      <div class="where">
+        <p class="eyebrow">Dove</p>
+        <h2 style="font-size:1.6rem;margin:12px 0 10px">Come trovarci</h2>
+        <p class="big">Via delle Vette 12</p>
+        <p>Frazione Altopiano · 38100</p>
+        <p>Ampio parcheggio · accesso senza gradini</p>
+        <div class="contact-line">Telefono: <span>0461 00 00 00</span></div>
+        <div class="contact-line">Email: <span>ciao@osteriadellevette.example</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book-band" id="prenota">
+  <div class="wrap section">
+    <div class="sec-head">
+      <p class="eyebrow">Prenota</p>
+      <h2>Tieni il tuo tavolo</h2>
+      <p style="color:var(--panna-soft)">Ti richiamiamo noi per confermare. Per gruppi oltre 8 persone, chiamaci direttamente.</p>
+    </div>
+    <form class="form" id="bk" novalidate>
+      <div class="field"><label for="n">Nome e cognome</label><input id="n" name="n" required autocomplete="name"></div>
+      <div class="field"><label for="t">Telefono</label><input id="t" name="t" inputmode="tel" required autocomplete="tel"></div>
+      <div class="field"><label for="d">Data</label><input id="d" name="d" type="date" required></div>
+      <div class="field"><label for="o">Orario</label><input id="o" name="o" type="time" required></div>
+      <div class="field full"><label for="c">Coperti</label>
+        <select id="c" name="c">
+          <option>2 persone</option><option>3 persone</option><option>4 persone</option>
+          <option>5 persone</option><option>6 persone</option><option>7–8 persone</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" type="submit">Invia richiesta</button>
+      <p class="ok" id="ok"></p>
+    </form>
+  </div>
+</section>
+
+
+<section class="reviews" id="recensioni">
+  <div class="wrap section">
+    <div class="sec-head"><p class="eyebrow">Dicono di noi</p><h2 style="font-size:clamp(1.9rem,4vw,2.8rem)">Qualche parola dei nostri ospiti</h2></div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg></div><q>Le pappardelle al cinghiale sono quelle di una volta. Siamo tornati tre volte in un mese.</q><p class="who"><b>Marta e Luca</b> &middot; Google</p></div>
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg></div><q>Posto caldo, servizio senza fretta, carne alla brace cotta come si deve. La cantina vale il viaggio.</q><p class="who"><b>Giorgio P.</b> &middot; TripAdvisor</p></div>
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg></div><q>Ci siamo sentiti a casa. La polenta concia e lo zabaione caldo li sogno ancora.</q><p class="who"><b>Elena R.</b> &middot; Google</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="atmosfera">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">La casa</p><h2 style="font-size:clamp(1.9rem,4vw,2.8rem)">Com'&egrave; da noi</h2></div>
+    <div class="atmo">
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c5 8 12 11 12 20a12 12 0 0 1-24 0c0-5 2-8 5-11 0 4 1 6 3 7-3-7 1-12 4-16Z" fill="#c7a252"/><path d="M24 21c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3-1-3 0-5 1-8Z" fill="#b1472f"/></svg></div><div class="cap"><b>La brace</b><span>Legna di faggio, accesa dalle 18.</span></div></div>
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#c7a252" stroke-width="2.2" stroke-linejoin="round"><rect x="12" y="15" width="9" height="28" rx="2.5"/><path d="M13 15c0-3 1-5 3.5-6V5h2v4c2.5 1 3.5 3 3.5 6"/><path d="M28 6h10c0 7-2.5 10-5 11v14h3.5v2.5H29.5V33H33V17c-2.5-1-5-4-5-11Z"/></svg></div><div class="cap"><b>La cantina</b><span>120 etichette, soprattutto del territorio.</span></div></div>
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="30" rx="17" ry="6" fill="#f0e9da" opacity=".16"/><rect x="7" y="19" width="34" height="7" rx="3.5" fill="#c7a252"/><rect x="3" y="21" width="6" height="3" rx="1.5" fill="#f0e9da"/><rect x="39" y="21" width="6" height="3" rx="1.5" fill="#f0e9da"/><circle cx="16" cy="34" r="1.4" fill="#f0e9da"/><circle cx="24" cy="36" r="1.4" fill="#f0e9da"/><circle cx="32" cy="34" r="1.4" fill="#f0e9da"/></svg></div><div class="cap"><b>Pasta fresca</b><span>Tirata a mano ogni mattina.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Domande</p><h2 style="font-size:clamp(1.9rem,4vw,2.8rem)">Prima di venire</h2></div>
+    <div class="faq">
+      <details><summary>Avete piatti vegetariani?</summary><p>S&igrave;, qualche primo e contorno dell'orto sono sempre vegetariani, e il men&ugrave; degustazione ha una versione senza carne. Basta dirlo in sala.</p></details>
+      <details><summary>Si pu&ograve; venire con il cane?</summary><p>Volentieri, in veranda e nel dehors. Dentro la sala preferiamo di no, per rispetto degli altri ospiti.</p></details>
+      <details><summary>Fate gruppi e occasioni speciali?</summary><p>Per tavoli oltre le 8 persone e per compleanni o cene aziendali chiamateci: prepariamo un men&ugrave; su misura.</p></details>
+      <details><summary>C'&egrave; parcheggio?</summary><p>S&igrave;, ampio parcheggio gratuito davanti, e l'ingresso &egrave; senza gradini.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>© <span id="yr"></span> Osteria delle Vette · Via delle Vette 12, Altopiano · P.IVA 00000000000</div>
+    <div>Instagram · Facebook · <a href="#prenota">Prenota</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var f = document.getElementById('bk'), ok = document.getElementById('ok');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){ f.reportValidity(); return; }
+    var nome = (document.getElementById('n').value || '').trim().split(' ')[0] || 'a presto';
+    ok.textContent = 'Grazie ' + nome + '! Abbiamo ricevuto la tua richiesta: ti richiamiamo entro poche ore per confermare il tavolo.';
+    ok.style.display = 'block';
+    f.querySelectorAll('input,select,button').forEach(function(el){ el.disabled = true; });
+    ok.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+</script>
+</body>
+</html>
