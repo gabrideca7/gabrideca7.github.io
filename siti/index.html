@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Siti per ristoranti · Gabriele Decandia</title>
-  <meta name="description" content="Realizzo siti web per ristoranti, trattorie e pizzerie: pagina unica, veloce sul telefono, con menu, orari, posizione e prenotazione. Demo, prezzi e tempi chiari.">
+  <title>Siti per attività locali · Gabriele Decandia</title>
+  <meta name="description" content="Realizzo siti web per ristoranti, bar, parrucchieri e attività locali: pagina unica, veloce sul telefono, con menu o servizi, orari, posizione e prenotazione. Demo, prezzi e tempi chiari.">
   <meta name="author" content="Gabriele Decandia">
-  <link rel="canonical" href="https://gabrideca7.github.io/ristoranti/">
+  <link rel="canonical" href="https://gabrideca7.github.io/siti/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gabriele Decandia">
-  <meta property="og:title" content="Siti per ristoranti · Gabriele Decandia">
-  <meta property="og:description" content="Siti web per ristoranti, trattorie e pizzerie: pagina unica, veloce sul telefono, con menu, orari, posizione e prenotazione. Demo e prezzi.">
-  <meta property="og:url" content="https://gabrideca7.github.io/ristoranti/">
+  <meta property="og:title" content="Siti per attività locali · Gabriele Decandia">
+  <meta property="og:description" content="Siti web per ristoranti, bar, parrucchieri e attività locali: pagina unica, veloce, con servizi, orari, posizione e prenotazione. Demo e prezzi.">
+  <meta property="og:url" content="https://gabrideca7.github.io/siti/">
   <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og-it.jpg">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
@@ -24,20 +24,23 @@
   <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css?v=20261215b">
   <style>
-    /* Pagina servizi: usa i token del sito (--bg, --ink, --accent, --line...).
-       Qui solo le classi che servono a questa pagina. */
     .r-hero { padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(8px, 2vw, 24px); }
     .r-kicker { font-size: 15px; color: var(--muted); letter-spacing: .02em; }
     .r-hero h1 { margin-top: 16px; font-size: clamp(40px, 6.6vw, 96px); line-height: 1; letter-spacing: -.035em; max-width: 12.5em; }
-    .r-hero .sub { margin-top: 24px; font-size: clamp(18px, 1.8vw, 23px); line-height: 1.45; color: var(--muted); max-width: 30em; }
+    .r-hero .sub { margin-top: 24px; font-size: clamp(18px, 1.8vw, 23px); line-height: 1.45; color: var(--muted); max-width: 32em; }
     .r-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: center; }
     .btn-solid { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 500; transition: transform .2s var(--ease), filter .2s; }
     .btn-solid:hover { transform: translateY(-2px); filter: brightness(1.05); }
     .btn-line { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 500; transition: border-color .2s, transform .2s var(--ease); }
     .btn-line:hover { border-color: var(--text); transform: translateY(-2px); }
 
-    /* Demo */
+    .group-head { display: flex; align-items: baseline; gap: 12px; margin: clamp(32px, 4vw, 52px) 0 20px; }
+    .group-head h3 { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.02em; }
+    .group-head span { color: var(--muted); font-size: 14px; }
+    .group-head:first-of-type { margin-top: 0; }
+
     .demos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 36px); }
+    .demos.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .demo-card { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--surface); text-decoration: none; color: inherit; transition: transform .25s var(--ease), box-shadow .25s; }
     .demo-card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px -34px rgba(0,0,0,.4); }
     .frame { position: relative; width: 100%; height: 220px; overflow: hidden; background: var(--soft); border-bottom: 1px solid var(--line); }
@@ -45,20 +48,18 @@
     .frame::after { content: ""; position: absolute; inset: 0; }
     .demo-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .demo-body .kind { font-size: 13px; color: var(--muted); letter-spacing: .02em; }
-    .demo-body h3 { font-size: 24px; letter-spacing: -.02em; }
+    .demo-body h4 { font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: -.02em; }
     .demo-body p { color: var(--muted); font-size: 15px; }
     .demo-body .open { margin-top: auto; padding-top: 12px; font-size: 15px; color: var(--accent); font-weight: 500; }
     .demo-card:hover .open .arw { display: inline-block; transform: translateX(4px); }
     .arw { transition: transform .3s var(--ease); }
-    .demos-note { margin-top: 22px; font-size: 15px; color: var(--muted); max-width: 44em; }
+    .demos-note { margin-top: 26px; font-size: 15px; color: var(--muted); max-width: 46em; }
 
-    /* Cosa è incluso */
     .incl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; }
     .incl div { border-top: 1px solid var(--line); padding-top: 16px; }
     .incl h3 { font-size: 20px; letter-spacing: -.01em; }
     .incl p { margin-top: 6px; color: var(--muted); font-size: 16px; }
 
-    /* Prezzi */
     .prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); align-items: stretch; }
     .price { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; padding: clamp(22px, 2.4vw, 32px); background: var(--surface); }
     .price.flag { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
@@ -73,14 +74,12 @@
     .price .go { margin-top: auto; padding-top: 22px; }
     .prices-note { margin-top: 22px; font-size: 15px; color: var(--muted); max-width: 46em; }
 
-    /* Come funziona */
     .steps { counter-reset: s; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 44px; }
     .steps div { counter-increment: s; }
     .steps div::before { content: counter(s, decimal-leading-zero); font-family: var(--display); font-size: 15px; color: var(--accent); font-variant-numeric: tabular-nums; }
     .steps h3 { margin-top: 6px; font-size: 20px; letter-spacing: -.01em; }
     .steps p { margin-top: 6px; color: var(--muted); font-size: 16px; }
 
-    /* Lavori veri */
     .real { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
     .real a { display: block; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; text-decoration: none; color: inherit; background: var(--surface); transition: border-color .2s, transform .2s var(--ease); }
     .real a:hover { border-color: var(--text); transform: translateY(-3px); }
@@ -89,7 +88,7 @@
     .real .u { margin-top: 10px; color: var(--accent); font-size: 14px; }
 
     @media (max-width: 860px) {
-      .demos, .incl, .prices, .steps { grid-template-columns: 1fr; }
+      .demos, .demos.two, .incl, .prices, .steps { grid-template-columns: 1fr; }
       .real { grid-template-columns: 1fr; }
       .price .for { min-height: 0; }
     }
@@ -98,10 +97,10 @@
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    "serviceType": "Realizzazione siti web per ristoranti",
+    "serviceType": "Realizzazione siti web per attività locali",
     "provider": { "@type": "Person", "name": "Gabriele Decandia", "url": "https://gabrideca7.github.io/" },
     "areaServed": "Pisa, Toscana",
-    "url": "https://gabrideca7.github.io/ristoranti/"
+    "url": "https://gabrideca7.github.io/siti/"
   }
   </script>
 </head>
@@ -115,9 +114,9 @@
   </div>
   <main id="main">
     <section class="r-hero wrap">
-      <p class="r-kicker">Siti per ristoranti, trattorie e pizzerie</p>
-      <h1>Il tuo locale, online e aggiornato.</h1>
-      <p class="sub">Una pagina sola, veloce sul telefono, con il menu sempre giusto, gli orari, la posizione e la prenotazione. La costruisco io dall'inizio alla pubblicazione, e resta facile da gestire.</p>
+      <p class="r-kicker">Siti per ristoranti, bar, parrucchieri e attività locali</p>
+      <h1>La tua attività, online e aggiornata.</h1>
+      <p class="sub">Una pagina sola, veloce sul telefono, con i tuoi servizi o il tuo menu, gli orari, la posizione e la prenotazione. La costruisco io dall'inizio alla pubblicazione, e resta facile da gestire.</p>
       <div class="r-actions">
         <a class="btn-solid" href="#demo">Guarda le demo <span class="arw" aria-hidden="true">↓</span></a>
         <a class="btn-line" href="#prezzi">Prezzi e tempi</a>
@@ -125,48 +124,48 @@
     </section>
 
     <section class="sec wrap" id="demo" aria-labelledby="demo-h">
-      <div class="sec-head"><h2 id="demo-h">Tre demo</h2><span>Esempi, non clienti reali</span></div>
+      <div class="sec-head"><h2 id="demo-h">Le demo</h2><span>Esempi, non clienti reali</span></div>
+
+      <div class="group-head"><h3>Ristoranti</h3><span>trattoria, alta cucina, pizzeria</span></div>
       <div class="demos">
-        <a class="demo-card" href="/ristoranti/osteria/">
-          <div class="frame"><iframe src="/ristoranti/osteria/" title="Anteprima della demo Osteria delle Vette" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
-          <div class="demo-body">
-            <span class="kind">Trattoria · osteria</span>
-            <h3>Osteria delle Vette</h3>
-            <p>Look caldo e tradizionale, con storia, menu alla carta e prenotazione.</p>
-            <span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span>
-          </div>
+        <a class="demo-card" href="/siti/osteria/">
+          <div class="frame"><iframe src="/siti/osteria/" title="Anteprima della demo Osteria delle Vette" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <div class="demo-body"><span class="kind">Trattoria · osteria</span><h4>Osteria delle Vette</h4><p>Look caldo e tradizionale, con storia, menu alla carta e prenotazione.</p><span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span></div>
         </a>
-        <a class="demo-card" href="/ristoranti/marea/">
-          <div class="frame"><iframe src="/ristoranti/marea/" title="Anteprima della demo Marèa" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
-          <div class="demo-body">
-            <span class="kind">Alta cucina · pesce</span>
-            <h3>Marèa</h3>
-            <p>Impronta elegante e minimale, con menu degustazione a portate.</p>
-            <span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span>
-          </div>
+        <a class="demo-card" href="/siti/marea/">
+          <div class="frame"><iframe src="/siti/marea/" title="Anteprima della demo Marèa" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <div class="demo-body"><span class="kind">Alta cucina · pesce</span><h4>Marèa</h4><p>Impronta elegante e minimale, con menu degustazione a portate.</p><span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span></div>
         </a>
-        <a class="demo-card" href="/ristoranti/fornace/">
-          <div class="frame"><iframe src="/ristoranti/fornace/" title="Anteprima della demo Fornace Pizzeria" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
-          <div class="demo-body">
-            <span class="kind">Pizzeria</span>
-            <h3>Fornace Pizzeria</h3>
-            <p>Tono vivace e diretto, con menu delle pizze, asporto e prenotazione.</p>
-            <span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span>
-          </div>
+        <a class="demo-card" href="/siti/fornace/">
+          <div class="frame"><iframe src="/siti/fornace/" title="Anteprima della demo Fornace Pizzeria" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <div class="demo-body"><span class="kind">Pizzeria</span><h4>Fornace Pizzeria</h4><p>Tono vivace e diretto, con menu delle pizze, asporto e prenotazione.</p><span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span></div>
         </a>
       </div>
-      <p class="demos-note">Sono tre esempi che ho costruito per mostrare stili diversi. Il tuo sito parte dal tuo nome, dai tuoi piatti e dalle tue foto, non da un modello riempito.</p>
+
+      <div class="group-head"><h3>Parrucchieri</h3><span>salone unisex, barbiere</span></div>
+      <div class="demos two">
+        <a class="demo-card" href="/siti/salone/">
+          <div class="frame"><iframe src="/siti/salone/" title="Anteprima della demo Studio Lume" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <div class="demo-body"><span class="kind">Salone · unisex</span><h4>Studio Lume</h4><p>Elegante e curato, con servizi e listino, team e prenotazione.</p><span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="demo-card" href="/siti/barbiere/">
+          <div class="frame"><iframe src="/siti/barbiere/" title="Anteprima della demo Barberia Corvo" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+          <div class="demo-body"><span class="kind">Barbiere</span><h4>Barberia Corvo</h4><p>Tono scuro e deciso, con listino taglio e barba, barbieri e prenotazione.</p><span class="open">Apri la demo <span class="arw" aria-hidden="true">→</span></span></div>
+        </a>
+      </div>
+
+      <p class="demos-note">Sono esempi che ho costruito per mostrare stili diversi. Il tuo sito parte dal tuo nome, dai tuoi servizi e dalle tue foto, non da un modello riempito.</p>
     </section>
 
     <section class="sec wrap" aria-labelledby="incl-h">
       <div class="sec-head"><h2 id="incl-h">Cosa c'è dentro</h2></div>
       <div class="incl">
-        <div><h3>Menu leggibile</h3><p>Piatti e prezzi ordinati, facili da cambiare quando cambia la carta. Niente PDF da scaricare.</p></div>
+        <div><h3>Menu o servizi</h3><p>Piatti o listino ordinati e leggibili, facili da aggiornare quando qualcosa cambia. Niente PDF da scaricare.</p></div>
         <div><h3>Prenotazione</h3><p>Un modulo semplice, oppure il collegamento diretto a telefono e WhatsApp. Come preferisci ricevere le richieste.</p></div>
-        <div><h3>Orari e posizione</h3><p>Orari sempre visibili e mappa con le indicazioni. Pronto per la scheda Google del locale.</p></div>
+        <div><h3>Orari e posizione</h3><p>Orari sempre visibili e mappa con le indicazioni. Pronto per la scheda Google dell'attività.</p></div>
         <div><h3>Veloce sul telefono</h3><p>Quasi tutti arrivano dal cellulare. Il sito è pensato prima per lo schermo piccolo, e si apre in fretta.</p></div>
-        <div><h3>Trovabile su Google</h3><p>Titoli, testi e dati del locale impostati bene, così chi cerca il tuo nome o la tua zona ti trova.</p></div>
-        <div><h3>Tuo dominio</h3><p>Un indirizzo come nomedellocale.it, con l'email collegata se serve. Il dominio resta intestato a te.</p></div>
+        <div><h3>Trovabile su Google</h3><p>Titoli, testi e dati dell'attività impostati bene, così chi cerca il tuo nome o la tua zona ti trova.</p></div>
+        <div><h3>Tuo dominio</h3><p>Un indirizzo come nomeattivita.it, con l'email collegata se serve. Il dominio resta intestato a te.</p></div>
       </div>
     </section>
 
@@ -179,7 +178,7 @@
           <p class="for">Per chi vuole esserci con le informazioni giuste, senza fronzoli.</p>
           <ul>
             <li>Pagina unica</li>
-            <li>Menu, orari, posizione</li>
+            <li>Servizi o menu, orari, posizione</li>
             <li>Telefono e WhatsApp in evidenza</li>
             <li>Veloce sul telefono</li>
             <li>Online in circa una settimana</li>
@@ -189,11 +188,11 @@
         <div class="price flag">
           <div class="tier">Completo <span class="flagtag">il più scelto</span></div>
           <div class="amt">da 790<small> €</small></div>
-          <p class="for">Per il locale che vuole una presenza curata e la prenotazione online.</p>
+          <p class="for">Per l'attività che vuole una presenza curata e la prenotazione online.</p>
           <ul>
             <li>Tutto di Essenziale</li>
             <li>Modulo di prenotazione</li>
-            <li>Galleria foto del locale</li>
+            <li>Galleria foto</li>
             <li>Testi scritti insieme</li>
             <li>Dominio e email per il primo anno</li>
             <li>Impostazione della scheda Google</li>
@@ -208,21 +207,21 @@
             <li>Tutto di Completo</li>
             <li>Più pagine o più lingue</li>
             <li>Ordini o acquisti online</li>
-            <li>Menu gestibile da te</li>
-            <li>Gestione contenuti su misura</li>
+            <li>Contenuti gestibili da te</li>
+            <li>Gestione su misura</li>
           </ul>
           <div class="go"><a class="btn-line" href="#contatti">Richiedi un preventivo</a></div>
         </div>
       </div>
-      <p class="prices-note">Manutenzione facoltativa a 25 € al mese: aggiornamenti del menu, piccole modifiche, dominio e backup. Il prezzo esatto dipende da quante foto, piatti e pagine servono: te lo dico prima di iniziare, senza sorprese.</p>
+      <p class="prices-note">Manutenzione facoltativa a 25 € al mese: aggiornamenti, piccole modifiche, dominio e backup. Il prezzo esatto dipende da quante foto, voci e pagine servono: te lo dico prima di iniziare, senza sorprese.</p>
     </section>
 
     <section class="sec wrap" id="come" aria-labelledby="come-h">
       <div class="sec-head"><h2 id="come-h">Come funziona</h2></div>
       <div class="steps">
-        <div><h3>Ci parliamo</h3><p>Mi racconti il locale e cosa ti serve. Guardiamo insieme una delle demo come punto di partenza.</p></div>
+        <div><h3>Ci parliamo</h3><p>Mi racconti l'attività e cosa ti serve. Guardiamo insieme una delle demo come punto di partenza.</p></div>
         <div><h3>Preventivo e acconto</h3><p>Ti mando un preventivo chiaro. Si parte con un acconto del 50 per cento, il resto alla consegna.</p></div>
-        <div><h3>Costruisco il sito</h3><p>Preparo la prima versione con i tuoi testi, le foto e il menu. Di solito in pochi giorni.</p></div>
+        <div><h3>Costruisco il sito</h3><p>Preparo la prima versione con i tuoi testi, le foto e i servizi. Di solito in pochi giorni.</p></div>
         <div><h3>Due giri di modifiche</h3><p>Lo guardi, mi dici cosa cambiare. Due giri di correzioni sono compresi, poi pubblichiamo.</p></div>
       </div>
     </section>
@@ -246,8 +245,8 @@
   </main>
   <footer class="foot" id="contatti">
     <div class="wrap">
-      <p class="lead">Hai un ristorante e vuoi un sito fatto bene? Scrivimi due righe sul locale. L'email è il modo più veloce.</p>
-      <a class="mail" href="mailto:g.deca7@gmail.com?subject=Sito%20per%20il%20mio%20ristorante">g.deca7@gmail.com <span aria-hidden="true">→</span></a>
+      <p class="lead">Hai un'attività e vuoi un sito fatto bene? Scrivimi due righe su cosa fai. L'email è il modo più veloce.</p>
+      <a class="mail" href="mailto:g.deca7@gmail.com?subject=Sito%20per%20la%20mia%20attivita">g.deca7@gmail.com <span aria-hidden="true">→</span></a>
       <ul>
         <li><a href="https://www.instagram.com/gabrieledecandiaa/">Instagram</a></li>
         <li><a href="https://www.linkedin.com/in/gabriele-decandia-0a885b392">LinkedIn</a></li>
@@ -257,7 +256,6 @@
     </div>
   </footer>
   <script>
-    // Adatta le anteprime iframe alla larghezza reale della card.
     (function () {
       var LOGICAL = 1200;
       function fit() {

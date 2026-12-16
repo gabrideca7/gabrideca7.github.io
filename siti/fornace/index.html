@@ -7,11 +7,11 @@
 <meta name="description" content="Demo di sito per una pizzeria napoletana moderna: pagina unica vivace con menu delle pizze e prezzi, impasto a lunga lievitazione, asporto e prenotazione. Colori panna, rosso pomodoro e verde basilico, tipografia grande e decisa. Esempio di lavoro per ristoratori.">
 <meta name="robots" content="noindex, follow">
 <meta name="author" content="Gabriele Decandia">
-<link rel="canonical" href="https://gabrideca7.github.io/ristoranti/fornace/">
+<link rel="canonical" href="https://gabrideca7.github.io/siti/fornace/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fornace Pizzeria · demo">
 <meta property="og:description" content="Demo di sito per una pizzeria napoletana moderna: pagina unica vivace con menu delle pizze e prezzi, impasto a lunga lievitazione, asporto e prenotazione. Colori panna, rosso pomodoro e verde basilico, tipografia grande e decisa. Esempio di lavoro per ristoratori.">
-<meta property="og:url" content="https://gabrideca7.github.io/ristoranti/fornace/">
+<meta property="og:url" content="https://gabrideca7.github.io/siti/fornace/">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -138,10 +138,32 @@ footer{background:var(--pomodoro);color:#fff}
 .demo-tag{display:block;background:var(--carbone);color:var(--panna);text-align:center;font-size:.8rem;padding:9px 16px;font-weight:500}
 .demo-tag a{color:var(--oro)}
 :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+
+/* --- sezioni extra --- */
+.reviews{background:var(--panna-2)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.rev{background:var(--panna);border:1px solid var(--linea);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.stars{display:flex;gap:3px}.stars svg{width:17px;height:17px}
+.rev q{font-size:1.05rem;line-height:1.5;quotes:"\201C" "\201D"}
+.rev .who{margin-top:auto;font-size:.88rem;color:var(--grigio)}.rev .who b{color:var(--pomodoro);font-weight:700}
+@media(max-width:700px){.rev-grid{grid-template-columns:1fr}}
+.atmo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{border-radius:18px;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+.tile .art{aspect-ratio:16/10;display:grid;place-items:center}
+.tile .art svg{width:76px;height:76px}
+.tile.t1{background:var(--pomodoro)}.tile.t2{background:var(--basilico)}.tile.t3{background:var(--oro);color:var(--carbone)}
+.tile .cap{padding:18px 20px}.tile .cap b{display:block;font-family:var(--disp);font-weight:800;font-size:1.3rem;margin-bottom:3px}.tile .cap span{font-size:.9rem;opacity:.92}
+@media(max-width:700px){.atmo{grid-template-columns:1fr}}
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--linea);padding:18px 0}.faq details:first-of-type{border-top:1px solid var(--linea)}
+.faq summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size:1.2rem;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--pomodoro);font-size:1.7rem;line-height:1}.faq details[open] summary::after{content:"\2013"}
+.faq p{margin-top:10px;color:var(--grigio);max-width:70ch}
 </style>
 </head>
 <body>
-<span class="demo-tag">Sito dimostrativo · realizzato da Gabriele Decandia · <a href="/ristoranti/">altre demo e prezzi</a></span>
+<span class="demo-tag">Sito dimostrativo · realizzato da Gabriele Decandia · <a href="/siti/">altre demo e prezzi</a></span>
 
 <nav>
   <div class="wrap nav-in">
@@ -273,6 +295,41 @@ footer{background:var(--pomodoro);color:#fff}
       <button class="btn" type="submit">Prenota ora</button>
       <p class="ok" id="ok"></p>
     </form>
+  </div>
+</section>
+
+
+<section class="reviews section" id="recensioni">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Recensioni</p><h2>Cosa dice chi la mangia</h2></div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg></div><q>Cornicione alto e leggero, digeribile davvero. La Fornace con 'nduja e friarielli &egrave; da urlo.</q><p class="who"><b>Davide L.</b> &middot; Google</p></div>
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg></div><q>Ordinata d'asporto, arrivata calda e perfetta in 20 minuti. Diventata la nostra pizzeria del venerd&igrave;.</q><p class="who"><b>Fam. Conti</b> &middot; Google</p></div>
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg></div><q>Si sente la differenza delle 72 ore. Impasto come poche altre in zona.</q><p class="who"><b>Sara B.</b> &middot; TripAdvisor</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="atmosfera">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Materie prime</p><h2>Cosa ci mettiamo</h2></div>
+    <div class="atmo">
+      <div class="tile t1"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26a16 16 0 0 1 32 0v2H8Z" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="6" y="28" width="36" height="5" rx="2" fill="#fff"/><path d="M24 14c3 3 4 5 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 0 2 1 2-1-3 0-4 1-6Z" fill="#fff"/></svg></div><div class="cap"><b>Il forno a legna</b><span>450&deg;, novanta secondi di cottura.</span></div></div>
+      <div class="tile t2"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="30" r="11" fill="#fff"/><circle cx="31" cy="27" r="8" fill="#fff" opacity=".92"/><path d="M22 16c3-5 9-6 12-5-1 5-6 8-12 5Z" fill="#fff"/><path d="M22 16c-1-2-1-4 0-6 2 1 3 4 0 6Z" fill="#fff"/></svg></div><div class="cap"><b>San Marzano</b><span>Pomodoro del territorio, niente scorciatoie.</span></div></div>
+      <div class="tile t3"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="24" r="9" fill="#fff"/><circle cx="28" cy="20" r="7" fill="#fff"/><circle cx="30" cy="31" r="8" fill="#fff"/><circle cx="17" cy="24" r="2.4" fill="#e8a93b"/><circle cx="28" cy="20" r="2" fill="#e8a93b"/><circle cx="30" cy="31" r="2.2" fill="#e8a93b"/></svg></div><div class="cap"><b>Bufala DOP</b><span>Mozzarella di bufala campana, ogni giorno.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Domande</p><h2>Le domande di sempre</h2></div>
+    <div class="faq">
+      <details><summary>Fate impasto senza glutine?</summary><p>S&igrave;, e anche integrale, con un supplemento di 1,50&euro;. Lavoriamo con attenzione, ma nella stessa cucina: avvisaci se hai una celiachia severa.</p></details>
+      <details><summary>Consegnate a domicilio?</summary><p>S&igrave;, consegna gratuita entro 3 km. Oltre, piccolo supplemento. Ordini al telefono, pronta in circa 20 minuti.</p></details>
+      <details><summary>Si pu&ograve; venire senza prenotare?</summary><p>In settimana quasi sempre. Il venerd&igrave; e il sabato andiamo spesso al completo: meglio prenotare un tavolo.</p></details>
+      <details><summary>Avete opzioni per bambini?</summary><p>S&igrave;, pizze piccole e mezze porzioni. Su richiesta prepariamo la margherita come piace a loro, senza basilico.</p></details>
+    </div>
   </div>
 </section>
 
