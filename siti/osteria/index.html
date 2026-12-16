@@ -7,11 +7,11 @@
 <meta name="description" content="Demo di sito per una trattoria/osteria italiana tradizionale: pagina unica con menu, storia, orari e modulo di prenotazione. Look da cantina, verde bottiglia scuro con ottone e oro, tipografia serif. Esempio di lavoro per ristoratori, realizzato come demo.">
 <meta name="robots" content="noindex, follow">
 <meta name="author" content="Gabriele Decandia">
-<link rel="canonical" href="https://gabrideca7.github.io/ristoranti/osteria/">
+<link rel="canonical" href="https://gabrideca7.github.io/siti/osteria/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Osteria delle Vette · demo">
 <meta property="og:description" content="Demo di sito per una trattoria/osteria italiana tradizionale: pagina unica con menu, storia, orari e modulo di prenotazione. Look da cantina, verde bottiglia scuro con ottone e oro, tipografia serif. Esempio di lavoro per ristoratori, realizzato come demo.">
-<meta property="og:url" content="https://gabrideca7.github.io/ristoranti/osteria/">
+<meta property="og:url" content="https://gabrideca7.github.io/siti/osteria/">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -136,10 +136,31 @@ footer{border-top:1px solid var(--linea);background:#0f1b15}
 .demo-tag{display:block;background:var(--mattone);color:#fff;text-align:center;font-size:.8rem;letter-spacing:.04em;padding:9px 16px}
 .demo-tag a{color:#fff;text-decoration:underline}
 :focus-visible{outline:2px solid var(--ottone);outline-offset:2px}
+
+/* --- sezioni extra --- */
+.reviews{background:var(--verde-2);border-block:1px solid var(--linea)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.rev{border:1px solid var(--linea);border-radius:3px;padding:26px;background:linear-gradient(160deg,#1b3027,#142019);display:flex;flex-direction:column;gap:14px}
+.stars{display:flex;gap:3px}.stars svg{width:16px;height:16px}
+.rev q{font-family:var(--serif);font-style:italic;font-size:1.14rem;line-height:1.45;color:var(--panna);quotes:"\00AB" "\00BB"}
+.rev .who{margin-top:auto;font-size:.86rem;color:var(--panna-soft)}.rev .who b{color:var(--ottone);font-weight:600}
+@media(max-width:800px){.rev-grid{grid-template-columns:1fr}}
+.atmo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.tile{border:1px solid var(--linea);border-radius:3px;overflow:hidden;background:#101d16}
+.tile .art{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(130% 120% at 50% 0,#1a2e24,#0e1a14)}
+.tile .art svg{width:78px;height:78px}
+.tile .cap{padding:16px 18px}.tile .cap b{display:block;font-family:var(--serif);color:var(--panna);font-size:1.12rem;margin-bottom:3px}.tile .cap span{font-size:.88rem;color:var(--panna-soft)}
+@media(max-width:800px){.atmo{grid-template-columns:1fr}}
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--linea);padding:18px 0}.faq details:first-of-type{border-top:1px solid var(--linea)}
+.faq summary{cursor:pointer;font-family:var(--serif);font-size:1.2rem;color:var(--panna);list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ottone);font-size:1.6rem;line-height:1}.faq details[open] summary::after{content:"\2013"}
+.faq p{margin-top:12px;color:var(--panna-soft);max-width:70ch}
 </style>
 </head>
 <body>
-<span class="demo-tag">Sito dimostrativo · design e sviluppo di Gabriele Decandia · <a href="/ristoranti/">altre demo e prezzi</a></span>
+<span class="demo-tag">Sito dimostrativo · design e sviluppo di Gabriele Decandia · <a href="/siti/">altre demo e prezzi</a></span>
 
 <nav>
   <div class="wrap nav-in">
@@ -297,6 +318,41 @@ footer{border-top:1px solid var(--linea);background:#0f1b15}
       <button class="btn btn-primary" type="submit">Invia richiesta</button>
       <p class="ok" id="ok"></p>
     </form>
+  </div>
+</section>
+
+
+<section class="reviews" id="recensioni">
+  <div class="wrap section">
+    <div class="sec-head"><p class="eyebrow">Dicono di noi</p><h2 style="font-size:clamp(1.9rem,4vw,2.8rem)">Qualche parola dei nostri ospiti</h2></div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg></div><q>Le pappardelle al cinghiale sono quelle di una volta. Siamo tornati tre volte in un mese.</q><p class="who"><b>Marta e Luca</b> &middot; Google</p></div>
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg></div><q>Posto caldo, servizio senza fretta, carne alla brace cotta come si deve. La cantina vale il viaggio.</q><p class="who"><b>Giorgio P.</b> &middot; TripAdvisor</p></div>
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c7a252"/></svg></div><q>Ci siamo sentiti a casa. La polenta concia e lo zabaione caldo li sogno ancora.</q><p class="who"><b>Elena R.</b> &middot; Google</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="atmosfera">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">La casa</p><h2 style="font-size:clamp(1.9rem,4vw,2.8rem)">Com'&egrave; da noi</h2></div>
+    <div class="atmo">
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c5 8 12 11 12 20a12 12 0 0 1-24 0c0-5 2-8 5-11 0 4 1 6 3 7-3-7 1-12 4-16Z" fill="#c7a252"/><path d="M24 21c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3-1-3 0-5 1-8Z" fill="#b1472f"/></svg></div><div class="cap"><b>La brace</b><span>Legna di faggio, accesa dalle 18.</span></div></div>
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#c7a252" stroke-width="2.2" stroke-linejoin="round"><rect x="12" y="15" width="9" height="28" rx="2.5"/><path d="M13 15c0-3 1-5 3.5-6V5h2v4c2.5 1 3.5 3 3.5 6"/><path d="M28 6h10c0 7-2.5 10-5 11v14h3.5v2.5H29.5V33H33V17c-2.5-1-5-4-5-11Z"/></svg></div><div class="cap"><b>La cantina</b><span>120 etichette, soprattutto del territorio.</span></div></div>
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="30" rx="17" ry="6" fill="#f0e9da" opacity=".16"/><rect x="7" y="19" width="34" height="7" rx="3.5" fill="#c7a252"/><rect x="3" y="21" width="6" height="3" rx="1.5" fill="#f0e9da"/><rect x="39" y="21" width="6" height="3" rx="1.5" fill="#f0e9da"/><circle cx="16" cy="34" r="1.4" fill="#f0e9da"/><circle cx="24" cy="36" r="1.4" fill="#f0e9da"/><circle cx="32" cy="34" r="1.4" fill="#f0e9da"/></svg></div><div class="cap"><b>Pasta fresca</b><span>Tirata a mano ogni mattina.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Domande</p><h2 style="font-size:clamp(1.9rem,4vw,2.8rem)">Prima di venire</h2></div>
+    <div class="faq">
+      <details><summary>Avete piatti vegetariani?</summary><p>S&igrave;, qualche primo e contorno dell'orto sono sempre vegetariani, e il men&ugrave; degustazione ha una versione senza carne. Basta dirlo in sala.</p></details>
+      <details><summary>Si pu&ograve; venire con il cane?</summary><p>Volentieri, in veranda e nel dehors. Dentro la sala preferiamo di no, per rispetto degli altri ospiti.</p></details>
+      <details><summary>Fate gruppi e occasioni speciali?</summary><p>Per tavoli oltre le 8 persone e per compleanni o cene aziendali chiamateci: prepariamo un men&ugrave; su misura.</p></details>
+      <details><summary>C'&egrave; parcheggio?</summary><p>S&igrave;, ampio parcheggio gratuito davanti, e l'ingresso &egrave; senza gradini.</p></details>
+    </div>
   </div>
 </section>
 

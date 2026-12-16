@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Lume &middot; demo</title>
+<meta name="description" content="Demo di sito per un salone di parrucchieri unisex: pagina unica elegante con servizi e listino, team, recensioni, orari e prenotazione. Esempio di lavoro per saloni, realizzato come demo.">
+<meta name="robots" content="noindex, follow">
+<meta name="author" content="Gabriele Decandia">
+<link rel="canonical" href="https://gabrideca7.github.io/siti/salone/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Studio Lume &middot; demo">
+<meta property="og:description" content="Demo di sito per un salone di parrucchieri unisex: servizi e listino, team, recensioni e prenotazione.">
+<meta property="og:url" content="https://gabrideca7.github.io/siti/salone/">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Salone unisex, elegante. Off-white caldo, prugna-inchiostro, accento malva e oro tenue. Tema unico (brand). */
+:root{
+  --carta:#f5f0ec; --carta-2:#ece3dc; --inch:#2a2126; --grigio:#857078;
+  --malva:#a9657a; --scuro:#2a2126; --ottone:#bd9a6a; --linea:#e4dad3;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--carta);color:var(--inch);font-family:var(--sans);line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}img,svg{max-width:100%}
+.wrap{max-width:1040px;margin-inline:auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--malva);font-weight:600}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(245,240,236,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--carta)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding-block:15px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.3rem;letter-spacing:.02em}
+.brand svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;gap:26px;font-size:.9rem}
+.nav-links a{text-decoration:none;color:var(--grigio);transition:color .2s}.nav-links a:hover{color:var(--inch)}
+.nav-cta{font-size:.84rem;text-decoration:none;border:1px solid var(--inch);padding:9px 18px;border-radius:999px;white-space:nowrap;transition:all .2s}
+.nav-cta:hover{background:var(--inch);color:var(--carta)}
+@media(max-width:760px){.nav-links{display:none}}
+
+.hero{position:relative;overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 86px);padding-bottom:84px;
+  background:radial-gradient(900px 480px at 85% -10%,rgba(169,101,122,.16),transparent 60%)}
+.hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.9rem,7.5vw,5.4rem);letter-spacing:-.01em;font-weight:500}
+.hero h1 em{font-style:italic;color:var(--malva)}
+.lead{margin-top:22px;font-size:1.1rem;color:var(--grigio);max-width:36ch}
+.acts{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:.94rem;font-weight:600;text-decoration:none;padding:13px 24px;border-radius:999px;cursor:pointer;border:1px solid transparent;transition:all .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-fill{background:var(--inch);color:var(--carta)}
+.btn-line{border-color:var(--linea);color:var(--inch)}.btn-line:hover{border-color:var(--inch)}
+.hero-note{margin-top:26px;font-size:.86rem;color:var(--grigio);display:flex;gap:18px;flex-wrap:wrap}
+.hero-note b{color:var(--inch);font-weight:600}
+.emblem{display:grid;place-items:center}.emblem svg{width:100%;max-width:260px;height:auto}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr}.emblem{order:-1;max-width:180px}}
+
+.strip{background:var(--scuro);color:#efe4df}
+.strip-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:20px;font-size:.92rem}
+.strip b{color:var(--ottone)}
+
+.section{padding-block:84px}
+.sec-head{margin-bottom:44px;max-width:60ch}
+.sec-head h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-top:12px;font-weight:500}
+.sec-head p{color:var(--grigio);margin-top:14px;font-size:1.05rem}
+
+/* storia */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.story .body p{color:var(--grigio);font-size:1.06rem}.story .body p+p{margin-top:14px}.story .body strong{color:var(--inch)}
+.quote{border:1px solid var(--linea);background:var(--carta-2);border-radius:4px;padding:34px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between}
+.quote .q{font-family:var(--serif);font-style:italic;font-size:1.5rem;line-height:1.3}
+.quote .sign{font-family:var(--serif);color:var(--malva)}
+@media(max-width:820px){.story{grid-template-columns:1fr;gap:28px}}
+
+/* servizi / listino */
+.listino{background:var(--carta-2)}
+.serv{display:grid;grid-template-columns:1fr 1fr;gap:10px 56px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding-block:15px;border-bottom:1px dotted var(--linea)}
+.srow h3{font-family:var(--serif);font-size:1.2rem;font-weight:500}
+.srow .pr{font-family:var(--serif);color:var(--malva);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.srow .d{grid-column:1/2;font-size:.9rem;color:var(--grigio)}
+.listino-note{margin-top:26px;font-size:.9rem;color:var(--grigio)}
+@media(max-width:760px){.serv{grid-template-columns:1fr;gap:0}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.member{text-align:center}
+.ava{width:120px;height:120px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--carta-2);border:1px solid var(--linea)}
+.ava span{font-family:var(--serif);font-size:2.2rem;color:var(--malva)}
+.member h3{font-family:var(--serif);font-size:1.4rem;font-weight:500}
+.member .role{color:var(--grigio);font-size:.92rem;margin-top:2px}
+.member .spec{color:var(--malva);font-size:.84rem;margin-top:6px;letter-spacing:.04em}
+@media(max-width:760px){.team{grid-template-columns:1fr;gap:34px}}
+
+/* atmosfera icone */
+.atmo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{border:1px solid var(--linea);border-radius:4px;overflow:hidden;background:var(--carta)}
+.tile .art{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(130% 120% at 50% 0,#efe3e6,#f5f0ec)}
+.tile .art svg{width:76px;height:76px}
+.tile .cap{padding:16px 18px}.tile .cap b{display:block;font-family:var(--serif);font-size:1.15rem;margin-bottom:3px}.tile .cap span{font-size:.88rem;color:var(--grigio)}
+@media(max-width:760px){.atmo{grid-template-columns:1fr}}
+
+/* numeri */
+.facts{background:var(--scuro);color:#efe4df}
+.facts-in{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:30px;text-align:center}
+.facts .n{font-family:var(--serif);font-size:2.1rem;color:var(--ottone)}
+.facts .l{font-size:.82rem;color:#c6b7b1;margin-top:2px}
+@media(max-width:620px){.facts-in{grid-template-columns:1fr 1fr;gap:26px}}
+
+/* recensioni */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.rev{border:1px solid var(--linea);border-radius:4px;padding:26px;background:var(--carta-2);display:flex;flex-direction:column;gap:14px}
+.stars{display:flex;gap:3px}.stars svg{width:16px;height:16px}
+.rev q{font-family:var(--serif);font-style:italic;font-size:1.14rem;line-height:1.45;quotes:"\00AB" "\00BB"}
+.rev .who{margin-top:auto;font-size:.86rem;color:var(--grigio)}.rev .who b{color:var(--malva);font-weight:600}
+@media(max-width:800px){.rev-grid{grid-template-columns:1fr}}
+
+/* orari / dove */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.info h2{font-size:1.7rem;font-weight:500;margin-bottom:18px}
+.hours div{display:flex;justify-content:space-between;padding-block:11px;border-bottom:1px solid var(--linea)}
+.hours .cl{color:var(--malva)}
+.where .big{font-family:var(--serif);font-size:1.4rem;margin-bottom:4px}
+.where p{color:var(--grigio)}
+.contact-line{margin-top:14px;font-size:1.02rem}.contact-line span{user-select:all;color:var(--malva)}
+@media(max-width:760px){.info{grid-template-columns:1fr;gap:34px}}
+
+/* prenota */
+.book{background:var(--scuro);color:#efe4df}
+.book .sec-head h2{color:#fff;font-weight:500}.book .sec-head p{color:#c6b7b1}.book .eyebrow{color:var(--ottone)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+.field label{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:#c6b7b1}
+.field input,.field select{font-family:var(--sans);font-size:1rem;background:#372b30;border:1px solid #4a3b41;color:#efe4df;padding:12px 14px;border-radius:10px}
+.field input:focus,.field select:focus{outline:2px solid var(--ottone);outline-offset:1px;border-color:transparent}
+.form .btn{grid-column:1/-1;justify-self:start;background:var(--ottone);color:var(--scuro)}
+.ok{display:none;grid-column:1/-1;border:1px solid var(--ottone);background:rgba(189,154,106,.14);padding:16px;border-radius:12px;color:#fff}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--linea);padding:18px 0}.faq details:first-of-type{border-top:1px solid var(--linea)}
+.faq summary{cursor:pointer;font-family:var(--serif);font-size:1.2rem;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--malva);font-size:1.6rem;line-height:1}.faq details[open] summary::after{content:"\2013"}
+.faq p{margin-top:12px;color:var(--grigio);max-width:70ch}
+
+footer{background:var(--inch);color:#cbbcbf}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:34px;font-size:.86rem}
+.foot .b{font-family:var(--serif);font-size:1.3rem;color:#fff}
+.foot a{color:var(--ottone)}
+.demo-tag{display:block;background:var(--malva);color:#fff;text-align:center;font-size:.8rem;letter-spacing:.03em;padding:9px 16px}
+.demo-tag a{color:#fff;text-decoration:underline}
+:focus-visible{outline:2px solid var(--malva);outline-offset:2px}
+</style>
+</head>
+<body>
+<span class="demo-tag">Sito dimostrativo &middot; design e sviluppo di Gabriele Decandia &middot; <a href="/siti/">altre demo e prezzi</a></span>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#a9657a"/><path d="M12 13c4 3 6 5 8 9 2-4 4-6 8-9" fill="none" stroke="#bd9a6a" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="26" r="2.4" fill="#a9657a"/></svg>
+      Studio Lume
+    </div>
+    <div class="nav-links">
+      <a href="#servizi">Servizi</a>
+      <a href="#team">Il team</a>
+      <a href="#recensioni">Recensioni</a>
+      <a href="#dove">Dove</a>
+    </div>
+    <a class="nav-cta" href="#prenota">Prenota</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Parrucchieri &middot; unisex</p>
+      <h1>Il taglio giusto,<br>fatto con <em>calma</em></h1>
+      <p class="lead">Un salone piccolo dove si lavora su appuntamento, un cliente alla volta. Taglio, colore e cura, senza fretta.</p>
+      <div class="acts">
+        <a class="btn btn-fill" href="#prenota">Prenota un appuntamento</a>
+        <a class="btn btn-line" href="#servizi">Servizi e listino</a>
+      </div>
+      <div class="hero-note">
+        <span><b>Mar&ndash;Sab</b> &middot; su appuntamento</span>
+        <span><b>Centro</b>, a due passi dalla piazza</span>
+      </div>
+    </div>
+    <div class="emblem">
+      <svg viewBox="0 0 220 240" fill="none" aria-hidden="true">
+        <path d="M110 8l94 40v68c0 64-52 102-94 116-42-14-94-52-94-116V48L110 8Z" stroke="#e4dad3" stroke-width="2" fill="#efe3e6"/>
+        <path d="M110 22l80 34v60c0 55-45 87-80 99-35-12-80-44-80-99V56l80-34Z" stroke="#bd9a6a" stroke-width="1.2"/>
+        <!-- forbici -->
+        <g stroke="#a9657a" stroke-width="3" stroke-linecap="round" fill="none">
+          <circle cx="86" cy="150" r="12"/><circle cx="134" cy="150" r="12"/>
+          <path d="M96 142l54-62M124 142L70 80"/>
+        </g>
+        <!-- pettine -->
+        <g stroke="#2a2126" stroke-width="2.4" stroke-linecap="round">
+          <path d="M70 176h80"/><path d="M78 176v10M90 176v10M102 176v10M114 176v10M126 176v10M138 176v10"/>
+        </g>
+        <text x="110" y="214" text-anchor="middle" fill="#857078" font-family="Fraunces,serif" font-size="11" letter-spacing="4">STUDIO LUME</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><b>Taglio</b> e piega</span>
+    <span><b>Colore</b> e balayage</span>
+    <span><b>Trattamenti</b> su misura</span>
+    <span><b>Sposa</b> ed eventi</span>
+  </div>
+</div>
+
+<section class="section" id="storia">
+  <div class="wrap">
+    <div class="story">
+      <div>
+        <p class="eyebrow">Il salone</p>
+        <h2 style="font-size:clamp(1.9rem,4.4vw,3rem);margin-top:12px">Un posto dove tornare</h2>
+        <div class="body" style="margin-top:20px">
+          <p>Studio Lume &egrave; un salone piccolo, pensato per <strong>starci bene</strong>: pochi appuntamenti al giorno, musica giusta e il tempo per capire cosa ti sta davvero bene.</p>
+          <p>Lavoriamo con prodotti professionali a basso impatto e proponiamo solo quello che ha senso per i tuoi capelli, senza spingere su trattamenti inutili.</p>
+        </div>
+      </div>
+      <div class="quote">
+        <p class="q">&laquo;Non ti cambiamo, ti facciamo stare meglio con quello che hai.&raquo;</p>
+        <p class="sign">Giulia, titolare</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="listino" id="servizi">
+  <div class="wrap section">
+    <div class="sec-head">
+      <p class="eyebrow">Servizi</p>
+      <h2>Listino</h2>
+      <p>Prezzi indicativi. Colore e trattamenti li definiamo dopo una consulenza veloce, in base alla lunghezza.</p>
+    </div>
+    <div class="serv">
+      <div>
+        <div class="srow"><h3>Taglio donna</h3><span class="pr">25</span><span class="d">Consulenza, taglio e piega</span></div>
+        <div class="srow"><h3>Taglio uomo</h3><span class="pr">18</span><span class="d">Taglio e styling</span></div>
+        <div class="srow"><h3>Taglio bambino</h3><span class="pr">13</span><span class="d">Fino a 12 anni</span></div>
+        <div class="srow"><h3>Piega</h3><span class="pr">18</span><span class="d">Dalla lunghezza corta alla lunga</span></div>
+      </div>
+      <div>
+        <div class="srow"><h3>Colore</h3><span class="pr">da 38</span><span class="d">Tinta, con prodotti a bassa ammoniaca</span></div>
+        <div class="srow"><h3>Balayage &middot; m&egrave;ches</h3><span class="pr">da 70</span><span class="d">Schiariture naturali, su misura</span></div>
+        <div class="srow"><h3>Trattamento ristrutturante</h3><span class="pr">da 20</span><span class="d">Per capelli stressati o colorati</span></div>
+        <div class="srow"><h3>Acconciatura sposa</h3><span class="pr">su misura</span><span class="d">Con prova, anche a domicilio</span></div>
+      </div>
+    </div>
+    <p class="listino-note">Primo appuntamento? La consulenza &egrave; sempre gratuita. Carte accettate.</p>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Chi ti segue</p><h2>Il team</h2></div>
+    <div class="team">
+      <div class="member"><div class="ava"><span>G</span></div><h3>Giulia</h3><p class="role">Titolare &middot; colore</p><p class="spec">Balayage &middot; cura del capello</p></div>
+      <div class="member"><div class="ava"><span>M</span></div><h3>Marco</h3><p class="role">Hair stylist</p><p class="spec">Taglio uomo &middot; barba</p></div>
+      <div class="member"><div class="ava"><span>S</span></div><h3>Sara</h3><p class="role">Hair stylist</p><p class="spec">Pieghe &middot; acconciature sposa</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="atmosfera" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Come lavoriamo</p><h2>Tre cose a cui teniamo</h2></div>
+    <div class="atmo">
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" fill="none" stroke="#a9657a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="33" r="6"/><circle cx="35" cy="33" r="6"/><path d="M17.5 29L39 10M30.5 29L9 10"/></svg></div><div class="cap"><b>Il taglio</b><span>Prima la forma del viso, poi le forbici.</span></div></div>
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" fill="none" stroke="#a9657a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6c-3 5-4 9-2 14"/><path d="M28 6c3 5 4 9 2 14"/><path d="M14 20h20l-2 20a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4Z"/><path d="M14 27h20"/></svg></div><div class="cap"><b>Il colore</b><span>Prodotti delicati, risultato naturale.</span></div></div>
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" fill="none" stroke="#a9657a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 40c0-12 4-22 14-30 10 8 14 18 14 30"/><path d="M17 40c0-8 2-15 7-21 5 6 7 13 7 21"/></svg></div><div class="cap"><b>La cura</b><span>Consigli per tenerli bene anche a casa.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap facts-in">
+    <div><div class="n">12</div><div class="l">anni di salone</div></div>
+    <div><div class="n">3</div><div class="l">hair stylist</div></div>
+    <div><div class="n">4,9</div><div class="l">su Google</div></div>
+    <div><div class="n">0</div><div class="l">attese, su appuntamento</div></div>
+  </div>
+</div>
+
+<section class="section" id="recensioni">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Dicono di noi</p><h2>Le clienti e i clienti</h2></div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars"></div><q>Il balayage pi&ugrave; naturale che abbia mai avuto. Giulia ascolta davvero quello che vuoi.</q><p class="who"><b>Francesca D.</b> &middot; Google</p></div>
+      <div class="rev"><div class="stars"></div><q>Finalmente un posto senza attese infinite. Entri all'ora dell'appuntamento ed esci al punto.</q><p class="who"><b>Alessio M.</b> &middot; Google</p></div>
+      <div class="rev"><div class="stars"></div><q>Acconciatura per il mio matrimonio perfetta, prova compresa. Professionali e gentili.</q><p class="who"><b>Martina & Paolo</b> &middot; Google</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="dove" style="padding-top:0">
+  <div class="wrap">
+    <div class="info">
+      <div class="hours">
+        <p class="eyebrow">Orari</p>
+        <h2>Quando siamo aperti</h2>
+        <div><span>Luned&igrave;</span><span class="cl">Chiuso</span></div>
+        <div><span>Marted&igrave; &ndash; Venerd&igrave;</span><span>9:00 &ndash; 19:00</span></div>
+        <div><span>Sabato</span><span>9:00 &ndash; 18:00</span></div>
+        <div><span>Domenica</span><span class="cl">Chiuso</span></div>
+      </div>
+      <div class="where">
+        <p class="eyebrow">Dove</p>
+        <h2>Come trovarci</h2>
+        <p class="big">Via Roma 24</p>
+        <p>Centro storico &middot; 56100</p>
+        <p>A due passi dalla piazza, zona pedonale.</p>
+        <div class="contact-line">Telefono: <span>050 00 00 00</span></div>
+        <div class="contact-line">WhatsApp: <span>333 000 00 00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="prenota">
+  <div class="wrap section">
+    <div class="sec-head">
+      <p class="eyebrow">Prenota</p>
+      <h2>Fissa il tuo appuntamento</h2>
+      <p>Ti confermiamo noi con un messaggio. Per il colore lasciati un po' di tempo in pi&ugrave;.</p>
+    </div>
+    <form class="form" id="bk" novalidate>
+      <div class="field"><label for="n">Nome e cognome</label><input id="n" name="n" required autocomplete="name"></div>
+      <div class="field"><label for="t">Telefono</label><input id="t" name="t" inputmode="tel" required autocomplete="tel"></div>
+      <div class="field"><label for="s">Servizio</label><select id="s" name="s"><option>Taglio donna</option><option>Taglio uomo</option><option>Taglio bambino</option><option>Piega</option><option>Colore</option><option>Balayage o m&egrave;ches</option><option>Trattamento</option><option>Acconciatura sposa</option></select></div>
+      <div class="field"><label for="p">Con chi</label><select id="p" name="p"><option>Indifferente</option><option>Giulia</option><option>Marco</option><option>Sara</option></select></div>
+      <div class="field"><label for="d">Giorno preferito</label><input id="d" name="d" type="date" required></div>
+      <div class="field"><label for="o">Fascia oraria</label><select id="o" name="o"><option>Mattina</option><option>Primo pomeriggio</option><option>Tardo pomeriggio</option></select></div>
+      <button class="btn" type="submit">Invia richiesta</button>
+      <p class="ok" id="ok"></p>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Domande</p><h2>Prima di venire</h2></div>
+    <div class="faq">
+      <details><summary>Si lavora solo su appuntamento?</summary><p>S&igrave;, cos&igrave; non ci sono attese e ognuno ha il suo tempo. Per un taglio veloce prova a chiamarci in giornata: a volte troviamo uno spazio.</p></details>
+      <details><summary>Fate la consulenza colore?</summary><p>Sempre, ed &egrave; gratuita. Guardiamo insieme capelli, incarnato e quello che puoi gestire a casa, poi ti diamo un preventivo chiaro.</p></details>
+      <details><summary>Usate prodotti delicati?</summary><p>S&igrave;, linee professionali a bassa ammoniaca e trattamenti senza siliconi aggressivi. Su richiesta, opzioni vegane.</p></details>
+      <details><summary>Venite a domicilio per le spose?</summary><p>S&igrave;, per acconciature sposa possiamo venire da te la mattina dell'evento, con una prova nei giorni prima.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><span class="b">Studio Lume</span><br>Via Roma 24 &middot; 56100</div>
+    <div>Prenota 050 00 00 00 &middot; <a href="#prenota">Appuntamento</a> &middot; Instagram<br>&copy; <span id="yr"></span> &middot; P.IVA 00000000000</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  // stelle
+  var star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#bd9a6a"/></svg>';
+  document.querySelectorAll('.stars').forEach(function(s){s.innerHTML=star.repeat(5);});
+  var f=document.getElementById('bk'),ok=document.getElementById('ok');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return;}
+    var nome=(document.getElementById('n').value||'').trim().split(' ')[0]||'';
+    ok.textContent='Grazie '+nome+'! Richiesta ricevuta: ti scriviamo a breve per confermare giorno e ora.';
+    ok.style.display='block';
+    f.querySelectorAll('input,select,button').forEach(function(el){el.disabled=true;});
+    ok.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+</script>
+</body>
+</html>
