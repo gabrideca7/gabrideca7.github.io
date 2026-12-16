@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fornace Pizzeria · demo</title>
+<meta name="description" content="Demo di sito per una pizzeria napoletana moderna: pagina unica vivace con menu delle pizze e prezzi, impasto a lunga lievitazione, asporto e prenotazione. Colori panna, rosso pomodoro e verde basilico, tipografia grande e decisa. Esempio di lavoro per ristoratori.">
+<meta name="robots" content="noindex, follow">
+<meta name="author" content="Gabriele Decandia">
+<link rel="canonical" href="https://gabrideca7.github.io/siti/fornace/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fornace Pizzeria · demo">
+<meta property="og:description" content="Demo di sito per una pizzeria napoletana moderna: pagina unica vivace con menu delle pizze e prezzi, impasto a lunga lievitazione, asporto e prenotazione. Colori panna, rosso pomodoro e verde basilico, tipografia grande e decisa. Esempio di lavoro per ristoratori.">
+<meta property="og:url" content="https://gabrideca7.github.io/siti/fornace/">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: pizzeria napoletana moderna, energica. Griglia editoriale a sinistra,
+   blocchi di colore pieni, tipografia grande. Tema unico (brand). */
+:root{
+  --panna:#fbf5e9;        /* panna calda */
+  --panna-2:#f3e9d6;
+  --carbone:#201c18;      /* testo, quasi nero */
+  --grigio:#6f665a;
+  --pomodoro:#d63426;     /* rosso pomodoro, accento */
+  --basilico:#2d7d4e;     /* verde basilico, secondo accento */
+  --oro:#e8a93b;          /* crosta dorata */
+  --linea:#e2d6bf;
+  --disp:'Bricolage Grotesque',system-ui,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--panna);color:var(--carbone);font-family:var(--sans);line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1080px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--pomodoro)}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--pomodoro);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--pomodoro)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding-block:13px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:1.3rem;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;gap:26px;font-size:.92rem;font-weight:500}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.85)}
+.nav-links a:hover{color:#fff}
+.nav-cta{font-size:.9rem;font-weight:700;text-decoration:none;background:#fff;color:var(--pomodoro);padding:9px 18px;border-radius:999px;white-space:nowrap}
+.nav-cta:hover{background:var(--oro);color:var(--carbone)}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* HERO */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 70px);padding-bottom:70px;position:relative;overflow:hidden;
+  background:radial-gradient(900px 420px at 92% 0%,rgba(232,169,59,.22),transparent 55%)}
+.hero-in{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(3rem,10vw,6.4rem);font-weight:800}
+.hero h1 .r{color:var(--pomodoro)}
+.hero h1 .g{color:var(--basilico)}
+.tagline{font-size:1.15rem;color:var(--grigio);margin-top:20px;max-width:40ch}
+.acts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-weight:700;font-size:.98rem;text-decoration:none;padding:14px 26px;border-radius:999px;cursor:pointer;border:2px solid var(--carbone);transition:transform .12s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--carbone);color:var(--panna)}
+.btn-out{background:none;color:var(--carbone)}
+.badges{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.badge{font-size:.8rem;font-weight:600;background:var(--panna-2);border:1px solid var(--linea);padding:7px 13px;border-radius:999px}
+.plainline{margin-top:22px;font-size:.92rem;color:var(--grigio)}
+.pie{max-width:300px;margin-inline:auto}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr}.pie{order:-1;max-width:200px}}
+
+/* NUMERI */
+.facts{background:var(--carbone);color:var(--panna)}
+.facts-in{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:28px;text-align:center}
+.facts .n{font-family:var(--disp);font-weight:800;font-size:2rem;color:var(--oro)}
+.facts .l{font-size:.82rem;color:#c9bfae;margin-top:2px}
+@media(max-width:620px){.facts-in{grid-template-columns:1fr 1fr;gap:24px}}
+
+.section{padding-block:76px}
+.head{max-width:60ch;margin-bottom:40px}
+.head h2{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;margin-top:10px}
+.head p{color:var(--grigio);margin-top:14px;font-size:1.05rem}
+
+/* IMPASTO */
+.impasto{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.impasto .card{background:var(--basilico);color:#fff;border-radius:20px;padding:36px}
+.impasto .card h3{font-size:1.9rem;font-weight:800}
+.impasto .card p{margin-top:12px;color:rgba(255,255,255,.9)}
+.impasto .body p{color:var(--grigio);font-size:1.05rem}
+.impasto .body p+p{margin-top:14px}
+.impasto .body strong{color:var(--carbone)}
+@media(max-width:800px){.impasto{grid-template-columns:1fr;gap:26px}}
+
+/* MENU pizze */
+.menu{background:var(--panna-2)}
+.pizze{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pz{background:var(--panna);border:1px solid var(--linea);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:4px 14px}
+.pz h3{font-family:var(--disp);font-weight:700;font-size:1.25rem}
+.pz .pr{font-family:var(--disp);font-weight:800;font-size:1.25rem;color:var(--pomodoro);font-variant-numeric:tabular-nums}
+.pz p{grid-column:1/2;color:var(--grigio);font-size:.9rem}
+.pz .veg{display:inline-block;margin-top:6px;font-size:.72rem;font-weight:700;color:var(--basilico);letter-spacing:.06em}
+.menu-note{margin-top:24px;font-size:.9rem;color:var(--grigio)}
+@media(max-width:700px){.pizze{grid-template-columns:1fr}}
+
+/* ASPORTO */
+.takeaway{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.takeaway .box{background:var(--oro);border-radius:20px;padding:34px;color:var(--carbone)}
+.takeaway .box h3{font-size:1.8rem;font-weight:800}
+.takeaway .box .num{font-family:var(--disp);font-weight:800;font-size:2.1rem;margin-top:10px;user-select:all}
+.takeaway .hours div{display:flex;justify-content:space-between;padding-block:11px;border-bottom:1px solid var(--linea)}
+.takeaway .cl{color:var(--pomodoro);font-weight:600}
+@media(max-width:800px){.takeaway{grid-template-columns:1fr;gap:26px}}
+
+/* PRENOTA */
+.book{background:var(--carbone);color:var(--panna)}
+.book .head h2{color:#fff}
+.book .head p{color:#c9bfae}
+.book .eyebrow{color:var(--oro)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#c9bfae}
+.field input,.field select{font-family:var(--sans);font-size:1rem;background:#2b2621;border:1px solid #403a32;color:var(--panna);padding:12px 14px;border-radius:10px}
+.field input:focus,.field select:focus{outline:2px solid var(--oro);outline-offset:1px;border-color:transparent}
+.form .btn{grid-column:1/-1;justify-self:start;background:var(--oro);border-color:var(--oro);color:var(--carbone)}
+.ok{display:none;grid-column:1/-1;background:var(--basilico);border-radius:12px;padding:16px;color:#fff;font-weight:500}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+
+footer{background:var(--pomodoro);color:#fff}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:30px;font-size:.88rem}
+.foot b{font-family:var(--disp);font-weight:800;font-size:1.2rem}
+.foot a{color:#fff}
+.demo-tag{display:block;background:var(--carbone);color:var(--panna);text-align:center;font-size:.8rem;padding:9px 16px;font-weight:500}
+.demo-tag a{color:var(--oro)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+
+/* --- sezioni extra --- */
+.reviews{background:var(--panna-2)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.rev{background:var(--panna);border:1px solid var(--linea);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.stars{display:flex;gap:3px}.stars svg{width:17px;height:17px}
+.rev q{font-size:1.05rem;line-height:1.5;quotes:"\201C" "\201D"}
+.rev .who{margin-top:auto;font-size:.88rem;color:var(--grigio)}.rev .who b{color:var(--pomodoro);font-weight:700}
+@media(max-width:700px){.rev-grid{grid-template-columns:1fr}}
+.atmo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{border-radius:18px;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+.tile .art{aspect-ratio:16/10;display:grid;place-items:center}
+.tile .art svg{width:76px;height:76px}
+.tile.t1{background:var(--pomodoro)}.tile.t2{background:var(--basilico)}.tile.t3{background:var(--oro);color:var(--carbone)}
+.tile .cap{padding:18px 20px}.tile .cap b{display:block;font-family:var(--disp);font-weight:800;font-size:1.3rem;margin-bottom:3px}.tile .cap span{font-size:.9rem;opacity:.92}
+@media(max-width:700px){.atmo{grid-template-columns:1fr}}
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--linea);padding:18px 0}.faq details:first-of-type{border-top:1px solid var(--linea)}
+.faq summary{cursor:pointer;font-family:var(--disp);font-weight:700;font-size:1.2rem;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--pomodoro);font-size:1.7rem;line-height:1}.faq details[open] summary::after{content:"\2013"}
+.faq p{margin-top:10px;color:var(--grigio);max-width:70ch}
+</style>
+</head>
+<body>
+<span class="demo-tag">Sito dimostrativo · realizzato da Gabriele Decandia · <a href="/siti/">altre demo e prezzi</a></span>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff"/><circle cx="20" cy="20" r="18" fill="none" stroke="#e8a93b" stroke-width="3" stroke-dasharray="3 4"/><circle cx="20" cy="20" r="9" fill="#d63426"/><circle cx="16" cy="18" r="2" fill="#2d7d4e"/><circle cx="23" cy="22" r="2" fill="#2d7d4e"/><circle cx="21" cy="16" r="1.4" fill="#fff"/></svg>
+      Fornace
+    </div>
+    <div class="nav-links">
+      <a href="#impasto">L'impasto</a>
+      <a href="#menu">Le pizze</a>
+      <a href="#asporto">Asporto</a>
+    </div>
+    <a class="nav-cta" href="#prenota">Prenota</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Pizzeria napoletana</p>
+      <h1>Pizza a lunga lievitazione,<br>cotta nel forno a legna</h1>
+      <p class="tagline">72 ore di lievitazione, farine macinate a pietra e forno a legna a 450°.</p>
+      <div class="acts">
+        <a class="btn btn-red" href="#prenota">Prenota un tavolo</a>
+        <a class="btn btn-out" href="#menu">Vedi le pizze</a>
+      </div>
+      <p class="plainline">Forno a legna · Lievitazione 72 ore · Prodotti del territorio · Asporto e consegna</p>
+    </div>
+    <div class="pie">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <circle cx="120" cy="120" r="112" fill="#e8a93b"/>
+        <circle cx="120" cy="120" r="112" fill="none" stroke="#c98a22" stroke-width="3"/>
+        <circle cx="120" cy="120" r="92" fill="#d63426"/>
+        <!-- mozzarella -->
+        <circle cx="92" cy="96" r="15" fill="#fbf5e9"/><circle cx="150" cy="104" r="13" fill="#fbf5e9"/>
+        <circle cx="110" cy="148" r="16" fill="#fbf5e9"/><circle cx="158" cy="150" r="12" fill="#fbf5e9"/>
+        <circle cx="78" cy="138" r="11" fill="#fbf5e9"/>
+        <!-- basilico -->
+        <path d="M128 78c8-10 22-10 28-4-4 8-18 12-28 4Z" fill="#2d7d4e"/>
+        <path d="M86 128c-10-6-12-20-6-26 8 4 12 18 6 26Z" fill="#2d7d4e"/>
+        <path d="M150 128c10 2 16 14 12 22-8-2-16-12-12-22Z" fill="#2d7d4e"/>
+        <!-- olio -->
+        <circle cx="120" cy="112" r="3" fill="#e8a93b" opacity=".8"/>
+        <circle cx="135" cy="135" r="2.4" fill="#e8a93b" opacity=".8"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap facts-in">
+    <div><div class="n">72h</div><div class="l">di lievitazione</div></div>
+    <div><div class="n">450°</div><div class="l">nel forno a legna</div></div>
+    <div><div class="n">90″</div><div class="l">di cottura</div></div>
+    <div><div class="n">0</div><div class="l">conservanti</div></div>
+  </div>
+</div>
+
+<section class="section" id="impasto">
+  <div class="wrap">
+    <div class="impasto">
+      <div class="body">
+        <p class="eyebrow">L'impasto</p>
+        <h2 style="font-family:var(--disp);font-weight:800;font-size:clamp(2rem,5vw,3rem);margin:10px 0 18px">Come facciamo l'impasto</h2>
+        <p>Lavoriamo con <strong>lievito madre</strong> e una lievitazione lenta di 72 ore. Il risultato è una pizza leggera e digeribile, con il cornicione alto e alveolato.</p>
+        <p>Farine macinate a pietra, pomodoro San Marzano e mozzarella di bufala campana DOP, senza scorciatoie.</p>
+      </div>
+      <div class="card">
+        <h3>Impasto del giorno</h3>
+        <p>Ogni mattina controlliamo la maturazione dell'impasto: se non è pronto, aspettiamo il tempo che serve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap section">
+    <div class="head">
+      <p class="eyebrow">Le pizze</p>
+      <h2>Le nostre pizze</h2>
+      <p>La carta cambia ogni mese con la stagione. Queste ci sono sempre.</p>
+    </div>
+    <div class="pizze">
+      <div class="pz"><h3>Marinara</h3><span class="pr">6</span><p>San Marzano, aglio, origano, olio EVO</p><span class="veg">VEG</span></div>
+      <div class="pz"><h3>Margherita</h3><span class="pr">7,5</span><p>Pomodoro, fior di latte, basilico</p><span class="veg">VEG</span></div>
+      <div class="pz"><h3>Bufala & crudo</h3><span class="pr">12</span><p>Bufala DOP, prosciutto crudo, grana</p></div>
+      <div class="pz"><h3>Diavola</h3><span class="pr">9</span><p>Salame piccante di Calabria, fior di latte</p></div>
+      <div class="pz"><h3>Ortolana</h3><span class="pr">9,5</span><p>Zucchine, melanzane, peperoni alla brace</p><span class="veg">VEG</span></div>
+      <div class="pz"><h3>Fornace</h3><span class="pr">13</span><p>La nostra: bufala, 'nduja, friarielli, scaglie</p></div>
+    </div>
+    <p class="menu-note">Impasto integrale o senza glutine +€1,50 · Possibilità di mezzo metro per il tavolo · Chiedi la pizza del mese alla brace.</p>
+  </div>
+</section>
+
+<section class="section" id="asporto">
+  <div class="wrap">
+    <div class="takeaway">
+      <div class="box">
+        <p class="eyebrow" style="color:var(--carbone)">Asporto & consegna</p>
+        <h3>Te la porti a casa</h3>
+        <p style="margin-top:8px">Ordina al telefono, pronta in 20 minuti. Consegna gratuita entro 3 km.</p>
+        <p class="num">0541 00 00 00</p>
+      </div>
+      <div class="hours">
+        <p class="eyebrow">Orari</p>
+        <h3 style="font-family:var(--disp);font-size:1.5rem;margin:8px 0 14px">Siamo aperti</h3>
+        <div><span>Lunedì</span><span class="cl">Chiuso</span></div>
+        <div><span>Martedì – Giovedì</span><span>18:30 – 23:00</span></div>
+        <div><span>Venerdì – Sabato</span><span>18:30 – 00:00</span></div>
+        <div><span>Domenica</span><span>12:00 – 14:30 · 18:30 – 23:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="prenota">
+  <div class="wrap section">
+    <div class="head">
+      <p class="eyebrow">Prenota</p>
+      <h2>Tieni il tavolo</h2>
+      <p>Il venerdì e il sabato andiamo spesso al completo: meglio prenotare.</p>
+    </div>
+    <form class="form" id="bk" novalidate>
+      <div class="field"><label for="n">Nome</label><input id="n" name="n" required autocomplete="name"></div>
+      <div class="field"><label for="t">Telefono</label><input id="t" name="t" inputmode="tel" required autocomplete="tel"></div>
+      <div class="field"><label for="d">Data</label><input id="d" name="d" type="date" required></div>
+      <div class="field"><label for="o">Orario</label><input id="o" name="o" type="time" required></div>
+      <div class="field full"><label for="c">Quanti siete?</label><select id="c" name="c"><option>2 persone</option><option>3 persone</option><option>4 persone</option><option>5 persone</option><option>6 persone</option><option>7 o più</option></select></div>
+      <button class="btn" type="submit">Prenota ora</button>
+      <p class="ok" id="ok"></p>
+    </form>
+  </div>
+</section>
+
+
+<section class="reviews section" id="recensioni">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Recensioni</p><h2>Cosa dice chi la mangia</h2></div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg></div><q>Cornicione alto e leggero, digeribile davvero. La Fornace con 'nduja e friarielli &egrave; da urlo.</q><p class="who"><b>Davide L.</b> &middot; Google</p></div>
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg></div><q>Ordinata d'asporto, arrivata calda e perfetta in 20 minuti. Diventata la nostra pizzeria del venerd&igrave;.</q><p class="who"><b>Fam. Conti</b> &middot; Google</p></div>
+      <div class="rev"><div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#d63426"/></svg></div><q>Si sente la differenza delle 72 ore. Impasto come poche altre in zona.</q><p class="who"><b>Sara B.</b> &middot; TripAdvisor</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="atmosfera">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Materie prime</p><h2>Cosa ci mettiamo</h2></div>
+    <div class="atmo">
+      <div class="tile t1"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26a16 16 0 0 1 32 0v2H8Z" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="6" y="28" width="36" height="5" rx="2" fill="#fff"/><path d="M24 14c3 3 4 5 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 0 2 1 2-1-3 0-4 1-6Z" fill="#fff"/></svg></div><div class="cap"><b>Il forno a legna</b><span>450&deg;, novanta secondi di cottura.</span></div></div>
+      <div class="tile t2"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="30" r="11" fill="#fff"/><circle cx="31" cy="27" r="8" fill="#fff" opacity=".92"/><path d="M22 16c3-5 9-6 12-5-1 5-6 8-12 5Z" fill="#fff"/><path d="M22 16c-1-2-1-4 0-6 2 1 3 4 0 6Z" fill="#fff"/></svg></div><div class="cap"><b>San Marzano</b><span>Pomodoro del territorio, niente scorciatoie.</span></div></div>
+      <div class="tile t3"><div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="24" r="9" fill="#fff"/><circle cx="28" cy="20" r="7" fill="#fff"/><circle cx="30" cy="31" r="8" fill="#fff"/><circle cx="17" cy="24" r="2.4" fill="#e8a93b"/><circle cx="28" cy="20" r="2" fill="#e8a93b"/><circle cx="30" cy="31" r="2.2" fill="#e8a93b"/></svg></div><div class="cap"><b>Bufala DOP</b><span>Mozzarella di bufala campana, ogni giorno.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Domande</p><h2>Le domande di sempre</h2></div>
+    <div class="faq">
+      <details><summary>Fate impasto senza glutine?</summary><p>S&igrave;, e anche integrale, con un supplemento di 1,50&euro;. Lavoriamo con attenzione, ma nella stessa cucina: avvisaci se hai una celiachia severa.</p></details>
+      <details><summary>Consegnate a domicilio?</summary><p>S&igrave;, consegna gratuita entro 3 km. Oltre, piccolo supplemento. Ordini al telefono, pronta in circa 20 minuti.</p></details>
+      <details><summary>Si pu&ograve; venire senza prenotare?</summary><p>In settimana quasi sempre. Il venerd&igrave; e il sabato andiamo spesso al completo: meglio prenotare un tavolo.</p></details>
+      <details><summary>Avete opzioni per bambini?</summary><p>S&igrave;, pizze piccole e mezze porzioni. Su richiesta prepariamo la margherita come piace a loro, senza basilico.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Fornace</b><br>Via del Forno 8 · 47900</div>
+    <div>Asporto 0541 00 00 00 · <a href="#prenota">Prenota</a> · Instagram<br>© <span id="yr"></span> · P.IVA 00000000000</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var f=document.getElementById('bk'),ok=document.getElementById('ok');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return;}
+    var nome=(document.getElementById('n').value||'').trim().split(' ')[0]||'';
+    ok.textContent='Grazie '+nome+', richiesta ricevuta. Ti richiamiamo a breve per confermare il tavolo.';
+    ok.style.display='block';
+    f.querySelectorAll('input,select,button').forEach(function(el){el.disabled=true;});
+    ok.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+</script>
+</body>
+</html>

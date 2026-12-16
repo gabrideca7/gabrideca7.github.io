@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barberia Corvo &middot; demo</title>
+<meta name="description" content="Demo di sito per un barbiere: pagina unica con servizi e listino, barbieri, recensioni, orari e prenotazione, taglio e barba. Esempio di lavoro per barber shop, realizzato come demo.">
+<meta name="robots" content="noindex, follow">
+<meta name="author" content="Gabriele Decandia">
+<link rel="canonical" href="https://gabrideca7.github.io/siti/barbiere/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Barberia Corvo &middot; demo">
+<meta property="og:description" content="Demo di sito per un barbiere: servizi e listino, barbieri, recensioni e prenotazione, taglio e barba.">
+<meta property="og:url" content="https://gabrideca7.github.io/siti/barbiere/">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Barbiere, tono scuro e caldo. Carbone, ambra/ottone, accenti pole rosso e blu.
+   Titoli condensati maiuscoli. Tema unico (brand). */
+:root{
+  --bg:#15110e; --bg2:#1e1813; --panna:#efe6d9; --panna-soft:#b3a692;
+  --ambra:#c6893f; --rosso:#9a3b32; --blu:#345f72; --linea:#352a22;
+  --disp:'Oswald',system-ui,sans-serif; --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--panna);font-family:var(--sans);line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+p{margin:0}a{color:inherit}img,svg{max-width:100%}
+.wrap{max-width:1060px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ambra);font-weight:600;font-family:var(--sans)}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(21,17,14,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding-block:13px;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);font-weight:700;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase}
+.brand svg{width:26px;height:40px;flex:none}
+.nav-links{display:flex;gap:26px;font-size:.92rem;text-transform:uppercase;letter-spacing:.04em}
+.nav-links a{text-decoration:none;color:var(--panna-soft);transition:color .2s}.nav-links a:hover{color:var(--panna)}
+.nav-cta{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:.92rem;text-decoration:none;background:var(--ambra);color:var(--bg);padding:9px 20px;white-space:nowrap;transition:all .2s}
+.nav-cta:hover{background:var(--panna)}
+@media(max-width:760px){.nav-links{display:none}}
+
+.hero{position:relative;overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 84px);padding-bottom:84px;
+  background:radial-gradient(900px 460px at 88% -10%,rgba(198,137,63,.2),transparent 58%)}
+.hero-in{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,9vw,6rem);font-weight:700;line-height:.95}
+.hero h1 em{font-style:normal;color:var(--ambra)}
+.lead{margin-top:20px;font-size:1.1rem;color:var(--panna-soft);max-width:36ch}
+.acts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:1rem;text-decoration:none;padding:13px 26px;cursor:pointer;border:2px solid var(--ambra);transition:transform .12s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-fill{background:var(--ambra);color:var(--bg)}
+.btn-out{background:none;color:var(--panna);border-color:var(--linea)}.btn-out:hover{border-color:var(--panna)}
+.hero-note{margin-top:24px;font-size:.88rem;color:var(--panna-soft);display:flex;gap:18px;flex-wrap:wrap}.hero-note b{color:var(--panna);font-weight:600}
+.emblem{display:grid;place-items:center}.emblem svg{width:100%;max-width:150px;height:auto}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr}.emblem{order:-1;max-width:96px}}
+
+.strip{background:var(--bg2);border-block:1px solid var(--linea)}
+.strip-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:18px;font-size:.92rem;color:var(--panna-soft)}
+.strip b{color:var(--ambra)}
+
+.section{padding-block:80px}
+.sec-head{margin-bottom:42px;max-width:60ch}
+.sec-head h2{font-size:clamp(2rem,5.4vw,3.4rem);margin-top:10px;font-weight:700}
+.sec-head p{color:var(--panna-soft);margin-top:14px;font-size:1.05rem}
+
+/* storia */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.story .body p{color:var(--panna-soft);font-size:1.06rem}.story .body p+p{margin-top:14px}.story .body strong{color:var(--panna)}
+.quote{border:1px solid var(--linea);background:var(--bg2);padding:34px;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between}
+.quote .q{font-family:var(--disp);font-weight:500;font-size:1.6rem;line-height:1.15;text-transform:none}
+.quote .sign{color:var(--ambra);text-transform:uppercase;letter-spacing:.06em;font-size:.9rem}
+@media(max-width:820px){.story{grid-template-columns:1fr;gap:28px}}
+
+/* listino */
+.listino{background:var(--bg2);border-block:1px solid var(--linea)}
+.serv{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding-block:16px;border-bottom:1px solid var(--linea)}
+.srow h3{font-family:var(--disp);font-weight:500;font-size:1.3rem;text-transform:uppercase;letter-spacing:.02em}
+.srow .pr{font-family:var(--disp);font-weight:700;color:var(--ambra);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.srow .d{grid-column:1/2;font-size:.9rem;color:var(--panna-soft)}
+.listino-note{margin-top:26px;font-size:.9rem;color:var(--panna-soft)}
+@media(max-width:760px){.serv{grid-template-columns:1fr;gap:0}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.member{border:1px solid var(--linea);background:var(--bg2);padding:26px;text-align:center}
+.ava{width:92px;height:92px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--ambra)}
+.ava span{font-family:var(--disp);font-weight:700;font-size:1.9rem;color:var(--ambra)}
+.member h3{font-family:var(--disp);font-weight:600;font-size:1.3rem}
+.member .role{color:var(--panna-soft);font-size:.9rem;margin-top:2px}
+.member .spec{color:var(--ambra);font-size:.82rem;margin-top:6px;letter-spacing:.04em}
+@media(max-width:760px){.team{grid-template-columns:1fr;gap:16px}}
+
+/* atmosfera */
+.atmo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{border:1px solid var(--linea);overflow:hidden;background:var(--bg2)}
+.tile .art{aspect-ratio:16/10;display:grid;place-items:center;background:radial-gradient(130% 120% at 50% 0,#271f18,#17120f)}
+.tile .art svg{width:76px;height:76px}
+.tile .cap{padding:16px 18px}.tile .cap b{display:block;font-family:var(--disp);font-weight:600;font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:3px}.tile .cap span{font-size:.88rem;color:var(--panna-soft)}
+@media(max-width:760px){.atmo{grid-template-columns:1fr}}
+
+/* numeri */
+.facts{background:var(--ambra);color:#201509}
+.facts-in{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:30px;text-align:center}
+.facts .n{font-family:var(--disp);font-weight:700;font-size:2.2rem}
+.facts .l{font-size:.82rem;opacity:.82;margin-top:2px}
+@media(max-width:620px){.facts-in{grid-template-columns:1fr 1fr;gap:26px}}
+
+/* recensioni */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border:1px solid var(--linea);padding:26px;background:var(--bg2);display:flex;flex-direction:column;gap:14px}
+.stars{display:flex;gap:3px}.stars svg{width:17px;height:17px}
+.rev q{font-size:1.04rem;line-height:1.5;quotes:"\201C" "\201D"}
+.rev .who{margin-top:auto;font-size:.88rem;color:var(--panna-soft)}.rev .who b{color:var(--ambra);font-weight:600}
+@media(max-width:800px){.rev-grid{grid-template-columns:1fr}}
+
+/* orari / dove */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.info h2{font-size:1.8rem;font-weight:600;margin-bottom:18px}
+.hours div{display:flex;justify-content:space-between;padding-block:11px;border-bottom:1px solid var(--linea)}
+.hours .cl{color:var(--rosso);font-weight:600}
+.where .big{font-family:var(--disp);font-weight:600;font-size:1.5rem;text-transform:uppercase;margin-bottom:4px}
+.where p{color:var(--panna-soft)}
+.contact-line{margin-top:14px;font-size:1.02rem}.contact-line span{user-select:all;color:var(--ambra)}
+@media(max-width:760px){.info{grid-template-columns:1fr;gap:34px}}
+
+/* prenota */
+.book{background:var(--bg2);border-top:1px solid var(--linea)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+.field label{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--panna-soft)}
+.field input,.field select{font-family:var(--sans);font-size:1rem;background:#120e0b;border:1px solid var(--linea);color:var(--panna);padding:12px 14px}
+.field input:focus,.field select:focus{outline:2px solid var(--ambra);outline-offset:1px;border-color:transparent}
+.form .btn{grid-column:1/-1;justify-self:start;background:var(--ambra);border-color:var(--ambra);color:var(--bg)}
+.ok{display:none;grid-column:1/-1;border:1px solid var(--ambra);background:rgba(198,137,63,.12);padding:16px;color:var(--panna)}
+.walkin{margin-top:16px;font-size:.9rem;color:var(--panna-soft)}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--linea);padding:18px 0}.faq details:first-of-type{border-top:1px solid var(--linea)}
+.faq summary{cursor:pointer;font-family:var(--disp);font-weight:500;font-size:1.3rem;text-transform:uppercase;letter-spacing:.01em;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ambra);font-size:1.7rem;line-height:1}.faq details[open] summary::after{content:"\2013"}
+.faq p{margin-top:10px;color:var(--panna-soft);max-width:70ch}
+
+footer{background:#0f0c09;border-top:1px solid var(--linea)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:32px;font-size:.88rem;color:var(--panna-soft)}
+.foot .b{font-family:var(--disp);font-weight:700;font-size:1.3rem;color:var(--panna);text-transform:uppercase;letter-spacing:.05em}
+.foot a{color:var(--ambra)}
+.demo-tag{display:block;background:var(--rosso);color:#fff;text-align:center;font-size:.8rem;letter-spacing:.03em;padding:9px 16px}
+.demo-tag a{color:#fff;text-decoration:underline}
+:focus-visible{outline:2px solid var(--ambra);outline-offset:2px}
+</style>
+</head>
+<body>
+<span class="demo-tag">Sito dimostrativo &middot; realizzato da Gabriele Decandia &middot; <a href="/siti/">altre demo e prezzi</a></span>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand">
+      <svg viewBox="0 0 26 40" aria-hidden="true"><rect x="7" y="2" width="12" height="4" rx="2" fill="#c6893f"/><rect x="7" y="34" width="12" height="4" rx="2" fill="#c6893f"/><rect x="8" y="6" width="10" height="28" rx="5" fill="#efe6d9"/><clipPath id="p"><rect x="8" y="6" width="10" height="28" rx="5"/></clipPath><g clip-path="url(#p)"><path d="M-4 14L10 0M2 20L16 6M8 26L22 12M14 32L28 18M20 38L34 24" stroke="#9a3b32" stroke-width="4"/><path d="M-1 17L13 3M5 23L19 9M11 29L25 15M17 35L31 21" stroke="#345f72" stroke-width="2"/></g></svg>
+      Barberia Corvo
+    </div>
+    <div class="nav-links">
+      <a href="#servizi">Servizi</a>
+      <a href="#team">Barbieri</a>
+      <a href="#recensioni">Recensioni</a>
+      <a href="#dove">Dove</a>
+    </div>
+    <a class="nav-cta" href="#prenota">Prenota</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Barbiere dal 2009</p>
+      <h1>Taglio e barba,<br><em>fatti a regola d'arte</em></h1>
+      <p class="lead">Forbice, rasoio e panno caldo. Un barbiere all'antica, con la cura di oggi. Si lavora su prenotazione, ma il walk-in &egrave; benvenuto.</p>
+      <div class="acts">
+        <a class="btn btn-fill" href="#prenota">Prenota</a>
+        <a class="btn btn-out" href="#servizi">Servizi e listino</a>
+      </div>
+      <div class="hero-note">
+        <span><b>Mar&ndash;Sab</b> &middot; 9&ndash;19</span>
+        <span><b>Centro</b> &middot; walk-in benvenuto</span>
+      </div>
+    </div>
+    <div class="emblem">
+      <svg viewBox="0 0 130 240" aria-hidden="true">
+        <rect x="46" y="4" width="38" height="12" rx="6" fill="#c6893f"/>
+        <rect x="46" y="224" width="38" height="12" rx="6" fill="#c6893f"/>
+        <rect x="42" y="16" width="46" height="8" rx="3" fill="#efe6d9"/>
+        <rect x="42" y="216" width="46" height="8" rx="3" fill="#efe6d9"/>
+        <rect x="48" y="24" width="34" height="192" rx="17" fill="#efe6d9"/>
+        <clipPath id="pole"><rect x="48" y="24" width="34" height="192" rx="17"/></clipPath>
+        <g clip-path="url(#pole)">
+          <g stroke="#9a3b32" stroke-width="13">
+            <path d="M20 40L96 -36M20 80L96 4M20 120L96 44M20 160L96 84M20 200L96 124M20 240L96 164M20 280L96 204"/>
+          </g>
+          <g stroke="#345f72" stroke-width="7">
+            <path d="M30 60L106 -16M30 100L106 24M30 140L106 64M30 180L106 104M30 220L106 144M30 260L106 184"/>
+          </g>
+        </g>
+        <rect x="48" y="24" width="34" height="192" rx="17" fill="none" stroke="#c6893f" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <span><b>Taglio</b> classico e moderno</span>
+    <span><b>Barba</b> e rasatura col rasoio</span>
+    <span><b>Panno caldo</b> e oli</span>
+    <span><b>Bambini</b> benvenuti</span>
+  </div>
+</div>
+
+<section class="section" id="storia">
+  <div class="wrap">
+    <div class="story">
+      <div>
+        <p class="eyebrow">La bottega</p>
+        <h2 style="font-size:clamp(2rem,5vw,3.2rem);margin-top:10px">Mestiere, non fretta</h2>
+        <div class="body" style="margin-top:20px">
+          <p>Barberia Corvo &egrave; una bottega all'antica: <strong>forbice, rasoio e panno caldo</strong>, con l'attenzione di chi fa questo mestiere da quindici anni.</p>
+          <p>Niente catena di montaggio. Ti sediamo, capiamo che taglio ti sta bene e lo facciamo per bene. Un caff&egrave; mentre aspetti, se serve.</p>
+        </div>
+      </div>
+      <div class="quote">
+        <p class="q">&laquo;Un buon taglio si vede dopo tre settimane, non solo appena esci.&raquo;</p>
+        <p class="sign">Antonio, mastro barbiere</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="listino" id="servizi">
+  <div class="wrap section">
+    <div class="sec-head">
+      <p class="eyebrow">Servizi</p>
+      <h2>Listino</h2>
+      <p>Prezzi chiari, niente sorprese alla cassa. Si paga anche con carta.</p>
+    </div>
+    <div class="serv">
+      <div>
+        <div class="srow"><h3>Taglio</h3><span class="pr">16</span><span class="d">Forbice e macchinetta, styling finale</span></div>
+        <div class="srow"><h3>Taglio + barba</h3><span class="pr">25</span><span class="d">Il classico, con panno caldo</span></div>
+        <div class="srow"><h3>Barba</h3><span class="pr">12</span><span class="d">Rifinitura e contorni</span></div>
+        <div class="srow"><h3>Rasatura tradizionale</h3><span class="pr">18</span><span class="d">Rasoio, panno caldo, dopobarba</span></div>
+      </div>
+      <div>
+        <div class="srow"><h3>Taglio bambino</h3><span class="pr">12</span><span class="d">Fino a 11 anni</span></div>
+        <div class="srow"><h3>Taglio + barba + rasatura</h3><span class="pr">32</span><span class="d">Il trattamento completo</span></div>
+        <div class="srow"><h3>Colore e grigio coverage</h3><span class="pr">da 15</span><span class="d">Discreto, dall'effetto naturale</span></div>
+        <div class="srow"><h3>Taglio + lavaggio</h3><span class="pr">20</span><span class="d">Shampoo e massaggio in testa</span></div>
+      </div>
+    </div>
+    <p class="listino-note">Pacchetto papà e figlio, due tagli a 25&euro;. Tessera fedelt&agrave;: il decimo taglio &egrave; in regalo.</p>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Chi ti mette le mani in testa</p><h2>I barbieri</h2></div>
+    <div class="team">
+      <div class="member"><div class="ava"><span>A</span></div><h3>Antonio</h3><p class="role">Mastro barbiere</p><p class="spec">Rasatura tradizionale</p></div>
+      <div class="member"><div class="ava"><span>D</span></div><h3>Davide</h3><p class="role">Barbiere</p><p class="spec">Fade &middot; tagli moderni</p></div>
+      <div class="member"><div class="ava"><span>L</span></div><h3>Luca</h3><p class="role">Barbiere</p><p class="spec">Barba &middot; styling</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="atmosfera" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Come si lavora</p><h2>Alla vecchia maniera</h2></div>
+    <div class="atmo">
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" fill="none" stroke="#c6893f" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="33" r="6"/><circle cx="35" cy="33" r="6"/><path d="M17.5 29L39 10M30.5 29L9 10"/></svg></div><div class="cap"><b>Il taglio</b><span>Forbice e macchinetta, sfumature pulite.</span></div></div>
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" fill="none" stroke="#c6893f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 41c0-10 3-18 10-24"/><path d="M41 41c0-10-3-18-10-24"/><path d="M17 17c3-3 4-7 4-11 3 3 6 3 9 0 0 4 1 8 4 11"/><path d="M15 30h18"/></svg></div><div class="cap"><b>La barba</b><span>Contorni col rasoio, panno caldo.</span></div></div>
+      <div class="tile"><div class="art"><svg viewBox="0 0 48 48" fill="none" stroke="#c6893f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40c6 0 10-4 12-10L38 12"/><path d="M34 8l6 6-4 4-6-6z"/><path d="M8 40l4-2"/></svg></div><div class="cap"><b>Il rasoio</b><span>Rasatura tradizionale, come una volta.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap facts-in">
+    <div><div class="n">15</div><div class="l">anni di bottega</div></div>
+    <div><div class="n">3</div><div class="l">barbieri</div></div>
+    <div><div class="n">4,9</div><div class="l">su Google</div></div>
+    <div><div class="n">S&igrave;</div><div class="l">walk-in benvenuto</div></div>
+  </div>
+</div>
+
+<section class="section" id="recensioni">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Recensioni</p><h2>Dicono di noi</h2></div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars"></div><q>Miglior fade della citt&agrave;. Davide ha capito al volo cosa volevo, sfumatura perfetta.</q><p class="who"><b>Simone R.</b> &middot; Google</p></div>
+      <div class="rev"><div class="stars"></div><q>La rasatura col panno caldo di Antonio &egrave; un'altra cosa. Ci torno solo per quella.</q><p class="who"><b>Marco V.</b> &middot; Google</p></div>
+      <div class="rev"><div class="stars"></div><q>Porto mio figlio e non fa storie, lo mettono a suo agio. Prezzi onesti.</q><p class="who"><b>Giuseppe T.</b> &middot; Google</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="dove" style="padding-top:0">
+  <div class="wrap">
+    <div class="info">
+      <div class="hours">
+        <p class="eyebrow">Orari</p>
+        <h2>Quando siamo aperti</h2>
+        <div><span>Luned&igrave;</span><span class="cl">Chiuso</span></div>
+        <div><span>Marted&igrave; &ndash; Venerd&igrave;</span><span>9:00 &ndash; 19:00</span></div>
+        <div><span>Sabato</span><span>8:30 &ndash; 18:00</span></div>
+        <div><span>Domenica</span><span class="cl">Chiuso</span></div>
+      </div>
+      <div class="where">
+        <p class="eyebrow">Dove</p>
+        <h2>Come trovarci</h2>
+        <p class="big">Via Mazzini 7</p>
+        <p>Centro &middot; 56100</p>
+        <p>Ingresso a livello strada, senza gradini.</p>
+        <div class="contact-line">Telefono: <span>050 00 00 00</span></div>
+        <div class="contact-line">WhatsApp: <span>333 000 00 00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book section" id="prenota">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Prenota</p>
+      <h2>Prendi l'appuntamento</h2>
+      <p>Ti confermiamo con un messaggio. Di fretta? Passa pure: il walk-in &egrave; sempre benvenuto, tempo d'attesa permettendo.</p>
+    </div>
+    <form class="form" id="bk" novalidate>
+      <div class="field"><label for="n">Nome</label><input id="n" name="n" required autocomplete="name"></div>
+      <div class="field"><label for="t">Telefono</label><input id="t" name="t" inputmode="tel" required autocomplete="tel"></div>
+      <div class="field"><label for="s">Servizio</label><select id="s" name="s"><option>Taglio</option><option>Taglio + barba</option><option>Barba</option><option>Rasatura tradizionale</option><option>Taglio bambino</option><option>Taglio + barba + rasatura</option></select></div>
+      <div class="field"><label for="p">Con chi</label><select id="p" name="p"><option>Indifferente</option><option>Antonio</option><option>Davide</option><option>Luca</option></select></div>
+      <div class="field"><label for="d">Giorno</label><input id="d" name="d" type="date" required></div>
+      <div class="field"><label for="o">Orario</label><input id="o" name="o" type="time" required></div>
+      <button class="btn" type="submit">Invia richiesta</button>
+      <p class="ok" id="ok"></p>
+    </form>
+    <p class="walkin">Niente tempo per prenotare? Guarda l'affluenza chiamando: ti diciamo quanto si aspetta.</p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Domande</p><h2>Buono a sapersi</h2></div>
+    <div class="faq">
+      <details><summary>Serve prenotare?</summary><p>Non &egrave; obbligatorio: il walk-in &egrave; benvenuto. Ma il sabato e nel tardo pomeriggio si aspetta: con l'appuntamento vai sul sicuro.</p></details>
+      <details><summary>Fate tagli moderni, tipo fade?</summary><p>S&igrave;, dalle sfumature alte ai tagli classici col rasoio. Davide &egrave; specializzato in fade e tagli moderni.</p></details>
+      <details><summary>Posso portare mio figlio?</summary><p>Certo, i bambini sono benvenuti. C'&egrave; anche il pacchetto pap&agrave; e figlio, due tagli a 25&euro;.</p></details>
+      <details><summary>Quanto dura in media?</summary><p>Un taglio circa 30 minuti, taglio e barba 45. La rasatura tradizionale col panno caldo prendila con calma.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><span class="b">Barberia Corvo</span><br>Via Mazzini 7 &middot; 56100</div>
+    <div>Prenota 050 00 00 00 &middot; <a href="#prenota">Appuntamento</a> &middot; Instagram<br>&copy; <span id="yr"></span> &middot; P.IVA 00000000000</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6 6.6.6-5 4.4 1.5 6.5L12 16.9 5.9 19.5 7.4 13 2.4 8.6 9 8z" fill="#c6893f"/></svg>';
+  document.querySelectorAll('.stars').forEach(function(s){s.innerHTML=star.repeat(5);});
+  var f=document.getElementById('bk'),ok=document.getElementById('ok');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return;}
+    var nome=(document.getElementById('n').value||'').trim().split(' ')[0]||'';
+    ok.textContent='Grazie '+nome+', richiesta ricevuta. Ti scriviamo a breve per confermare giorno e ora.';
+    ok.style.display='block';
+    f.querySelectorAll('input,select,button').forEach(function(el){el.disabled=true;});
+    ok.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+</script>
+</body>
+</html>
