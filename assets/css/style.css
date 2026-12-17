@@ -412,6 +412,10 @@ table.matrix caption { caption-side: bottom; text-align: left; padding-top: 10px
   .cs-facts { grid-template-columns: 1fr 1fr; }
   .demo { grid-template-columns: 1fr; }
 }
+@media (max-width: 380px) {
+  html .top nav { gap: 10px; font-size: 13px; }
+  html .top .name { font-size: 15px; }
+}
 @media (max-width: 640px) {
   html { font-size: 16px; }
   .top nav { gap: 14px; }
