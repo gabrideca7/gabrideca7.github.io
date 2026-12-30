@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lumia Italian Living · Gabriele Decandia</title>
-  <meta name="description" content="Case study: the website of Lumia Italian Living, an upholstery workshop in Altamura. Plain HTML, 30 products, two languages, no cookie banner.">
+  <meta name="description" content="Case study: the website of Lumia Italian Living, an upholstery workshop in Altamura. Plain HTML, 28 models, two languages, a color configurator, no cookie banner.">
   <meta name="author" content="Gabriele Decandia">
   <link rel="canonical" href="https://gabrideca7.github.io/work/nicoletti.html">
   <link rel="alternate" hreflang="en" href="https://gabrideca7.github.io/work/nicoletti.html">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Gabriele Decandia">
   <meta property="og:title" content="Lumia Italian Living · Gabriele Decandia">
-  <meta property="og:description" content="Case study: the website of Lumia Italian Living, an upholstery workshop in Altamura. Plain HTML, 30 products, two languages, no cookie banner.">
+  <meta property="og:description" content="Case study: the website of Lumia Italian Living, an upholstery workshop in Altamura. Plain HTML, 28 models, two languages, a color configurator, no cookie banner.">
   <meta property="og:url" content="https://gabrideca7.github.io/work/nicoletti.html">
   <meta property="og:image" content="https://gabrideca7.github.io/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -60,20 +60,33 @@
         </figure>
 
         <h2>How it works</h2>
-        <p>Every product is an entry in one JavaScript file, with its photos and a description in Italian and English. There are 30 of them in four collections: sofas, Chesterfields, sofa beds and beds. Adding one never touches the layout.</p>
-        <p>Each collection shows six products and a “View all” button for the rest, so the page doesn’t become an endless scroll on a phone. Products with more than one photo open in a small viewer.</p>
+        <p>Every product is an entry in one JavaScript file, with its photos and its name in both languages. There are 28 of them in four collections: sofas, Chesterfields and armchairs, sofa beds and beds. Adding one never touches the layout.</p>
+        <p>The home page shows six models per collection, and each collection has its own page with all of them, so the home doesn’t become an endless scroll on a phone. Products with more than one photo open in a small viewer, which is how you see the sofa beds opened.</p>
         <figure class="fig">
-          <div class="row" style="--n: 4"><figure><img src="/assets/img/nicoletti/p-dante-720.webp" width="720" height="480" alt="Dante sofa" loading="lazy" decoding="async"><figcaption>Dante</figcaption></figure><figure><img src="/assets/img/nicoletti/p-althea-720.webp" width="720" height="480" alt="Althea bed" loading="lazy" decoding="async"><figcaption>Althea</figcaption></figure><figure><img src="/assets/img/nicoletti/p-king-720.webp" width="720" height="480" alt="Chesterfield King" loading="lazy" decoding="async"><figcaption>King</figcaption></figure><figure><img src="/assets/img/nicoletti/p-tania-720.webp" width="720" height="480" alt="Tania sofa bed" loading="lazy" decoding="async"><figcaption>Tania</figcaption></figure></div>
-          <figcaption>Four of the thirty.</figcaption>
+          <div class="row" style="--n: 4"><figure><img src="/assets/img/nicoletti/p-dante-720.webp" width="720" height="480" alt="Dante Chesterfield" loading="lazy" decoding="async"><figcaption>Dante</figcaption></figure><figure><img src="/assets/img/nicoletti/p-althea-720.webp" width="720" height="480" alt="Althea sofa" loading="lazy" decoding="async"><figcaption>Althea</figcaption></figure><figure><img src="/assets/img/nicoletti/p-king-720.webp" width="720" height="480" alt="King bed" loading="lazy" decoding="async"><figcaption>King</figcaption></figure><figure><img src="/assets/img/nicoletti/p-tania-720.webp" width="720" height="480" alt="Tania sofa bed" loading="lazy" decoding="async"><figcaption>Tania</figcaption></figure></div>
+          <figcaption>Four of the 28.</figcaption>
         </figure>
-        <p>Every “Ask for information” button opens an email with the product name already filled in. WhatsApp is there as a second option, because that’s how the workshop likes to work.</p>
-        <p>There’s no cookie banner because there’s nothing to consent to: no analytics, fonts served from the site itself, and the map only loads when you click on it.</p>
-        <p>Italian and English live on the same page. Adding <code>?lang=en</code> to the address makes a link that opens straight in English, and shared links show a proper preview on WhatsApp.</p>
+        <p>Every “Request a quote” button opens an email with the product name already filled in. WhatsApp is there as a second option, because that’s how the workshop likes to work.</p>
+        <p>There’s no cookie banner because nothing on the site sets a cookie: the fonts are served from the site itself, and the Google map only loads when you click on it.</p>
+        <p>The English version has its own pages under <code>/en/</code>, and every page tells search engines where its twin in the other language is. Shared links show a proper preview on WhatsApp.</p>
+
+        <h2>Try the colors</h2>
+        <p>The biggest addition this year is a page where you pick a model and a covering and see it in that color. It covers 26 of the 28 models, in fabric, leather or velvet, with 29 swatches and 113 photos of the models in other colors.</p>
+        <figure class="fig">
+          <img src="/assets/img/nicoletti/configurator-1600.webp" srcset="/assets/img/nicoletti/configurator-960.webp 960w, /assets/img/nicoletti/configurator-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px" width="1600" height="1000" alt="The color page: a green velvet Chesterfield on the left, the models and the velvet swatches on the right" loading="lazy" decoding="async">
+          <figcaption>The Chesterfield in 008 Emerald velvet.</figcaption>
+        </figure>
+        <p>The swatches are photos of the real fabrics. The model photos in other colors are made with AI from the original picture, and the page says so: they’re a preview, and the real samples are at the workshop. Holding down on the photo shows the original.</p>
+        <figure class="fig">
+          <div class="row" style="--n: 3"><figure><img src="/assets/img/nicoletti/chester-smeraldo-720.webp" width="720" height="480" alt="Chesterfield in emerald velvet" loading="lazy" decoding="async"><figcaption>008 Emerald</figcaption></figure><figure><img src="/assets/img/nicoletti/chester-rosso-720.webp" width="720" height="480" alt="Chesterfield in red velvet" loading="lazy" decoding="async"><figcaption>012 Red</figcaption></figure><figure><img src="/assets/img/nicoletti/chester-royal-blue-720.webp" width="720" height="480" alt="Chesterfield in royal blue velvet" loading="lazy" decoding="async"><figcaption>031 Royal Blue</figcaption></figure></div>
+          <figcaption>The same Chesterfield in three velvets.</figcaption>
+        </figure>
+        <p>A small Python script writes the data file the page reads, so nobody edits it by hand. Each product card shows its swatches and links to the color page already set on that model.</p>
 
         <h2>The site</h2>
-        <p>A dark, warm opening, a classic serif for headings and one brass accent. The photos do the rest.</p>
+        <p>A dark, warm opening, a classic serif for headings and a row of swatches under every model. The photos do the rest.</p>
         <figure class="fig">
-          <div class="scroll" tabindex="0" role="region" aria-label="The Lumia Italian Living homepage, top to bottom"><img src="/assets/img/nicoletti/full-1100.webp" width="1100" height="7243" alt="The Lumia Italian Living homepage, top to bottom" loading="lazy" decoding="async"></div>
+          <div class="scroll" tabindex="0" role="region" aria-label="The Lumia Italian Living homepage, top to bottom"><img src="/assets/img/nicoletti/full-1100.webp" width="1100" height="9445" alt="The Lumia Italian Living homepage, top to bottom" loading="lazy" decoding="async"></div>
           <figcaption>The whole homepage. Scroll inside the frame, or visit <a href="https://www.lumiaitalianliving.com">lumiaitalianliving.com</a>.</figcaption>
         </figure>
     </article>

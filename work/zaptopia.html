@@ -60,6 +60,12 @@
         <h2>The December update</h2>
         <p>The big addition is SUPER ZAP. Some creatures have a ZAP power, and three ZAPs charge a bar that doubles the COMBO of your next hit. In the middle screenshot at the top of this page only the hedgehog hits, for 3, but SUPER ZAP turns that into 3 × 2 and the Turbo Snail loses 6.</p>
         <p>The update also added a daily Puzzle, where you have a single attack to reach a target and the order of your cards matters, new rules for the Daily Challenge, and tougher fights.</p>
+        <h2>The end of December</h2>
+        <p>Version 1.51 brought the Nemesis. The boss that beats you takes one of your cards and waits for you in the menu. You get one rematch a day, with the deck you lost with, and the Nemesis gets angrier every day; win and the card comes back with an extra copy. The same update turned the monthly rewards into a calendar and added a Pass with weekly challenges.</p>
+        <p>Version 1.52 added challenges between friends. You send a link to your biggest hit, your friend plays the same turn, and the stronger hit wins. A link can carry anything, so the page that opens it reads only a name and a hit, nothing in it can run as code, and a hand-made link that’s too long is refused.</p>
+        <h3>Ready for more players</h3>
+        <p>Before 1.52 went out I went through the game looking for ways to break it. There were no secret keys in the code or in the git history, and the database tables were already closed to outsiders. What was missing were limits. Now the server only accepts possible scores on leaderboards that exist, at most 1,000 events a day per player, saves up to 64 KB and no more than one every three seconds, and it filters player names on its side too. As the database fills up, writes slow down step by step instead of stopping all at once.</p>
+        <p>I tested the rules on a local copy first, with 74 checks, then on the real server with a temporary player that I deleted afterwards: 23 checks out of 23. Along the way I found a bug that was already in the released versions: the bad-word filter shortened “kkk” to “k”, so it refused every name with a K in it, Mike, Kevin and Karl included.</p>
         <h2 id="engineering">How it’s built</h2>
         <p>It’s one TypeScript codebase for both stores, wrapped with Capacitor. Three.js draws the table, the 3D creatures and the boss environments; a transparent Phaser canvas on top handles the cards, the interface and the input. Each library does what it’s good at. On low-end phones a battery saver switches itself on at first launch.</p>
         <p>Balance is tested by a bot that plays complete runs through the real game code. Before one round of tuning it won 0 runs out of 10 and cleared 6.7 fights on average; after it, 1 win and 8.4 fights. Card costs follow a simple budget, roughly 4 to 5 stat points per energy plus a small effect, and anything outside it gets fixed.</p>
@@ -73,6 +79,7 @@
         <h2 id="website">The website and the demo</h2>
         <p>In December I replaced the placeholder page with a real website. It explains the rules with screenshots from the game, shows the 60 creatures by terrain and the eight bosses with their rules, and links to both stores. It’s in Italian and English.</p>
         <p>The button at the top starts the game itself in the browser. It’s the same build as the app, limited to the first world, so people can try it before installing anything.</p>
+        <p>The site also hosts the page that opens challenge links. On a phone it opens the game, or the store if the game isn’t installed; on a computer it offers the demo.</p>
         <figure class="fig">
           <img src="/assets/img/covers/zaptopia-site-1600.webp" srcset="/assets/img/covers/zaptopia-site-800.webp 800w, /assets/img/covers/zaptopia-site-1600.webp 1600w" sizes="(max-width: 1168px) 100vw, 1120px" width="1600" height="1000" alt="The Zaptopia website: logo, a short description, a “Play the demo” button and a phone showing the game" loading="lazy" decoding="async">
           <figcaption><a href="https://gabrideca7.github.io/zaptopia/en/">gabrideca7.github.io/zaptopia</a></figcaption>
